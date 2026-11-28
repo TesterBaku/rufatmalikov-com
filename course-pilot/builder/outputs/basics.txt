@@ -1,0 +1,11 @@
+pytest tests/test_basics.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/python-sdet/.venv/bin/python3
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+collecting ... collected 2 items
+
+tests/test_basics.py::test_addition PASSED                               [ 50%]
+tests/test_basics.py::test_string_upper PASSED                           [100%]
+
+============================== 2 passed in 0.02s ===============================

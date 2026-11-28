@@ -1,0 +1,12 @@
+pytest tests/test_products_api.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/python-sdet/.venv/bin/python3
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+collecting ... collected 3 items
+
+tests/test_products_api.py::test_products_returns_a_nonempty_list PASSED [ 33%]
+tests/test_products_api.py::test_each_product_has_core_fields PASSED     [ 66%]
+tests/test_products_api.py::test_category_filter_returns_only_that_category PASSED [100%]
+
+============================== 3 passed in 0.09s ===============================

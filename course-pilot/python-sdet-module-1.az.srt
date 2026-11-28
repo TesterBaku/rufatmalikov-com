@@ -1,0 +1,239 @@
+1
+00:00:00,150 --> 00:00:05,211
+Salam! Python for SDETs kursunun
+birinci moduluna xoş gəldin.
+
+2
+00:00:05,211 --> 00:00:08,363
+Bu dərsdə pytest-in özünü öyrənəcəyik.
+
+3
+00:00:08,913 --> 00:00:13,773
+Testlərin necə tapıldığını, niyə
+sadə assert-in kifayət etdiyini,
+
+4
+00:00:13,773 --> 00:00:19,081
+iki vacib köməkçini və istədiyin
+testləri necə işlədəcəyini görəcəksən.
+
+5
+00:00:19,081 --> 00:00:22,669
+Sonda real tətbiqə qarşı
+API testləri yazacağıq.
+
+6
+00:00:23,219 --> 00:00:28,612
+pytest testi adı test_ ilə başlayan
+sadə bir Python funksiyasıdır.
+
+7
+00:00:28,612 --> 00:00:31,554
+İçində assert ilə bir iddia edirsən.
+
+8
+00:00:32,104 --> 00:00:35,957
+İddia doğrudursa, test
+keçir, yoxsa uğursuz olur.
+
+9
+00:00:35,957 --> 00:00:41,146
+Nə xüsusi sinif lazımdır, nə də
+yadda saxlanacaq assert metodları.
+
+10
+00:00:41,696 --> 00:00:45,027
+İndi işlədək: pytest, faylın yolu və -v.
+
+11
+00:00:45,027 --> 00:00:48,940
+Hər test üçün bir sətir
+və PASSED sözü görürük.
+
+12
+00:00:49,490 --> 00:00:53,059
+pytest testləri adlarına görə tapır.
+
+13
+00:00:53,059 --> 00:00:58,512
+Fayllar test_ ilə başlamalı
+və ya _test ilə bitməlidir,
+
+14
+00:00:58,512 --> 00:01:04,262
+funksiyalar test_ ilə, siniflər
+isə Test ilə başlamalıdır.
+
+15
+00:01:04,812 --> 00:01:08,446
+Bu faylda üç şey var:
+test_this_runs funksiyası,
+
+16
+00:01:08,446 --> 00:01:13,140
+helper_not_a_test adlı köməkçi
+funksiya və TestProducts sinfi.
+
+17
+00:01:13,690 --> 00:01:16,548
+İşlədəndə yalnız iki test görünür.
+
+18
+00:01:16,548 --> 00:01:19,573
+Köməkçi funksiya səssizcə buraxıldı.
+
+19
+00:01:19,573 --> 00:01:23,355
+Ona görə test işləmirsə, əvvəlcə adını yoxla.
+
+20
+00:01:23,905 --> 00:01:27,339
+İndi qəsdən uğursuz olan bir test yazaq.
+
+21
+00:01:27,339 --> 00:01:32,146
+Gözlənilən dəyər beşdir, amma
+iki üstəgəl iki dörd edir.
+
+22
+00:01:32,696 --> 00:01:36,423
+pytest sadəcə "assertion failed" yazmır.
+
+23
+00:01:36,423 --> 00:01:39,405
+Hər iki tərəfi göstərir: 4 == 5.
+
+24
+00:01:39,405 --> 00:01:41,734
+Problemi dərhal görürsən.
+
+25
+00:01:42,284 --> 00:01:45,144
+Bəzən düzgün davranış xəta atmaqdır.
+
+26
+00:01:45,144 --> 00:01:50,230
+pytest.raises ilə blokun gözlənilən
+xətanı atdığını yoxlayırsan.
+
+27
+00:01:50,230 --> 00:01:54,839
+as exc_info ilə xətanı tutub
+mesajını da yoxlaya bilərsən.
+
+28
+00:01:55,389 --> 00:02:00,635
+Hər iki test keçir. Blok xəta
+atmasaydı, test uğursuz olardı.
+
+29
+00:02:01,185 --> 00:02:05,566
+Float riyaziyyatı dəqiq deyil.
+
+30
+00:02:05,566 --> 00:02:10,240
+0.1 + 0.2 tam olaraq 0.3 vermir.
+
+31
+00:02:10,790 --> 00:02:15,089
+Ona görə qiymətləri və cəmləri
+pytest.approx ilə müqayisə et.
+
+32
+00:02:15,639 --> 00:02:17,892
+İndi hər iki test keçir.
+
+33
+00:02:17,892 --> 00:02:24,089
+Yadda saxla: hesablanmış float-ları
+heç vaxt == ilə müqayisə etmə.
+
+34
+00:02:24,639 --> 00:02:32,026
+pytest standart olaraq hər şeyi işlədir,
+amma çox vaxt daha az işlətmək istəyəcəksən.
+
+35
+00:02:32,026 --> 00:02:39,586
+-v ətraflı, -q qısa çıxış verir, -x ilk
+uğursuzluqda dayanır, -k isə adlara görə süzür.
+
+36
+00:02:40,136 --> 00:02:45,724
+Məsələn, -k product yalnız adında
+product olan dörd testi seçir,
+
+37
+00:02:45,724 --> 00:02:48,169
+qalan səkkizi kənarda qalır.
+
+38
+00:02:48,719 --> 00:02:52,892
+-x ilə pytest ilk uğursuz testdə dayanır.
+
+39
+00:02:52,892 --> 00:02:57,065
+Debaq zamanı -x ilə -k-nı birlikdə işlət.
+
+40
+00:02:57,615 --> 00:03:01,447
+İndi hamısını TestMarket
+Lab-a qarşı birləşdirək.
+
+41
+00:03:01,447 --> 00:03:05,123
+Bu testlər real API-yə
+sorğu göndərir: statusu,
+
+42
+00:03:05,123 --> 00:03:08,643
+siyahını və hər məhsulun sahələrini yoxlayır.
+
+43
+00:03:09,193 --> 00:03:12,821
+Diqqət et: params arqumenti sorğu sətrini,
+
+44
+00:03:12,821 --> 00:03:17,486
+yəni ?category=electronics
+hissəsini sənin üçün qurur.
+
+45
+00:03:18,036 --> 00:03:21,458
+Tətbiq işləyir və üç testin hamısı keçir.
+
+46
+00:03:21,458 --> 00:03:26,300
+Əsl API testləri də sadəcə
+assert-li test funksiyalarıdır.
+
+47
+00:03:26,850 --> 00:03:30,625
+Xülasə: test_ adlı funksiya və assert.
+
+48
+00:03:30,625 --> 00:03:34,399
+Ad səhvdirsə, test səssizcə buraxılır.
+
+49
+00:03:34,399 --> 00:03:39,365
+Xəta üçün pytest.raises,
+float üçün pytest.approx.
+
+50
+00:03:39,365 --> 00:03:41,351
+Debaq üçün -x və -k.
+
+51
+00:03:41,901 --> 00:03:44,736
+Saytdakı tapşırıqları yerinə yetir.
+
+52
+00:03:44,736 --> 00:03:49,758
+Növbəti modulda fixture-lar və
+parametrize ilə tanış olacağıq.
+
+53
+00:03:49,758 --> 00:03:50,730
+Görüşənədək!
+

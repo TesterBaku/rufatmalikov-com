@@ -1,0 +1,229 @@
+1
+00:00:00,150 --> 00:00:04,742
+Hi! Welcome to the first
+module of Python for SDETs.
+
+2
+00:00:04,742 --> 00:00:08,363
+In this lesson we'll learn pytest itself.
+
+3
+00:00:08,913 --> 00:00:14,030
+You'll see how tests are found,
+why a plain assert is enough,
+
+4
+00:00:14,030 --> 00:00:18,308
+two key helpers, and how
+to run the tests you want.
+
+5
+00:00:18,308 --> 00:00:22,669
+At the end we'll write API
+tests against a real app.
+
+6
+00:00:23,219 --> 00:00:28,523
+A pytest test is a plain Python
+function whose name starts with test_.
+
+7
+00:00:28,523 --> 00:00:31,554
+Inside it, you make a claim with assert.
+
+8
+00:00:32,104 --> 00:00:36,799
+If the claim holds, the test
+passes; if not, it fails.
+
+9
+00:00:36,799 --> 00:00:41,146
+No special classes, no
+assert methods to memorize.
+
+10
+00:00:41,696 --> 00:00:45,196
+Let's run it: pytest, the file path and -v.
+
+11
+00:00:45,196 --> 00:00:48,940
+We see one line per test with the word PASSED.
+
+12
+00:00:49,490 --> 00:00:53,324
+pytest finds tests by their names.
+
+13
+00:00:53,324 --> 00:00:57,947
+Files start with test_ or end with _test,
+
+14
+00:00:57,947 --> 00:01:04,262
+functions start with test_,
+and classes start with Test.
+
+15
+00:01:04,812 --> 00:01:08,765
+This file has three things:
+the test_this_runs function,
+
+16
+00:01:08,765 --> 00:01:13,140
+a helper called helper_not_a_test,
+and the TestProducts class.
+
+17
+00:01:13,690 --> 00:01:16,884
+When we run it, only two tests show up.
+
+18
+00:01:16,884 --> 00:01:19,505
+The helper was silently skipped.
+
+19
+00:01:19,505 --> 00:01:23,355
+So if a test doesn't run,
+check its name first.
+
+20
+00:01:23,905 --> 00:01:27,689
+Now let's write a test that fails on purpose.
+
+21
+00:01:27,689 --> 00:01:32,146
+The expected value is five,
+but two plus two is four.
+
+22
+00:01:32,696 --> 00:01:36,544
+pytest doesn't just say "assertion failed".
+
+23
+00:01:36,544 --> 00:01:39,049
+It shows both sides: 4 == 5.
+
+24
+00:01:39,049 --> 00:01:41,734
+You see the problem instantly.
+
+25
+00:01:42,284 --> 00:01:45,871
+Sometimes the correct
+behavior is to raise an error.
+
+26
+00:01:45,871 --> 00:01:50,700
+With pytest.raises you check that
+the block raises the expected error.
+
+27
+00:01:50,700 --> 00:01:54,839
+With as exc_info you can catch
+it and check its message too.
+
+28
+00:01:55,389 --> 00:02:00,635
+Both tests pass. If the block
+didn't raise, the test would fail.
+
+29
+00:02:01,185 --> 00:02:04,680
+Float math is inexact.
+
+30
+00:02:04,680 --> 00:02:10,240
+0.1 + 0.2 doesn't give exactly 0.3.
+
+31
+00:02:10,790 --> 00:02:15,089
+So compare prices and
+totals with pytest.approx.
+
+32
+00:02:15,639 --> 00:02:24,089
+Now both tests pass. Remember: never
+compare computed floats with ==.
+
+33
+00:02:24,639 --> 00:02:31,469
+By default pytest runs everything,
+but you'll often want to run less.
+
+34
+00:02:31,469 --> 00:02:39,586
+-v is verbose, -q is quiet, -x stops at
+the first failure, and -k filters by name.
+
+35
+00:02:40,136 --> 00:02:48,169
+For example, -k product picks only the four tests with
+product in their name; the other eight are left out.
+
+36
+00:02:48,719 --> 00:02:53,271
+With -x, pytest stops at
+the first failing test.
+
+37
+00:02:53,271 --> 00:02:57,065
+When debugging, use -x together with -k.
+
+38
+00:02:57,615 --> 00:03:01,502
+Now let's put it together
+against TestMarket Lab.
+
+39
+00:03:01,502 --> 00:03:08,643
+These tests call the real API: they check the
+status, the list, and each product's fields.
+
+40
+00:03:09,193 --> 00:03:13,880
+Notice: the params argument
+builds the query string,
+
+41
+00:03:13,880 --> 00:03:17,486
+the ?category=electronics part, for you.
+
+42
+00:03:18,036 --> 00:03:21,601
+The app is running and all three tests pass.
+
+43
+00:03:21,601 --> 00:03:26,300
+Real API tests are still just
+test functions with asserts.
+
+44
+00:03:26,850 --> 00:03:30,671
+Summary: a function named test_ plus assert.
+
+45
+00:03:30,671 --> 00:03:34,839
+A wrong name means the
+test is silently skipped.
+
+46
+00:03:34,839 --> 00:03:39,267
+pytest.raises for errors,
+pytest.approx for floats.
+
+47
+00:03:39,267 --> 00:03:41,351
+-x and -k for debugging.
+
+48
+00:03:41,901 --> 00:03:44,684
+Do the exercises on the site.
+
+49
+00:03:44,684 --> 00:03:49,962
+In the next module we'll meet
+fixtures and parametrize.
+
+50
+00:03:49,962 --> 00:03:50,730
+See you!
+

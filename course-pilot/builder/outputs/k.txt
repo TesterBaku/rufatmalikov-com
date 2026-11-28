@@ -1,0 +1,14 @@
+pytest -k "product" -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/python-sdet/.venv/bin/python3
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 12 items / 8 deselected / 4 selected
+
+tests/test_discovery_demo.py::TestProducts::test_inside_a_class PASSED   [ 25%]
+tests/test_products_api.py::test_products_returns_a_nonempty_list PASSED [ 50%]
+tests/test_products_api.py::test_each_product_has_core_fields PASSED     [ 75%]
+tests/test_products_api.py::test_category_filter_returns_only_that_category PASSED [100%]
+
+======================= 4 passed, 8 deselected in 0.09s ========================
