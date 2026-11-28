@@ -41,7 +41,7 @@ TERMS = {
     "electronics": "ilektroniks",
     "product": "prodəkt",
     "status code": "steytəs koud",
-    # names from this lesson's code
+    # names from Python for SDETs, Modul 1 code
     "test_this_runs": "test dis rans",
     "helper_not_a_test": "helpər nat ə test",
     "TestProducts": "test prodəkts",
@@ -52,10 +52,12 @@ TERMS = {
     "-k": "tire key",
 }
 
-def expand(text):
+def expand(text, extra=None):
+    """Replace each {term} with its respelling. `extra` = a lesson's own terms.py, checked first."""
+    table = {**TERMS, **(extra or {})}
     def sub(m):
         key = m.group(1)
-        if key not in TERMS:
+        if key not in table:
             raise KeyError(f"No respelling for {{{key}}}: add it to pronunciation.py")
-        return TERMS[key]
+        return table[key]
     return re.sub(r"\{([^{}]+)\}", sub, text)

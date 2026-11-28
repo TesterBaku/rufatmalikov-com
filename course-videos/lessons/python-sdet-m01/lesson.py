@@ -1,3 +1,12 @@
+# Python for SDETs, Modul 1: pytest əsasları (the accepted pilot lesson; use it as the model for the others)
+META = dict(
+    course="Python for SDETs",
+    module="Modul 1: pytest əsasları",
+    page="https://rufatmalikov.com/az/python-sdet/module-1/",
+    project="python-sdet",
+    prompt="(.venv) python-sdet $ ",
+)
+
 # Source of the narration script. Each segment = one audio clip.
 # az: subtitle text (Azerbaijani). say: how the TTS should pronounce it (spoken spelling).
 # ru/en: subtitle translations. scene: what is on screen.
@@ -107,12 +116,12 @@ SEGMENTS = [
   say="Tətbiq işləyir, və üç testin hamısı keçir. Əsl {API} testləri də, sadəcə {assert}lü test funksiyalarıdır.",
   ru="Приложение работает, и все три теста проходят. Настоящие API-тесты — это тоже просто тестовые функции с assert.",
   en="The app is running and all three tests pass. Real API tests are still just test functions with asserts."),
- dict(id="s22", scene=dict(type="note", heading="Yadda saxla", bullets=["Test = test_ adlı funksiya + assert","Ad səhvdirsə, test səssizcə buraxılır","Xəta üçün pytest.raises, float üçün pytest.approx","Debaq: pytest -x -k \"...\""]),
+ dict(id="s22", scene=dict(type="note", chapter="Xülasə", heading="Yadda saxla", bullets=["Test = test_ adlı funksiya + assert","Ad səhvdirsə, test səssizcə buraxılır","Xəta üçün pytest.raises, float üçün pytest.approx","Debaq: pytest -x -k \"...\""]),
   az="Xülasə: test_ adlı funksiya və assert. Ad səhvdirsə, test səssizcə buraxılır. Xəta üçün pytest.raises, float üçün pytest.approx. Debaq üçün -x və -k.",
   say="Xülasə: test alt xətt adlı funksiya, və {assert}. Ad səhvdirsə, test səssizcə buraxılır. Xəta üçün {pytest} {raises}, {float} üçün {pytest} {approx}. {debug} üçün {-x}, və {-k}.",
   ru="Итог: функция с именем test_ и assert. Если имя неверное, тест молча пропускается. Для ошибок — pytest.raises, для float — pytest.approx. Для отладки — -x и -k.",
   en="Summary: a function named test_ plus assert. A wrong name means the test is silently skipped. pytest.raises for errors, pytest.approx for floats. -x and -k for debugging."),
- dict(id="s23", scene=dict(type="title", title="Növbəti: Modul 2", sub="Fixture-lar və parametrize"),
+ dict(id="s23", scene=dict(type="title", chapter="Xülasə", title="Növbəti: Modul 2", sub="Fixture-lar və parametrize"),
   az="Saytdakı tapşırıqları yerinə yetir. Növbəti modulda fixture-lar və parametrize ilə tanış olacağıq. Görüşənədək!",
   say="Saytdakı tapşırıqları yerinə yetir. Növbəti modulda {fixture}lər və {parametrize} ilə tanış olacağıq. Görüşənədək!",
   ru="Выполни задания на сайте. В следующем модуле познакомимся с фикстурами и parametrize. До встречи!",

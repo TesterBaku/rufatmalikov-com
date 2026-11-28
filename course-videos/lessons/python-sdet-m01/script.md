@@ -1,11 +1,12 @@
-# Python for SDETs, Modul 1: pytest əsasları (pilot video script)
+# Python for SDETs, Modul 1: pytest əsasları
 
-Narration in Azerbaijani. One segment = one voice clip (`builder/voice/synthetic-piper/<id>.wav`).
-`Say` is the spelling the synthetic voice reads (code words written the way they're pronounced). If you record your own voice, read the **AZ** line.
+Lesson page: https://rufatmalikov.com/az/python-sdet/module-1/
 
-Total length: 3:51.1
+Narration in Azerbaijani, one segment = one voice clip. `Say` is what the voice reads (English terms respelled from pronunciation.py). To record your own voice, read the **AZ** line and save it as `voice/own/<id>.wav` in this folder.
 
-## s01  (0:00.0 to 0:08.8)
+Length: about 3:49 (estimated before voicing)
+
+## s01  (~0:00)
 Screen: Title card: Modul 1: pytest əsasları
 
 **AZ:** Salam! Python for SDETs kursunun birinci moduluna xoş gəldin. Bu dərsdə pytest-in özünü öyrənəcəyik.
@@ -16,7 +17,7 @@ RU: Привет! Добро пожаловать в первый модуль �
 
 EN: Hi! Welcome to the first module of Python for SDETs. In this lesson we'll learn pytest itself.
 
-## s02  (0:08.8 to 0:23.1)
+## s02  (~0:08)
 Screen: Bullet list: Bu dərsdə
 
 **AZ:** Testlərin necə tapıldığını, niyə sadə assert-in kifayət etdiyini, iki vacib köməkçini və istədiyin testləri necə işlədəcəyini görəcəksən. Sonda real tətbiqə qarşı API testləri yazacağıq.
@@ -27,8 +28,8 @@ RU: Ты увидишь, как находятся тесты, почему до
 
 EN: You'll see how tests are found, why a plain assert is enough, two key helpers, and how to run the tests you want. At the end we'll write API tests against a real app.
 
-## s03  (0:23.1 to 0:32.0)
-Screen: Code typed in editor: tests/test_basics.py
+## s03  (~0:23)
+Screen: Code: tests/test_basics.py (typed)
 
 **AZ:** pytest testi adı test_ ilə başlayan sadə bir Python funksiyasıdır. İçində assert ilə bir iddia edirsən.
 
@@ -38,8 +39,8 @@ RU: Тест pytest — это обычная функция Python, имя ко
 
 EN: A pytest test is a plain Python function whose name starts with test_. Inside it, you make a claim with assert.
 
-## s04  (0:32.0 to 0:41.5)
-Screen: Code typed in editor: tests/test_basics.py  ·  note: Test = test_ adlı funksiya + assert
+## s04  (~0:33)
+Screen: Code: tests/test_basics.py (held)
 
 **AZ:** İddia doğrudursa, test keçir, yoxsa uğursuz olur. Nə xüsusi sinif lazımdır, nə də yadda saxlanacaq assert metodları.
 
@@ -49,8 +50,8 @@ RU: Если утверждение верно, тест проходит, ин�
 
 EN: If the claim holds, the test passes; if not, it fails. No special classes, no assert methods to memorize.
 
-## s05  (0:41.5 to 0:49.3)
-Screen: Real terminal output: outputs/basics.txt
+## s05  (~0:42)
+Screen: Terminal: outputs/basics.txt
 
 **AZ:** İndi işlədək: pytest, faylın yolu və -v. Hər test üçün bir sətir və PASSED sözü görürük.
 
@@ -60,7 +61,7 @@ RU: Запустим: pytest, путь к файлу и -v. Для каждог�
 
 EN: Let's run it: pytest, the file path and -v. We see one line per test with the word PASSED.
 
-## s06  (0:49.3 to 1:04.7)
+## s06  (~0:50)
 Screen: Table: Adlandırma qaydaları
 
 **AZ:** pytest testləri adlarına görə tapır. Fayllar test_ ilə başlamalı və ya _test ilə bitməlidir, funksiyalar test_ ilə, siniflər isə Test ilə başlamalıdır.
@@ -71,8 +72,8 @@ RU: pytest находит тесты по именам. Файлы должны 
 
 EN: pytest finds tests by their names. Files start with test_ or end with _test, functions start with test_, and classes start with Test.
 
-## s07  (1:04.7 to 1:13.5)
-Screen: Code typed in editor: tests/test_discovery_demo.py
+## s07  (~1:05)
+Screen: Code: tests/test_discovery_demo.py (typed)
 
 **AZ:** Bu faylda üç şey var: test_this_runs funksiyası, helper_not_a_test adlı köməkçi funksiya və TestProducts sinfi.
 
@@ -82,8 +83,8 @@ RU: В этом файле три вещи: функция test_this_runs, вс�
 
 EN: This file has three things: the test_this_runs function, a helper called helper_not_a_test, and the TestProducts class.
 
-## s08  (1:13.5 to 1:23.8)
-Screen: Real terminal output: outputs/discovery.txt  ·  note: Test işləmirsə, əvvəlcə adını yoxla
+## s08  (~1:14)
+Screen: Terminal: outputs/discovery.txt
 
 **AZ:** İşlədəndə yalnız iki test görünür. Köməkçi funksiya səssizcə buraxıldı. Ona görə test işləmirsə, əvvəlcə adını yoxla.
 
@@ -93,8 +94,8 @@ RU: При запуске видно только два теста. Вспом�
 
 EN: When we run it, only two tests show up. The helper was silently skipped. So if a test doesn't run, check its name first.
 
-## s09  (1:23.8 to 1:32.5)
-Screen: Code typed in editor: tests/test_failure_demo.py
+## s09  (~1:24)
+Screen: Code: tests/test_failure_demo.py (typed)
 
 **AZ:** İndi qəsdən uğursuz olan bir test yazaq. Gözlənilən dəyər beşdir, amma iki üstəgəl iki dörd edir.
 
@@ -104,8 +105,8 @@ RU: Теперь напишем тест, который нарочно пада
 
 EN: Now let's write a test that fails on purpose. The expected value is five, but two plus two is four.
 
-## s10  (1:32.5 to 1:42.1)
-Screen: Real terminal output: outputs/failure.txt  ·  note: Uğursuzluqda hər iki tərəf görünür
+## s10  (~1:32)
+Screen: Terminal: outputs/failure.txt
 
 **AZ:** pytest sadəcə "assertion failed" yazmır. Hər iki tərəfi göstərir: 4 == 5. Problemi dərhal görürsən.
 
@@ -115,8 +116,8 @@ RU: pytest не пишет просто «assertion failed». Он показы�
 
 EN: pytest doesn't just say "assertion failed". It shows both sides: 4 == 5. You see the problem instantly.
 
-## s11  (1:42.1 to 1:55.2)
-Screen: Code typed in editor: tests/test_exceptions.py
+## s11  (~1:41)
+Screen: Code: tests/test_exceptions.py (typed)
 
 **AZ:** Bəzən düzgün davranış xəta atmaqdır. pytest.raises ilə blokun gözlənilən xətanı atdığını yoxlayırsan. as exc_info ilə xətanı tutub mesajını da yoxlaya bilərsən.
 
@@ -126,8 +127,8 @@ RU: Иногда правильное поведение — это выброс
 
 EN: Sometimes the correct behavior is to raise an error. With pytest.raises you check that the block raises the expected error. With as exc_info you can catch it and check its message too.
 
-## s12  (1:55.2 to 2:01.0)
-Screen: Real terminal output: outputs/exceptions.txt  ·  note: Xəta yoxdursa = uğursuz test
+## s12  (~1:54)
+Screen: Terminal: outputs/exceptions.txt
 
 **AZ:** Hər iki test keçir. Blok xəta atmasaydı, test uğursuz olardı.
 
@@ -137,8 +138,8 @@ RU: Оба теста проходят. Если бы блок не выброс
 
 EN: Both tests pass. If the block didn't raise, the test would fail.
 
-## s13  (2:01.0 to 2:10.6)
-Screen: Real terminal output: outputs/floatprint.txt
+## s13  (~1:59)
+Screen: Terminal: outputs/floatprint.txt
 
 **AZ:** Float riyaziyyatı dəqiq deyil. 0.1 + 0.2 tam olaraq 0.3 vermir.
 
@@ -148,8 +149,8 @@ RU: Арифметика с float неточна. 0.1 + 0.2 не даёт ров
 
 EN: Float math is inexact. 0.1 + 0.2 doesn't give exactly 0.3.
 
-## s14  (2:10.6 to 2:15.5)
-Screen: Code typed in editor: tests/test_floats.py
+## s14  (~2:09)
+Screen: Code: tests/test_floats.py (typed)
 
 **AZ:** Ona görə qiymətləri və cəmləri pytest.approx ilə müqayisə et.
 
@@ -159,8 +160,8 @@ RU: Поэтому сравнивай цены и суммы через pytest.a
 
 EN: So compare prices and totals with pytest.approx.
 
-## s15  (2:15.5 to 2:24.5)
-Screen: Real terminal output: outputs/floats.txt  ·  note: Float-ları == ilə müqayisə etmə
+## s15  (~2:14)
+Screen: Terminal: outputs/floats.txt
 
 **AZ:** İndi hər iki test keçir. Yadda saxla: hesablanmış float-ları heç vaxt == ilə müqayisə etmə.
 
@@ -170,7 +171,7 @@ RU: Теперь оба теста проходят. Запомни: никог�
 
 EN: Now both tests pass. Remember: never compare computed floats with ==.
 
-## s16  (2:24.5 to 2:40.0)
+## s16  (~2:23)
 Screen: Table: Gündəlik bayraqlar
 
 **AZ:** pytest standart olaraq hər şeyi işlədir, amma çox vaxt daha az işlətmək istəyəcəksən. -v ətraflı, -q qısa çıxış verir, -x ilk uğursuzluqda dayanır, -k isə adlara görə seçir.
@@ -181,8 +182,8 @@ RU: По умолчанию pytest запускает всё, но часто н
 
 EN: By default pytest runs everything, but you'll often want to run less. -v is verbose, -q is quiet, -x stops at the first failure, and -k selects tests by name.
 
-## s17  (2:40.0 to 2:48.6)
-Screen: Real terminal output: outputs/k.txt
+## s17  (~2:39)
+Screen: Terminal: outputs/k.txt
 
 **AZ:** Məsələn, -k product yalnız adında product olan dörd testi seçir, qalan səkkizi kənarda qalır.
 
@@ -192,8 +193,8 @@ RU: Например, -k product выбирает только четыре те
 
 EN: For example, -k product picks only the four tests with product in their name; the other eight are left out.
 
-## s18  (2:48.6 to 2:57.5)
-Screen: Real terminal output: outputs/x.txt  ·  note: Debaq dövrü: pytest -x -k "..."
+## s18  (~2:47)
+Screen: Terminal: outputs/x.txt
 
 **AZ:** -x ilə pytest ilk uğursuz testdə dayanır. Debaq zamanı -x ilə -k-nı birlikdə işlət.
 
@@ -203,8 +204,8 @@ RU: С -x pytest останавливается на первом упавшем
 
 EN: With -x, pytest stops at the first failing test. When debugging, use -x together with -k.
 
-## s19  (2:57.5 to 3:09.0)
-Screen: Code typed in editor: tests/test_products_api.py
+## s19  (~2:56)
+Screen: Code: tests/test_products_api.py (typed)
 
 **AZ:** İndi hamısını TestMarket Lab-a qarşı birləşdirək. Bu testlər real API-yə sorğu göndərir: statusu, siyahını və hər məhsulun sahələrini yoxlayır.
 
@@ -214,8 +215,8 @@ RU: Теперь соберём всё вместе против TestMarket Lab.
 
 EN: Now let's put it together against TestMarket Lab. These tests call the real API: they check the status, the list, and each product's fields.
 
-## s20  (3:09.0 to 3:17.9)
-Screen: Code typed in editor: tests/test_products_api.py  ·  note: params → ?category=electronics
+## s20  (~3:08)
+Screen: Code: tests/test_products_api.py (held)
 
 **AZ:** Diqqət et: params arqumenti sorğu sətrini, yəni ?category=electronics hissəsini sənin üçün qurur.
 
@@ -225,8 +226,8 @@ RU: Обрати внимание: аргумент params сам собирае
 
 EN: Notice: the params argument builds the query string, the ?category=electronics part, for you.
 
-## s21  (3:17.9 to 3:26.7)
-Screen: Real terminal output: outputs/api.txt
+## s21  (~3:17)
+Screen: Terminal: outputs/api.txt
 
 **AZ:** Tətbiq işləyir və üç testin hamısı keçir. Əsl API testləri də sadəcə assert-li test funksiyalarıdır.
 
@@ -236,7 +237,7 @@ RU: Приложение работает, и все три теста прох�
 
 EN: The app is running and all three tests pass. Real API tests are still just test functions with asserts.
 
-## s22  (3:26.7 to 3:41.8)
+## s22  (~3:26)
 Screen: Bullet list: Yadda saxla
 
 **AZ:** Xülasə: test_ adlı funksiya və assert. Ad səhvdirsə, test səssizcə buraxılır. Xəta üçün pytest.raises, float üçün pytest.approx. Debaq üçün -x və -k.
@@ -247,7 +248,7 @@ RU: Итог: функция с именем test_ и assert. Если имя н
 
 EN: Summary: a function named test_ plus assert. A wrong name means the test is silently skipped. pytest.raises for errors, pytest.approx for floats. -x and -k for debugging.
 
-## s23  (3:41.8 to 3:51.1)
+## s23  (~3:39)
 Screen: Title card: Növbəti: Modul 2
 
 **AZ:** Saytdakı tapşırıqları yerinə yetir. Növbəti modulda fixture-lar və parametrize ilə tanış olacağıq. Görüşənədək!
