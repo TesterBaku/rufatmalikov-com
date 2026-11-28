@@ -60,6 +60,19 @@ def wav_len(p):
 def to_wav(src, dst):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", "22050", dst], check=True)
 
+def run_edge_tts(cmd, tries=5):
+    """Run edge-tts, retrying with backoff: Microsoft's voice service sometimes drops the connection."""
+    import time
+    for n in range(1, tries + 1):
+        r = subprocess.run(cmd)
+        if r.returncode == 0:
+            return
+        if n == tries:
+            raise SystemExit(f"edge-tts failed {tries} times in a row; check the internet connection and run again")
+        wait = 2 ** n
+        print(f"edge-tts failed (try {n} of {tries}), retrying in {wait} s ...", flush=True)
+        time.sleep(wait)
+
 def make_voice(engine, edge_voice):
     own = os.path.join(HERE, "voice", "own"); syn = os.path.join(HERE, "voice", "synthetic-" + (engine if engine == "piper" else "edge-" + edge_voice))
     act = os.path.join(HERE, "voice", "_active"); os.makedirs(syn, exist_ok=True); os.makedirs(act, exist_ok=True)
@@ -81,8 +94,8 @@ def make_voice(engine, edge_voice):
             if stale or not os.path.exists(sp):
                 if engine == "edge":
                     mp3 = sp[:-4] + ".mp3"
-                    subprocess.run([sys.executable, "-m", "edge_tts", "--voice", edge_voice, "--rate=-5%", "--text", say,
-                                    "--write-media", mp3], check=True)
+                    run_edge_tts([sys.executable, "-m", "edge_tts", "--voice", edge_voice, "--rate=-5%", "--text", say,
+                                  "--write-media", mp3])
                     tmp = sp + ".tmp.wav"; to_wav(mp3, tmp); os.remove(mp3)
                     # add 0.15 s lead and 0.45 s tail like the piper clips
                     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-af",
