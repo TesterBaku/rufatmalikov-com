@@ -81,7 +81,7 @@ def make_voice(engine, edge_voice):
             if stale or not os.path.exists(sp):
                 if engine == "edge":
                     mp3 = sp[:-4] + ".mp3"
-                    subprocess.run([sys.executable, "-m", "edge_tts", "--voice", edge_voice, "--rate", "-5%", "--text", say,
+                    subprocess.run([sys.executable, "-m", "edge_tts", "--voice", edge_voice, "--rate=-5%", "--text", say,
                                     "--write-media", mp3], check=True)
                     tmp = sp + ".tmp.wav"; to_wav(mp3, tmp); os.remove(mp3)
                     # add 0.15 s lead and 0.45 s tail like the piper clips

@@ -13,6 +13,6 @@ text = " ".join(expand(s["say"]) for s in SEGMENTS[:2])
 out = os.path.join(HERE, "samples"); os.makedirs(out, exist_ok=True)
 for name, voice in [("banu", "az-AZ-BanuNeural"), ("babek", "az-AZ-BabekNeural")]:
     path = os.path.join(out, f"sample-{name}.mp3")
-    subprocess.run([sys.executable, "-m", "edge_tts", "--voice", voice, "--rate", "-5%",
+    subprocess.run([sys.executable, "-m", "edge_tts", "--voice", voice, "--rate=-5%",
                     "--text", text, "--write-media", path], check=True)
     print("wrote", path)
