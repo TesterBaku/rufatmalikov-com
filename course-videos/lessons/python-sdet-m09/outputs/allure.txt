@@ -1,0 +1,7 @@
+pytest -q --alluredir=allure-results && ls allure-results | head -4
+...s.                                                                    [100%]
+4 passed, 1 skipped in 1.06s
+158d00ec-cbea-4777-b4bb-ef1ac9f46dc8-container.json
+16b4cc99-6d28-4384-a4c8-c7b28416dcb5-container.json
+2571ea97-144d-4887-aa16-85d0dfc9309a-container.json
+281d2e3f-e40e-4580-9364-43af6b5c6ea6-container.json

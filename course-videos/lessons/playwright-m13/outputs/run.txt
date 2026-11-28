@@ -1,0 +1,12 @@
+npx playwright test --project=chromium
+
+Running 7 tests using 1 worker
+
+[1/7] [setup] › tests/auth/auth.setup.js:9:3 › login: customer@test.io
+[2/7] [setup] › tests/auth/auth.setup.js:9:3 › login: admin@test.io
+[3/7] [chromium] › tests/api/orders-api.spec.js:3:1 › POST /api/orders sifariş yaradır
+[4/7] [chromium] › tests/api/orders-api.spec.js:13:1 › GET /api/orders yeni sifarişi qaytarır
+[5/7] [chromium] › tests/api/orders-api.spec.js:22:1 › boş items ilə 400 qaytarır
+[6/7] [chromium] › tests/shop/profile.spec.js:4:1 › müştəri adını yeniləyir
+[7/7] [chromium] › tests/shop/smoke.spec.js:3:1 › tətbiq açılır
+  7 passed (2.0s)

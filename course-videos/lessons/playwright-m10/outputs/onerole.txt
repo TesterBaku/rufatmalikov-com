@@ -1,0 +1,9 @@
+npx playwright test
+
+Running 3 tests using 2 workers
+
+  ✓  1 [setup] › tests/setup/auth.setup.ts:4:1 › müştəri kimi autentifikasiya (334ms)
+  ✓  2 [chromium] › tests/no-admin.spec.ts:3:1 › müştəri admin panelinə çata bilmir (221ms)
+  ✓  3 [chromium] › tests/profile.spec.ts:3:1 › müştəri profil linkini görür (161ms)
+
+  3 passed (1.6s)

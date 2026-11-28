@@ -1,0 +1,28 @@
+npx playwright test tests/strict.spec.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/strict.spec.ts:3:1 › strict mode pozuntusu (986ms)
+
+
+  1) [chromium] › tests/strict.spec.ts:3:1 › strict mode pozuntusu ─────────────────────────────────
+
+    Error: locator.click: Error: strict mode violation: locator('button') resolved to 17 elements:
+        ...
+
+    Call log:
+      - waiting for locator('button')
+
+
+      3 | test('strict mode pozuntusu', async ({ page }) => {
+      4 |   await page.goto('/products');
+    > 5 |   await page.locator('button').click();   // XƏTA: hansı düymə?
+        |                                ^
+      6 | });
+      7 |
+        at /home/user/playwright-kurs/tests/strict.spec.ts:5:32
+
+    Error Context: test-results/strict-strict-mode-pozuntusu-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/strict.spec.ts:3:1 › strict mode pozuntusu ──────────────────────────────────

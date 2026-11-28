@@ -1,0 +1,16 @@
+pytest
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+testpaths: tests
+collected 1 item
+tests/test_smoke.py F                                                    [100%]
+=================================== FAILURES ===================================
+_________________________ test_products_endpoint_is_up _________________________
+>               sock.connect(sa)
+E               ConnectionRefusedError: [Errno 111] Connection refused
+.venv/lib/python3.13/site-packages/urllib3/util/connection.py:73: ConnectionRefusedError
+=========================== short test summary info ============================
+FAILED tests/test_smoke.py::test_products_endpoint_is_up - requests.exception...
+============================== 1 failed in 0.16s ===============================

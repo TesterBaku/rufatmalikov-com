@@ -1,0 +1,14 @@
+FROM mcr.microsoft.com/playwright:v1.52.0-noble
+
+WORKDIR /app
+
+# Asılılıq manifestlərini əvvəl kopyalayın — Docker bu layeri dəyişənə qədər keşləyir
+COPY package.json package-lock.json ./
+
+RUN npm ci
+# Brauzerlər artıq əsas obrazda quraşdırılmışdır —
+# əlavə quraşdırma addımı tələb olunmur
+
+COPY . .
+
+CMD ["npx", "playwright", "test", "--project=chromium", "--project=firefox"]

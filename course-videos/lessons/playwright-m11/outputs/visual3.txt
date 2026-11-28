@@ -1,0 +1,24 @@
+npx playwright test tests/visual --project=chromium
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/visual/product-card.spec.ts:3:1 › məhsul kartı bazis xəttinə uyğundur (427ms)
+
+
+  1) [chromium] › tests/visual/product-card.spec.ts:3:1 › məhsul kartı bazis xəttinə uyğundur ──────
+
+    Error: expect(locator).toHaveScreenshot(expected) failed
+
+    Locator: locator('.product-card').first()
+      237 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: product-card.png
+
+    attachment #1: product-card (image/png) ────────────────────────────────────────────────────────
+    Expected: tests/visual/product-card.spec.ts-snapshots/product-card-chromium-linux.png
+    Received: test-results/visual-product-card-məhsul-kartı-bazis-xəttinə-uyğundur-chromium/product-card-actual.png
+    Diff:     test-results/visual-product-card-məhsul-kartı-bazis-xəttinə-uyğundur-chromium/product-card-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/visual/product-card.spec.ts:3:1 › məhsul kartı bazis xəttinə uyğundur ───────

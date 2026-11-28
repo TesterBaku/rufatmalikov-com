@@ -1,0 +1,15 @@
+pytest tests/test_login_json.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/python-sdet/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+plugins: playwright-0.10.0
+collecting ... collected 4 items
+
+tests/test_login_json.py::test_login_from_json[case0] PASSED             [ 25%]
+tests/test_login_json.py::test_login_from_json[case1] PASSED             [ 50%]
+tests/test_login_json.py::test_login_from_json[case2] PASSED             [ 75%]
+tests/test_login_json.py::test_login_from_json[case3] PASSED             [100%]
+
+============================== 4 passed in 0.21s ===============================

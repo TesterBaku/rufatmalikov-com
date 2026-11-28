@@ -1,0 +1,5 @@
+# requirements.txt (pin everything you've installed)
+pytest
+requests
+pytest-playwright
+pytest-html

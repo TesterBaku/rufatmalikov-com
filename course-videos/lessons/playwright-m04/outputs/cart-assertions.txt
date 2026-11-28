@@ -1,0 +1,8 @@
+npx playwright test tests/starter/mod4/cart-assertions.spec.js
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/starter/mod4/cart-assertions.spec.js:12:3 › Səbət assertion-ları › boş səbət boş vəziyyət mesajını göstərir (433ms)
+  ✓  2 tests/starter/mod4/cart-assertions.spec.js:20:3 › Səbət assertion-ları › dolu səbət: sətirlər, cəm, ödəniş keçidi (2.1s)
+
+  2 passed (3.2s)

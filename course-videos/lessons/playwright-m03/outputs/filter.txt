@@ -1,0 +1,9 @@
+npx playwright test filter
+
+Running 3 tests using 2 workers
+
+  ✓  2 [chromium] › tests/actions/product-filter-actions.spec.ts:10:1 › label ilə seç (1.9s)
+  ✓  1 [chromium] › tests/actions/product-filter-actions.spec.ts:3:1 › value ilə seç (1.9s)
+  ✓  3 [chromium] › tests/actions/product-filter-actions.spec.ts:17:1 › üçü birlikdə (1.8s)
+
+  3 passed (4.4s)

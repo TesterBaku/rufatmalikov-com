@@ -1,0 +1,11 @@
+cd ../testmarket-lab && npm start
+
+> testmarket-lab@1.0.0 start
+> node src/server.js
+
+Database initialized
+Database seeded successfully
+Demo accounts:
+  Customer: customer@test.io / customer123
+  Admin:    admin@test.io / admin123
+TestMarket Lab running at http://localhost:3000

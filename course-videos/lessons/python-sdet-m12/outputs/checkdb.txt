@@ -1,0 +1,2 @@
+python check_db.py
+1 Wireless Mouse 50

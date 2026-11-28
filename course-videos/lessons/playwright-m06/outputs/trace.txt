@@ -1,0 +1,8 @@
+npx playwright test --grep @smoke --project chromium --trace on
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › tests/smoke.spec.ts:3:1 › ana səhifə yüklənir @smoke (201ms)
+  ✓  2 [chromium] › tests/smoke.spec.ts:8:1 › məhsullar səhifəsi yüklənir @smoke (935ms)
+
+  2 passed (1.7s)

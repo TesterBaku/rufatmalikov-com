@@ -1,0 +1,9 @@
+npx playwright test --project=admin-chromium
+
+Running 3 tests using 1 worker
+
+  ✓  1 [setup] › tests/setup/auth.setup.ts:7:1 › müştəri kimi autentifikasiya (312ms)
+  ✓  2 [setup] › tests/setup/auth.setup.ts:16:1 › admin kimi autentifikasiya (253ms)
+  ✓  3 [admin-chromium] › tests/admin/admin.spec.ts:3:1 › admin admin panelinə çatır (119ms)
+
+  3 passed (1.6s)

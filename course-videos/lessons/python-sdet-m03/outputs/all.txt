@@ -1,0 +1,22 @@
+pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/python-sdet/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 11 items
+
+tests/test_delete.py::test_delete_product PASSED                         [  9%]
+tests/test_get.py::test_get_collection PASSED                            [ 18%]
+tests/test_get.py::test_get_single_resource PASSED                       [ 27%]
+tests/test_get.py::test_get_with_query_params PASSED                     [ 36%]
+tests/test_headers.py::test_response_content_type PASSED                 [ 45%]
+tests/test_headers.py::test_send_request_headers PASSED                  [ 54%]
+tests/test_orders.py::test_place_order_computes_total PASSED             [ 63%]
+tests/test_post.py::test_create_product PASSED                           [ 72%]
+tests/test_product_lifecycle.py::test_product_crud_lifecycle PASSED      [ 81%]
+tests/test_put.py::test_update_product PASSED                            [ 90%]
+tests/test_response_anatomy.py::test_response_anatomy PASSED             [100%]
+
+============================== 11 passed in 0.78s ==============================

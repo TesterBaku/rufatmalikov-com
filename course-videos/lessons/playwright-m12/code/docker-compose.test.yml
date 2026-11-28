@@ -1,0 +1,13 @@
+# docker-compose.test.yml
+services:
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      BASE_URL: http://app:3000
+    volumes:
+      - ./playwright-report:/app/playwright-report

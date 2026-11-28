@@ -1,0 +1,16 @@
+pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/python-sdet/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+testpaths: tests
+plugins: playwright-0.10.0
+collecting ... collected 4 items
+
+tests/test_auto_wait.py::test_search_filters_the_list[chromium] PASSED   [ 25%]
+tests/test_first_browser.py::test_products_page_loads[chromium] PASSED   [ 50%]
+tests/test_login_ui.py::test_login_succeeds[chromium] PASSED             [ 75%]
+tests/test_seed_then_ui.py::test_products_page_shows_the_seed[chromium] PASSED [100%]
+
+============================== 4 passed in 4.70s ===============================

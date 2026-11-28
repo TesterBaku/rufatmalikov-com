@@ -20,7 +20,7 @@ pytest testləri necə tapır, niyə sadə assert kifayətdir, pytest.raises və
 
 💬 Subtitrlər: Azərbaycanca, Русский, English.
 RU: Бесплатный курс Python for SDETs на азербайджанском, модуль 1: основы pytest. Субтитры на русском.
-EN: Free Python for SDETs course in Azerbaijani, Module 1: pytest fundamentals. English subtitles available; the English version of the lesson page is at https://rufatmalikov.com/python-sdet/module-1/
+EN: Free Python for SDETs course in Azerbaijani, Module 1: pytest fundamentals. English subtitles available; the English version of the lesson page is at https://rufatmalikov.com/en/python-sdet/module-1/
 
 # Tags
 pytest, python, sdet, test automation, api testing, requests, qa, azərbaycan dilində, python kursu, avtomatlaşdırma, testmarket lab, pytest.raises, pytest.approx

@@ -1,0 +1,6 @@
+playwright-kurs/
+├── tests/
+│   └── example.spec.ts
+├── playwright.config.ts
+├── package.json
+└── node_modules/

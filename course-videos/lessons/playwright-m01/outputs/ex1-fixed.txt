@@ -1,0 +1,3 @@
+npx tsx exercises/mod1/exercise-1-fixed.ts
+Salam!
+Tapşırıq 1 tamamlandı

@@ -1,0 +1,17 @@
+pytest -ra --html=report.html --self-contained-html
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+testpaths: tests
+plugins: playwright-0.10.0, html-4.2.0, metadata-3.1.1, allure-pytest-2.16.2
+collected 9 items
+
+tests/api/test_login_matrix.py ....                                      [ 44%]
+tests/api/test_negative.py .                                             [ 55%]
+tests/api/test_orders.py .                                               [ 66%]
+tests/api/test_products.py ..                                            [ 88%]
+tests/ui/test_login.py .                                                 [100%]
+
+------- Generated html report: file:///home/user/python-sdet/report.html -------
+============================== 9 passed in 1.23s ===============================

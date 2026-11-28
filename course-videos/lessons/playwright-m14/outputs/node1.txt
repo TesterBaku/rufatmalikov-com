@@ -1,0 +1,2 @@
+node check-db.js
+1 Wireless Mouse 50

@@ -1,0 +1,12 @@
+pytest tests/test_seed_then_ui.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/python-sdet/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+plugins: playwright-0.10.0
+collecting ... collected 1 item
+
+tests/test_seed_then_ui.py::test_products_page_shows_the_seed[chromium] PASSED [100%]
+
+============================== 1 passed in 1.43s ===============================

@@ -1,0 +1,7 @@
+npx playwright test tests/cart.spec.ts
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/cart.spec.ts:3:1 › səbətə əlavə et və sayı yoxla (2.1s)
+
+  1 passed (2.7s)

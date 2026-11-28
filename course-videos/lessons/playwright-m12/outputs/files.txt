@@ -1,0 +1,7 @@
+find test-results -type f
+test-results/.last-run.json
+test-results/home-ana-səhifədə-salamlama-retry1/error-context.md
+test-results/home-ana-səhifədə-salamlama-retry1/trace.zip
+test-results/home-ana-səhifədə-salamlama-retry1/test-failed-1.png
+test-results/home-ana-səhifədə-salamlama/error-context.md
+test-results/home-ana-səhifədə-salamlama/test-failed-1.png

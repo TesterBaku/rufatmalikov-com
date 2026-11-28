@@ -1,0 +1,11 @@
+npx tsx exercises/mod1/exercise-4.ts
+Test başlayır...
+Login səhifəsinə keçildi
+Login formu göndərildi
+Test tamamlandı!
+Keçildi: /auth/login
+Gözlənildi: #email
+#email dolduruldu: customer@test.io
+#password dolduruldu: customer123
+Klik edildi: button[type="submit"]
+Ekran görüntüsü alındı

@@ -1,0 +1,6 @@
+[
+  { "email": "customer@test.io", "password": "customer123", "expected": 200 },
+  { "email": "customer@test.io", "password": "wrong",       "expected": 401 },
+  { "email": "ghost@test.io",    "password": "whatever",    "expected": 401 },
+  { "email": "customer@test.io", "password": "",            "expected": 400 }
+]

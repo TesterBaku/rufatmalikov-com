@@ -1,0 +1,8 @@
+npx tsx exercises/mod1/strings.ts
+Keçildi: http://localhost:3000/login
+Keçildi: ${url}
+true
+true
+false
+Submit
+login

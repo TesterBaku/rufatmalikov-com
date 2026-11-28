@@ -1,0 +1,7 @@
+pip install pytest-html
+Collecting pytest-html
+  Using cached pytest_html-4.2.0-py3-none-any.whl.metadata (4.0 kB)
+Collecting pytest-metadata>=2 (from pytest-html)
+  Using cached pytest_metadata-3.1.1-py3-none-any.whl.metadata (8.6 kB)
+Installing collected packages: pytest-metadata, pytest-html
+Successfully installed pytest-html-4.2.0 pytest-metadata-3.1.1

@@ -1,0 +1,27 @@
+npx playwright test tests/home.spec.js --retries=1
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/home.spec.js:3:1 › ana səhifənin başlığı (165ms)
+  ✘  2 tests/home.spec.js:8:1 › ana səhifədə salamlama (5.1s)
+  ✘  3 tests/home.spec.js:8:1 › ana səhifədə salamlama (retry #1) (5.2s)
+
+
+  1) tests/home.spec.js:8:1 › ana səhifədə salamlama ───────────────────────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('heading', { level: 1 })
+    Expected: "Xoş gəldiniz"
+    Received: "Welcome to TestMarket Lab"
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/home-ana-səhifədə-salamlama-retry1/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/home-ana-səhifədə-salamlama-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/home.spec.js:8:1 › ana səhifədə salamlama ────────────────────────────────────────────────
+  1 passed (11.6s)

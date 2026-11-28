@@ -1,0 +1,4 @@
+npx tsx exercises/mod1/exercise-2.ts
+Admin: { email: 'admin@test.io', password: 'customer123', role: 'admin' }
+Aksesuarlar: [ 'Siçan', 'Klaviatura' ]
+Destructure: admin@test.io admin

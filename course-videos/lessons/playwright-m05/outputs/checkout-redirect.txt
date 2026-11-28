@@ -1,0 +1,7 @@
+npx playwright test tests/starter/mod5/checkout-redirect.spec.js
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/starter/mod5/checkout-redirect.spec.js:15:3 › Ödəniş yönləndirməsi › sifariş vermək sifariş səhifəsinə yönləndirir (2.2s)
+
+  1 passed (2.7s)

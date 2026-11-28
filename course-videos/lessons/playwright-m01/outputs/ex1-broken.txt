@@ -1,0 +1,10 @@
+npx tsx exercises/mod1/exercise-1.ts
+/home/user/playwright-kurs/exercises/mod1/exercise-1.ts:4
+TIMEOUT = 50000;  // Bu icazəlidirmi?
+^
+
+TypeError: Assignment to constant variable.
+    at message (/home/user/playwright-kurs/exercises/mod1/exercise-1.ts:4:1)
+    at Object.<anonymous> (/home/user/playwright-kurs/exercises/mod1/exercise-1.ts:14:36)
+
+Node.js v22.23.5

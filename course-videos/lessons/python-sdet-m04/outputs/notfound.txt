@@ -1,0 +1,13 @@
+pytest tests/test_not_found.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/python-sdet/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+collecting ... collected 3 items
+
+tests/test_not_found.py::test_get_missing_product PASSED                 [ 33%]
+tests/test_not_found.py::test_update_missing_product PASSED              [ 66%]
+tests/test_not_found.py::test_delete_missing_product PASSED              [100%]
+
+============================== 3 passed in 0.02s ===============================

@@ -1,0 +1,3 @@
+pytest -q
+.......x........                                                         [100%]
+15 passed, 1 xfailed in 0.40s

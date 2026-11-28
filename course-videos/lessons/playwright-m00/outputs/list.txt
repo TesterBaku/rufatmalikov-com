@@ -1,0 +1,9 @@
+npx playwright test --list
+Listing tests:
+  [chromium] › example.spec.ts:3:1 › has title
+  [chromium] › example.spec.ts:10:1 › get started link
+  [firefox] › example.spec.ts:3:1 › has title
+  [firefox] › example.spec.ts:10:1 › get started link
+  [webkit] › example.spec.ts:3:1 › has title
+  [webkit] › example.spec.ts:10:1 › get started link
+Total: 6 tests in 1 file

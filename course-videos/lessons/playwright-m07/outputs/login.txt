@@ -1,0 +1,7 @@
+npx playwright test tests/login.spec.ts
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/login.spec.ts:4:1 › müştəri daxil ola bilər (371ms)
+
+  1 passed (985ms)

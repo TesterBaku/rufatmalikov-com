@@ -1,0 +1,12 @@
+CI=true npx playwright test
+Error: item focused with '.only' is not allowed due to the 'forbidOnly' option in '../playwright.config.js': "home.spec.js ana səhifənin başlığı"
+
+   at home.spec.js:3
+
+  1 | const { test, expect } = require('@playwright/test');
+  2 |
+> 3 | test.only('ana səhifənin başlığı', async ({ page }) => {
+    |      ^
+  4 |   await page.goto('/');
+  5 |   await expect(page).toHaveTitle(/TestMarket Lab/);
+  6 | });

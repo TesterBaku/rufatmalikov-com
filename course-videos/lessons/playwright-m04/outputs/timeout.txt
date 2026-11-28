@@ -1,0 +1,29 @@
+npx playwright test tests/starter/mod4/timeout.spec.js
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/starter/mod4/timeout.spec.js:3:1 › qısa vaxt aşımı — tez uğursuz ol (2.0s)
+
+  1) tests/starter/mod4/timeout.spec.js:3:1 › qısa vaxt aşımı — tez uğursuz ol ─────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.instant-feedback')
+    Expected: visible
+    Timeout: 1000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.instant-feedback') with timeout 1000ms
+      - waiting for locator('.instant-feedback')
+
+      3 | test('qısa vaxt aşımı — tez uğursuz ol', async ({ page }) => {
+      4 |   await page.goto('/products');
+    > 5 |   await expect(page.locator('.instant-feedback')).toBeVisible({ timeout: 1_000 });
+        |                                                   ^
+      6 | });
+      7 |
+        at /home/user/playwright-kurs/tests/starter/mod4/timeout.spec.js:5:51
+
+  1 failed
+    tests/starter/mod4/timeout.spec.js:3:1 › qısa vaxt aşımı — tez uğursuz ol ──────────────────────

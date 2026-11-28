@@ -1,0 +1,8 @@
+npx playwright test tests/starter/mod4/value-attribute.spec.js
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/starter/mod4/value-attribute.spec.js:3:1 › doldur, sonra dəyəri yoxla (942ms)
+  ✓  2 tests/starter/mod4/value-attribute.spec.js:12:1 › parol sahəsinin type atributu (87ms)
+
+  2 passed (1.5s)

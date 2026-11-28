@@ -1,0 +1,6 @@
+node devices.js
+Desktop Chrome  { width: 1280, height: 720 } DPR 1 mobil false toxunma false chromium
+iPhone 13       { width: 390, height: 664 } DPR 3 mobil true toxunma true webkit
+Pixel 5         { width: 393, height: 727 } DPR 2.75 mobil true toxunma true chromium
+iPad Pro 11     { width: 834, height: 1194 } DPR 2 mobil true toxunma true webkit
+Cəmi: 207 profil

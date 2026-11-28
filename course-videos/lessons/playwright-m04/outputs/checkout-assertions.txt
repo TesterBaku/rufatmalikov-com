@@ -1,0 +1,8 @@
+npx playwright test tests/starter/mod4/checkout-assertions.spec.js
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/starter/mod4/checkout-assertions.spec.js:15:3 › Ödəniş assertion-ları › sifariş vermək təsdiq səhifəsinə aparır (2.4s)
+  ✓  2 tests/starter/mod4/checkout-assertions.spec.js:29:3 › Ödəniş assertion-ları › boş forma HTML5 validasiyası ilə bloklanır (2.2s)
+
+  2 passed (5.2s)

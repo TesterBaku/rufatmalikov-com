@@ -1,0 +1,20 @@
+npx playwright test tests/mobile --project=chromium --project=mobile-chrome
+
+Running 2 tests using 2 workers
+
+  ✓  1 [mobile-chrome] › tests/mobile/nav.spec.ts:3:1 › mobil naviqasiya hamburger menyudadır (182ms)
+  ✘  2 [chromium] › tests/mobile/nav.spec.ts:3:1 › mobil naviqasiya hamburger menyudadır (5.1s)
+
+
+  1) [chromium] › tests/mobile/nav.spec.ts:3:1 › mobil naviqasiya hamburger menyudadır ─────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Open navigation' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+  1 failed
+    [chromium] › tests/mobile/nav.spec.ts:3:1 › mobil naviqasiya hamburger menyudadır ──────────────
+  1 passed (5.7s)

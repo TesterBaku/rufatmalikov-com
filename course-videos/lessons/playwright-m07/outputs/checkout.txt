@@ -1,0 +1,7 @@
+npx playwright test tests/checkout.spec.ts
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/checkout.spec.ts:5:1 › təsadüfi çatdırılma məlumatları ilə ödəniş (2.3s)
+
+  1 passed (3.1s)

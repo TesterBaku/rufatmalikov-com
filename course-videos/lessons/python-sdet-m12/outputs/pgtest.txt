@@ -1,0 +1,11 @@
+pytest tests/test_pg_order.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/python-sdet/.venv/bin/python3
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+plugins: playwright-0.10.0, html-4.2.0, metadata-3.1.1, allure-pytest-2.16.2
+collecting ... collected 1 item
+
+tests/test_pg_order.py::test_order_row_in_postgres PASSED                [100%]
+
+============================== 1 passed in 0.07s ===============================

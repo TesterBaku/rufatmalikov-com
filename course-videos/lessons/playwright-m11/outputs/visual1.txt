@@ -1,0 +1,18 @@
+npx playwright test tests/visual --project=chromium
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/visual/product-card.spec.ts:3:1 › məhsul kartı bazis xəttinə uyğundur (389ms)
+
+
+  1) [chromium] › tests/visual/product-card.spec.ts:3:1 › məhsul kartı bazis xəttinə uyğundur ──────
+
+    Error: A snapshot doesn't exist at /home/user/playwright-kurs/tests/visual/product-card.spec.ts-snapshots/product-card-chromium-linux.png, writing actual.
+
+    attachment #1: product-card (image/png) ────────────────────────────────────────────────────────
+    Expected: tests/visual/product-card.spec.ts-snapshots/product-card-chromium-linux.png
+    Received: test-results/visual-product-card-məhsul-kartı-bazis-xəttinə-uyğundur-chromium/product-card-actual.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/visual/product-card.spec.ts:3:1 › məhsul kartı bazis xəttinə uyğundur ───────

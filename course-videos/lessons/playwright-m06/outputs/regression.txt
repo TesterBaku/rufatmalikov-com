@@ -1,0 +1,7 @@
+npx playwright test --grep @regression --project chromium
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › tests/smoke.spec.ts:13:1 › ödəniş daxil olmadıqda login-ə yönləndirir @regression (146ms)
+
+  1 passed (658ms)

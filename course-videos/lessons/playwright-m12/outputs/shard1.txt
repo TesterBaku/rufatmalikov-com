@@ -1,0 +1,8 @@
+npx playwright test --shard=1/4
+
+Running 2 tests using 1 worker, shard 1 of 4
+
+  ✓  1 tests/api-orders.spec.js:3:1 › POST /api/orders 201 qaytarır (35ms)
+  ✓  2 tests/api-orders.spec.js:10:1 › boş items 400 qaytarır (16ms)
+
+  2 passed (710ms)

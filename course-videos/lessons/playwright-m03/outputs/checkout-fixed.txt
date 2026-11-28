@@ -1,0 +1,9 @@
+npx playwright test checkout
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › tests/actions/checkout-actions.spec.ts:18:3 › Checkout › tam form (2.2s)
+  ✓  2 [chromium] › tests/actions/checkout-actions.spec.ts:28:3 › Checkout › Tab ilə (2.9s)
+  ✓  3 [chromium] › tests/actions/checkout-actions.spec.ts:41:3 › Checkout › boş form (2.1s)
+
+  3 passed (7.7s)

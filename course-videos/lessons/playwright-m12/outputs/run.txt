@@ -1,0 +1,14 @@
+npx playwright test
+
+Running 8 tests using 1 worker
+
+  ✓  1 tests/api-orders.spec.js:3:1 › POST /api/orders 201 qaytarır (37ms)
+  ✓  2 tests/api-orders.spec.js:10:1 › boş items 400 qaytarır (17ms)
+  ✓  3 tests/api-products.spec.js:3:1 › GET /api/products 200 qaytarır (31ms)
+  ✓  4 tests/api-products.spec.js:8:1 › kateqoriya filtri işləyir (31ms)
+  ✓  5 tests/home.spec.js:3:1 › ana səhifənin başlığı (211ms)
+  ✓  6 tests/home.spec.js:8:1 › ana səhifədə salamlama (218ms)
+  ✓  7 tests/products.spec.js:3:1 › məhsullar siyahısı görünür (1.1s)
+  ✓  8 tests/products.spec.js:9:1 › axtarış nəticəni daraldır (1.9s)
+
+  8 passed (4.2s)

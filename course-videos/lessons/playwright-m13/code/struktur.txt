@@ -1,0 +1,25 @@
+capstone-tests/
+├── pages/
+│   ├── BasePage.js           ← ortaq lokatör köməkçiləri + naviqasiya
+│   ├── LoginPage.js
+│   ├── ProductPage.js
+│   ├── CartPage.js
+│   ├── CheckoutPage.js
+│   └── AdminDashboardPage.js
+├── fixtures/
+│   ├── auth.fixture.js       ← customerPage / adminPage daxil edir
+│   └── test-data.fixture.js  ← apiHelper + testData fabrikaları daxil edir
+├── utils/
+│   ├── ApiHelper.js          ← hər REST endpoint-i sarır
+│   └── TestData.js           ← test məlumatları üçün fabrika metodları
+├── tests/
+│   ├── auth/
+│   ├── shop/
+│   ├── admin/
+│   ├── api/
+│   └── visual/
+├── auth/
+│   ├── customer.json         ← saxlanmış storageState (gitignore-da)
+│   └── admin.json
+├── playwright.config.js
+└── package.json

@@ -1,0 +1,7 @@
+npx playwright test tests/builtin-fixtures.spec.ts
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/builtin-fixtures.spec.ts:4:1 › API vasitəsilə məhsul əlavə et, UI-da yoxla (980ms)
+
+  1 passed (1.6s)

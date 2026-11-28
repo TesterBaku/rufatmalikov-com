@@ -1,0 +1,8 @@
+npx playwright test tests/network
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/network/testmarket-mock.spec.ts:4:1 › mock cavab brauzerə çatır (125ms)
+  ✓  2 tests/network/testmarket-mock.spec.ts:16:1 › 500 xətası simulyasiya olunur (67ms)
+
+  2 passed (870ms)

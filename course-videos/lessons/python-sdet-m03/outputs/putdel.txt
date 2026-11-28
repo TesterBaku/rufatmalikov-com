@@ -1,0 +1,12 @@
+pytest tests/test_put.py tests/test_delete.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/python-sdet/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+collecting ... collected 2 items
+
+tests/test_put.py::test_update_product PASSED                            [ 50%]
+tests/test_delete.py::test_delete_product PASSED                         [100%]
+
+============================== 2 passed in 0.35s ===============================

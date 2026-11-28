@@ -1,0 +1,6 @@
+npx playwright test tests/testmarket.spec.ts --project=chromium
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › tests/testmarket.spec.ts:3:1 › TestMarket mağazası açılır
+  1 passed (1.0s)

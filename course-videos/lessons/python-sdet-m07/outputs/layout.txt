@@ -1,0 +1,10 @@
+find pages tests pytest.ini -name "*.py" -o -name "*.ini" | sort
+pages/__init__.py
+pages/login_page.py
+pages/products_page.py
+pytest.ini
+tests/conftest.py
+tests/test_duplicated.py
+tests/test_login_pom.py
+tests/test_login_then_browse.py
+tests/test_products_pom.py

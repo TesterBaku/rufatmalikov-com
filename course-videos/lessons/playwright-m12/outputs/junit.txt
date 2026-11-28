@@ -1,0 +1,4 @@
+head -n 3 results.xml
+<testsuites id="" name="" tests="8" failures="0" skipped="0" errors="0" time="4.201469">
+<testsuite name="api-orders.spec.js" timestamp="2026-11-28T20:15:40.513Z" hostname="" tests="2" failures="0" skipped="0" time="0.054" errors="0">
+<testcase name="POST /api/orders 201 qaytarır" classname="api-orders.spec.js" time="0.037">

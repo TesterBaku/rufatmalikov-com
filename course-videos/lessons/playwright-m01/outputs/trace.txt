@@ -1,0 +1,27 @@
+npx playwright test tests/login.spec.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/login.spec.ts:4:1 › admin can login to dashboard (171ms)
+
+
+  1) [chromium] › tests/login.spec.ts:4:1 › admin can login to dashboard ───────────────────────────
+
+    TypeError: Cannot read properties of undefined (reading 'click')
+
+       at pages/LoginPage.ts:17
+
+      15 |     await this.emailInput.fill(email);
+      16 |     await this.page.getByLabel('Password').fill(password);
+    > 17 |     await this.loginButton.click();
+         |                            ^
+      18 |   }
+      19 | }
+      20 |
+        at LoginPage.login (/home/user/playwright-kurs/tests/pages/LoginPage.ts:17:28)
+        at /home/user/playwright-kurs/tests/login.spec.ts:7:3
+
+    Error Context: test-results/login-admin-can-login-to-dashboard-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/login.spec.ts:4:1 › admin can login to dashboard ────────────────────────────

@@ -1,0 +1,17 @@
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    runs-on: ubuntu-latest
+    steps:
+      # ... checkout, setup, install ...
+      - name: ${{ matrix.browser }}-da testləri işlət
+        run: npx playwright test --project=${{ matrix.browser }}
+      - name: Hesabatı yüklə
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-${{ matrix.browser }}
+          path: playwright-report/

@@ -1,0 +1,10 @@
+find pages fixtures utils tests -type f | sort
+fixtures/auth.fixture.js
+fixtures/test-data.fixture.js
+pages/BasePage.js
+pages/ProfilePage.js
+tests/api/orders-api.spec.js
+tests/auth/auth.setup.js
+tests/shop/profile.spec.js
+tests/shop/smoke.spec.js
+utils/ApiHelper.js

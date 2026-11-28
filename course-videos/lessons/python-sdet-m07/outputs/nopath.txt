@@ -1,0 +1,17 @@
+pytest tests/test_login_pom.py -o pythonpath= -q
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_login_pom.py ___________________
+ImportError while importing test module '/home/user/python-sdet/tests/test_login_pom.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_login_pom.py:2: in <module>
+    from pages.login_page import LoginPage
+E   ModuleNotFoundError: No module named 'pages'
+=========================== short test summary info ============================
+ERROR tests/test_login_pom.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.06s

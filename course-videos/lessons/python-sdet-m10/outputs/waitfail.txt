@@ -1,0 +1,4 @@
+bash wait_for_app.sh; rc=$?; echo; echo "exit code: $rc"
+TestMarket Lab did not start in time
+
+exit code: 1

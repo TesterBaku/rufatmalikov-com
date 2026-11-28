@@ -1,0 +1,7 @@
+npx playwright test --project "Mobile Chrome"
+
+Running 1 test using 1 worker
+
+  ✓  1 [Mobile Chrome] › tests/mobile.spec.ts:3:1 › mobil menyu düyməsi görünür (216ms)
+
+  1 passed (814ms)

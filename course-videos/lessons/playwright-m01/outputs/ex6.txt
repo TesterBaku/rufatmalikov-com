@@ -1,0 +1,7 @@
+npx tsx exercises/mod1/exercise-6.ts
+{
+  baseUrl: 'http://localhost:3000',
+  adminEmail: 'admin@test.io',
+  adminPassword: 'admin123',
+  isCI: true
+}

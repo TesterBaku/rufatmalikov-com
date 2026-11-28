@@ -1,0 +1,8 @@
+npx playwright test tests/products.spec.ts --project chromium
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › tests/products.spec.ts:8:3 › Məhsullar Səhifəsi › məhsul kartlarını göstərir (992ms)
+  ✓  2 [chromium] › tests/products.spec.ts:13:3 › Məhsullar Səhifəsi › axtarış nəticələri filtrləyir (1.8s)
+
+  2 passed (3.3s)

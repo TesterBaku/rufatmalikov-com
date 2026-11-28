@@ -1,0 +1,14 @@
+pytest tests/api/test_login_matrix.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/python-sdet/.venv/bin/python3
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+plugins: playwright-0.10.0, html-4.2.0, metadata-3.1.1, allure-pytest-2.16.2
+collecting ... collected 4 items
+
+tests/api/test_login_matrix.py::test_login_matrix[customer@test.io->200] PASSED [ 25%]
+tests/api/test_login_matrix.py::test_login_matrix[customer@test.io->401] PASSED [ 50%]
+tests/api/test_login_matrix.py::test_login_matrix[ghost@test.io->401] PASSED [ 75%]
+tests/api/test_login_matrix.py::test_login_matrix[customer@test.io->400] PASSED [100%]
+
+============================== 4 passed in 0.17s ===============================

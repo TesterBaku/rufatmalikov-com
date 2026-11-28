@@ -1,0 +1,6 @@
+python try_write.py
+Traceback (most recent call last):
+  File "/home/user/python-sdet/try_write.py", line 7, in <module>
+    con.execute("UPDATE products SET stock = 0 WHERE slug = ?", ("wireless-mouse",))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: attempt to write a readonly database

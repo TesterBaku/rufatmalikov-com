@@ -1,0 +1,13 @@
+npx playwright test upload dialog iframe
+
+Running 7 tests using 2 workers
+
+  ✓  1 [chromium] › tests/actions/dialog-actions.spec.ts:5:3 › Dialoq › confirm: accept (1.0s)
+  ✓  2 [chromium] › tests/actions/dialog-actions.spec.ts:32:3 › Dialoq › confirm: dismiss (1.0s)
+  ✓  4 [chromium] › tests/actions/file-upload-actions.spec.ts:5:1 › fayl yolu ilə (142ms)
+  ✓  5 [chromium] › tests/actions/file-upload-actions.spec.ts:30:1 › Buffer ilə (128ms)
+  ✓  3 [chromium] › tests/actions/dialog-actions.spec.ts:51:3 › Dialoq › prompt: mətnlə cavab (972ms)
+  ✓  6 [chromium] › tests/actions/iframe-actions.spec.ts:17:3 › Iframe › iframe içində doldur (1.0s)
+  ✓  7 [chromium] › tests/actions/iframe-actions.spec.ts:25:3 › Iframe › page içini görmür (930ms)
+
+  7 passed (3.6s)

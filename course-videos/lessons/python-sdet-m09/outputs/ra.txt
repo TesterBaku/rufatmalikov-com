@@ -1,0 +1,22 @@
+pytest -ra --durations=5
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+testpaths: tests
+plugins: playwright-0.10.0, html-4.2.0, metadata-3.1.1, allure-pytest-2.16.2
+collected 5 items
+
+tests/api/test_products.py ...s                                          [ 80%]
+tests/ui/test_login.py .                                                 [100%]
+
+============================= slowest 5 durations ==============================
+0.45s setup    tests/ui/test_login.py::test_login_flow[chromium]
+0.21s call     tests/ui/test_login.py::test_login_flow[chromium]
+0.05s teardown tests/ui/test_login.py::test_login_flow[chromium]
+0.01s call     tests/api/test_products.py::test_products_endpoint_up
+
+(1 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+SKIPPED [1] tests/api/test_products.py:26: demo: a skipped test shows up in the -ra summary
+========================= 4 passed, 1 skipped in 0.74s =========================

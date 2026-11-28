@@ -1,0 +1,13 @@
+pytest tests/test_known_bugs.py -v -rx
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/python-sdet/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+collecting ... collected 1 item
+
+tests/test_known_bugs.py::test_duplicate_product_name_should_conflict XFAIL [100%]
+
+=========================== short test summary info ============================
+XFAIL tests/test_known_bugs.py::test_duplicate_product_name_should_conflict - BUG: duplicate product name returns 500 instead of 409
+============================== 1 xfailed in 0.16s ==============================

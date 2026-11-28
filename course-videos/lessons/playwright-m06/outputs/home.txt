@@ -1,0 +1,7 @@
+npx playwright test tests/home.spec.ts --project chromium
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › tests/home.spec.ts:3:1 › səhifə başlığı düzgündür (161ms)
+
+  1 passed (685ms)

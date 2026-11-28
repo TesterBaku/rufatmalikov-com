@@ -1,0 +1,14 @@
+npx playwright test
+◇ injected env (5) from .env
+
+Running 5 tests using 2 workers
+
+◇ injected env (0) from .env
+◇ injected env (0) from .env
+  ✓  2 tests/builtin-fixtures.spec.ts:4:1 › API vasitəsilə məhsul əlavə et, UI-da yoxla (987ms)
+  ✓  3 tests/profile.spec.ts:3:1 › autentifikasiya edilmiş istifadəçi profilinə çatır (422ms)
+  ✓  4 tests/register.spec.ts:3:1 › yeni istifadəçi qeydiyyatdan keçə bilər (325ms)
+  ✓  5 tests/workflow.spec.ts:3:1 › tam iş axışı (101ms)
+  ✓  1 tests/cart.spec.ts:3:1 › səbətə əlavə et və sayı yoxla (2.2s)
+
+  5 passed (2.9s)

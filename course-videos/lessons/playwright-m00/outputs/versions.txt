@@ -1,0 +1,4 @@
+node --version && npm --version && git --version
+v22.23.5
+10.9.9
+git version 2.43.0

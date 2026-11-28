@@ -1,0 +1,4 @@
+npx tsx exercises/mod1/arrow-trap.ts
+$19.99
+8 undefined
+undefined { email: 'admin' }

@@ -1,0 +1,8 @@
+npx playwright test tests/starter/mod4/admin-assertions.spec.js
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/starter/mod4/admin-assertions.spec.js:4:3 › Admin assertion-ları › admin məhsullar: sətirlər və New Product (402ms)
+  ✓  2 tests/starter/mod4/admin-assertions.spec.js:15:3 › Admin assertion-ları › müştəri /admin-dən xəta ilə yönləndirilir (305ms)
+
+  2 passed (1.4s)

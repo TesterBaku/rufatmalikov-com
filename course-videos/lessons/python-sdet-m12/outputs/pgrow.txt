@@ -1,0 +1,2 @@
+python pg_row.py
+('pending', Decimal('59.98'))

@@ -1,0 +1,2 @@
+CI=true npx playwright test
+Error: http://localhost:3000 is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.

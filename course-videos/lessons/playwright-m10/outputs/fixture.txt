@@ -1,0 +1,11 @@
+npx playwright test tests/fixture-roles.spec.ts
+
+Running 5 tests using 1 worker
+
+  ✓  1 [setup] › tests/setup/auth.setup.ts:7:1 › müştəri kimi autentifikasiya (294ms)
+  ✓  2 [setup] › tests/setup/auth.setup.ts:16:1 › admin kimi autentifikasiya (243ms)
+  ✓  3 [chromium] › tests/fixture-roles.spec.ts:4:1 › daxil olmuş müştəri profil linkini görür (297ms)
+  ✓  4 [chromium] › tests/fixture-roles.spec.ts:9:1 › admin admin panelinə çata bilir (260ms)
+  ✓  5 [chromium] › tests/fixture-roles.spec.ts:14:1 › müştəri admin panelinə çata bilmir (249ms)
+
+  5 passed (2.5s)

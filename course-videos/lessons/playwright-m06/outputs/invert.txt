@@ -1,0 +1,12 @@
+npx playwright test --grep-invert @smoke --project chromium --workers 1
+
+Running 5 tests using 1 worker
+
+  ✓  1 [chromium] › tests/home.spec.ts:3:1 › səhifə başlığı düzgündür (205ms)
+  -  2 [chromium] › tests/mobile.spec.ts:3:1 › mobil menyu düyməsi görünür
+  ✓  3 [chromium] › tests/products.spec.ts:8:3 › Məhsullar Səhifəsi › məhsul kartlarını göstərir (959ms)
+  ✓  4 [chromium] › tests/products.spec.ts:13:3 › Məhsullar Səhifəsi › axtarış nəticələri filtrləyir (1.9s)
+  ✓  5 [chromium] › tests/smoke.spec.ts:13:1 › ödəniş daxil olmadıqda login-ə yönləndirir @regression (152ms)
+
+  1 skipped
+  4 passed (3.9s)

@@ -1,0 +1,10 @@
+python-sdet/
+├── tests/
+│   ├── conftest.py          # shared fixtures (base_url, api, reset_db)
+│   ├── api/
+│   │   ├── conftest.py      # API-only fixtures
+│   │   └── test_products.py
+│   └── ui/
+│       ├── conftest.py      # UI-only fixtures
+│       └── test_login.py
+└── pytest.ini

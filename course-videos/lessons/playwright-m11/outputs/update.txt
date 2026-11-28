@@ -1,0 +1,8 @@
+npx playwright test tests/visual --project=chromium --update-snapshots
+
+Running 1 test using 1 worker
+
+/home/user/playwright-kurs/tests/visual/product-card.spec.ts-snapshots/product-card-chromium-linux.png is re-generated, writing actual.
+  ✓  1 [chromium] › tests/visual/product-card.spec.ts:3:1 › məhsul kartı bazis xəttinə uyğundur (391ms)
+
+  1 passed (859ms)

@@ -1,0 +1,11 @@
+npx playwright test tests/locators.spec.ts
+
+Running 5 tests using 2 workers
+
+  ✓  1 [chromium] › tests/locators.spec.ts:10:1 › getByLabel + getByRole ilə login (317ms)
+  ✓  2 [chromium] › tests/locators.spec.ts:15:1 › getByPlaceholder + getByTestId ilə axtarış (1.9s)
+  ✓  3 [chromium] › tests/locators.spec.ts:22:1 › filter({ hasText }) ilə düzgün kart (1.8s)
+  ✓  4 [chromium] › tests/locators.spec.ts:31:1 › admin: Total Products kartı (285ms)
+  ✓  5 [chromium] › tests/locators.spec.ts:38:1 › admin: sifariş sırasını mətnə görə tap (300ms)
+
+  5 passed (3.0s)

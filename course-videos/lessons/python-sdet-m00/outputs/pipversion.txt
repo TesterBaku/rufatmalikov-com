@@ -1,0 +1,2 @@
+pip --version
+pip 26.2.2 from /home/user/python-sdet/.venv/lib/python3.13/site-packages/pip (python 3.13)

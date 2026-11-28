@@ -1,0 +1,15 @@
+pytest tests/test_categories_csv.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/python-sdet/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+plugins: playwright-0.10.0
+collecting ... collected 4 items
+
+tests/test_categories_csv.py::test_category_presence[electronics] PASSED [ 25%]
+tests/test_categories_csv.py::test_category_presence[accessories] PASSED [ 50%]
+tests/test_categories_csv.py::test_category_presence[furniture] PASSED   [ 75%]
+tests/test_categories_csv.py::test_category_presence[nonexistent] PASSED [100%]
+
+============================== 4 passed in 0.09s ===============================

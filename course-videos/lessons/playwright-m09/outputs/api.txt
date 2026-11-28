@@ -1,0 +1,10 @@
+npx playwright test tests/api
+
+Running 4 tests using 2 workers
+
+  ✓  2 tests/api/get.spec.ts:3:1 › GET /api/products massiv qaytarır (45ms)
+  ✓  1 tests/api/delete.spec.ts:3:1 › DELETE /api/products/:id məhsulu silir (67ms)
+  ✓  3 tests/api/post.spec.ts:3:1 › POST /api/products məhsul yaradır (26ms)
+  ✓  4 tests/api/put.spec.ts:3:1 › PUT /api/products/:id məhsulu yeniləyir (26ms)
+
+  4 passed (627ms)

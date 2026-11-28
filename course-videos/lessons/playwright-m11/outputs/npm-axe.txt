@@ -1,0 +1,5 @@
+npm install --save-dev @axe-core/playwright
+
+added 2 packages, and audited 10 packages in 861ms
+
+found 0 vulnerabilities

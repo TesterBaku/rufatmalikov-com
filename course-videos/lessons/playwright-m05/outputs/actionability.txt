@@ -1,0 +1,31 @@
+npx playwright test tests/starter/mod5/actionability.spec.js
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/starter/mod5/actionability.spec.js:6:1 › click düymə aktiv olana qədər gözləyir (2.8s)
+  ✘  2 tests/starter/mod5/actionability.spec.js:17:1 › heç vaxt aktiv olmayan düymə (2.9s)
+
+
+  1) tests/starter/mod5/actionability.spec.js:17:1 › heç vaxt aktiv olmayan düymə ──────────────────
+
+    TimeoutError: locator.click: Timeout 2000ms exceeded.
+    Call log:
+      - waiting for locator('#order')
+        - locator resolved to <button disabled id="order" onclick="this.textContent='OK'">Sifariş ver</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        4 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 500ms
+
+  1 failed
+    tests/starter/mod5/actionability.spec.js:17:1 › heç vaxt aktiv olmayan düymə ───────────────────
+  1 passed (6.4s)

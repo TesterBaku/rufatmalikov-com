@@ -1,0 +1,18 @@
+python-sdet/
+├── .github/workflows/tests.yml   # CI (Module 10)
+├── pages/
+│   ├── __init__.py
+│   └── login_page.py             # POM (Module 7)
+├── tests/
+│   ├── conftest.py               # base_url / api / reset_db (Modules 2, 5)
+│   ├── data/
+│   │   └── login_cases.json      # data-driven cases (Module 8)
+│   ├── api/
+│   │   ├── test_products.py      # happy path (Module 3)
+│   │   ├── test_orders.py        # arrange-via-API (Module 5)
+│   │   ├── test_negative.py      # 4xx (Module 4)
+│   │   └── test_login_matrix.py  # data-driven (Module 8)
+│   └── ui/
+│       └── test_login.py         # Playwright + POM (Modules 6, 7)
+├── pytest.ini                    # markers + pythonpath (Modules 2, 7, 9)
+└── requirements.txt              # pinned deps (Modules 0, 6, 9)

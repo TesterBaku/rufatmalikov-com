@@ -1,0 +1,15 @@
+pytest tests/test_login_matrix.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/python-sdet/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+collecting ... collected 5 items
+
+tests/test_login_matrix.py::test_login_validation[valid] PASSED          [ 20%]
+tests/test_login_matrix.py::test_login_validation[bad-password] PASSED   [ 40%]
+tests/test_login_matrix.py::test_login_validation[unknown-email] PASSED  [ 60%]
+tests/test_login_matrix.py::test_login_validation[missing-password] PASSED [ 80%]
+tests/test_login_matrix.py::test_login_validation[empty] PASSED          [100%]
+
+============================== 5 passed in 0.18s ===============================

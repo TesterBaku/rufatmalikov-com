@@ -1,0 +1,2 @@
+ls tests/visual/product-card.spec.ts-snapshots
+product-card-chromium-linux.png

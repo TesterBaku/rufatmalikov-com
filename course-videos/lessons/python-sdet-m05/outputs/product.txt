@@ -1,0 +1,19 @@
+pytest tests/test_uses_product.py --setup-show
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+collected 1 item
+
+tests/test_uses_product.py 
+SETUP    S base_url
+        SETUP    F api (fixtures used: base_url)
+        SETUP    F reset_db (fixtures used: base_url)
+        SETUP    F product (fixtures used: api, base_url, reset_db)
+        tests/test_uses_product.py::test_new_product_is_listed (fixtures used: api, base_url, product, reset_db) .
+        TEARDOWN F product
+        TEARDOWN F reset_db
+        TEARDOWN F api
+TEARDOWN S base_url
+
+============================== 1 passed in 0.18s ===============================

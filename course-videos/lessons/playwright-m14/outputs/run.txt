@@ -1,0 +1,8 @@
+npx playwright test
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/db/order.spec.js:4:1 › order persists to the database (186ms)
+  ✓  2 tests/db/security.spec.js:4:1 › password is stored hashed (4ms)
+
+  2 passed (662ms)

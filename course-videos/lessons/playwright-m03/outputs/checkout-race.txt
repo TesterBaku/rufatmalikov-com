@@ -1,0 +1,37 @@
+npx playwright test checkout
+
+Running 3 tests using 2 workers
+
+  ✓  1 [chromium] › tests/actions/checkout-actions.spec.ts:15:3 › Checkout › tam form (2.3s)
+  ✓  3 [chromium] › tests/actions/checkout-actions.spec.ts:38:3 › Checkout › boş form (2.1s)
+  ✘  2 [chromium] › tests/actions/checkout-actions.spec.ts:25:3 › Checkout › Tab ilə (8.0s)
+
+
+  1) [chromium] › tests/actions/checkout-actions.spec.ts:25:3 › Checkout › Tab ilə ─────────────────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/orders\/\d+/
+    Received string:  "http://localhost:3000/cart"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        14 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://localhost:3000/cart"
+
+
+      33 |     await page.locator('#shipping_zip').pressSequentially('98101', opts);
+      34 |     await page.locator('#place-order').click();
+    > 35 |     await expect(page).toHaveURL(/\/orders\/\d+/);
+         |                        ^
+      36 |   });
+      37 |
+      38 |   test('boş form', async ({ page }) => {
+        at /home/user/playwright-kurs/tests/actions/checkout-actions.spec.ts:35:24
+
+    Error Context: test-results/actions-checkout-actions-Checkout-Tab-ilə-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/actions/checkout-actions.spec.ts:25:3 › Checkout › Tab ilə ──────────────────
+  2 passed (8.7s)

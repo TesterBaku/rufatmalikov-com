@@ -1,0 +1,7 @@
+npx playwright test tests/products.spec.ts
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/products.spec.ts:4:1 › axtarış uyğun məhsulları qaytarır (1.8s)
+
+  1 passed (2.6s)

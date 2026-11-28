@@ -1,0 +1,7 @@
+npx playwright test tests/a11y --project=chromium
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › tests/a11y/a11y-scan.spec.ts:4:1 › ana səhifə əlçatımlılıq skanından keçir (752ms)
+
+  1 passed (1.6s)

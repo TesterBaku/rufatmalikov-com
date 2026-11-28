@@ -1,0 +1,6 @@
+python-sdet/
+├── .venv/                # the virtual environment (don't commit this)
+├── tests/
+│   └── test_smoke.py     # your tests live here
+├── requirements.txt      # pinned dependencies
+└── pytest.ini            # pytest configuration (optional, added below)

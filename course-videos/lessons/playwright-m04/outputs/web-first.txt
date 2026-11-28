@@ -1,0 +1,25 @@
+npx playwright test tests/starter/mod4/web-first.spec.js
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/starter/mod4/web-first.spec.js:11:1 › veb-first: yenidən cəhd edir (2.4s)
+  ✘  2 tests/starter/mod4/web-first.spec.js:15:1 › YANLIŞ: bir dəfə yoxlayır (994ms)
+
+  1) tests/starter/mod4/web-first.spec.js:15:1 › YANLIŞ: bir dəfə yoxlayır ─────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      15 | test('YANLIŞ: bir dəfə yoxlayır', async ({ page }) => {
+      16 |   const visible = await page.locator('.success-banner').isVisible();
+    > 17 |   expect(visible).toBe(true);
+         |                   ^
+      18 | });
+      19 |
+        at /home/user/playwright-kurs/tests/starter/mod4/web-first.spec.js:17:19
+
+  1 failed
+    tests/starter/mod4/web-first.spec.js:15:1 › YANLIŞ: bir dəfə yoxlayır ──────────────────────────
+  1 passed (4.3s)

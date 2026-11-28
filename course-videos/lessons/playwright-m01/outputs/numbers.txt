@@ -1,0 +1,7 @@
+node exercises/mod1/numbers.js
+2
+53
+8
+5
+false
+true

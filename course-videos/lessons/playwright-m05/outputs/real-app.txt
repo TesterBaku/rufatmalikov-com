@@ -1,0 +1,8 @@
+npx playwright test tests/starter/mod5/real-app.spec.js
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/starter/mod5/real-app.spec.js:5:3 › Real tətbiqi gözləmək › veb-first assertion yavaş səhifəni gözləyir (2.1s)
+  ✓  2 tests/starter/mod5/real-app.spec.js:13:3 › Real tətbiqi gözləmək › cavabı Promise.all ilə tut (904ms)
+
+  2 passed (3.6s)

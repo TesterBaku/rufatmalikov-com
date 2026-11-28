@@ -1,0 +1,14 @@
+pytest tests/test_inline.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/python-sdet/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+plugins: playwright-0.10.0
+collecting ... collected 3 items
+
+tests/test_inline.py::test_login[customer@test.io-customer123-200] PASSED [ 33%]
+tests/test_inline.py::test_login[customer@test.io-wrong-401] PASSED      [ 66%]
+tests/test_inline.py::test_login[--400] PASSED                           [100%]
+
+============================== 3 passed in 0.21s ===============================

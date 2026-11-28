@@ -1,0 +1,17 @@
+pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/python-sdet/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+testpaths: tests
+plugins: playwright-0.10.0
+collecting ... collected 5 items
+
+tests/test_duplicated.py::test_a[chromium] PASSED                        [ 20%]
+tests/test_duplicated.py::test_b[chromium] PASSED                        [ 40%]
+tests/test_login_pom.py::test_login_with_page_object[chromium] PASSED    [ 60%]
+tests/test_login_then_browse.py::test_login_then_browse[chromium] PASSED [ 80%]
+tests/test_products_pom.py::test_search_with_page_object[chromium] PASSED [100%]
+
+============================== 5 passed in 4.23s ===============================

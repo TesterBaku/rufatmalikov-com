@@ -1,0 +1,12 @@
+pytest tests/test_markers.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /home/user/python-sdet/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/python-sdet
+configfile: pytest.ini
+collecting ... collected 2 items
+
+tests/test_markers.py::test_future_feature SKIPPED (endpoint not imp...) [ 50%]
+tests/test_markers.py::test_known_bug XFAIL (known bug: returns 200 ...) [100%]
+
+======================== 1 skipped, 1 xfailed in 0.02s =========================

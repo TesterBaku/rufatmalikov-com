@@ -1,0 +1,10 @@
+npx playwright merge-reports --reporter html ./all-blob-reports
+merging reports from /home/user/playwright-kurs/all-blob-reports
+extracting: all-blob-reports/report-1.zip
+extracting: all-blob-reports/report-2.zip
+extracting: all-blob-reports/report-3.zip
+extracting: all-blob-reports/report-4.zip
+merging events
+processing test events
+building final report
+finished building report

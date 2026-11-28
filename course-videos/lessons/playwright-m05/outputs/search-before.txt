@@ -1,0 +1,7 @@
+npx playwright test tests/starter/mod5/search-before.spec.js
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/starter/mod5/search-before.spec.js:4:1 › məhsul axtarışı (7.7s)
+
+  1 passed (8.3s)

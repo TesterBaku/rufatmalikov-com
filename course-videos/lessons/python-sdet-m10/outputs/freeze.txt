@@ -1,0 +1,6 @@
+pip freeze > requirements.txt && grep -E "^(pytest|requests)" requirements.txt
+pytest==9.2.0
+pytest-html==4.2.0
+pytest-metadata==3.1.1
+pytest-playwright==0.10.0
+requests==2.34.2

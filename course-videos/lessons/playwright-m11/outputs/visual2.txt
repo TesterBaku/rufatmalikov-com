@@ -1,0 +1,7 @@
+npx playwright test tests/visual --project=chromium
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › tests/visual/product-card.spec.ts:3:1 › məhsul kartı bazis xəttinə uyğundur (194ms)
+
+  1 passed (732ms)

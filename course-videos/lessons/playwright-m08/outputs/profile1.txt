@@ -1,0 +1,7 @@
+npx playwright test tests/profile.spec.ts
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/profile.spec.ts:3:1 › autentifikasiya edilmiş istifadəçi profilinə çatır (413ms)
+
+  1 passed (1.0s)

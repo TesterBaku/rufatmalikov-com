@@ -1,0 +1,9 @@
+pytest -m api -q --tb=line
+FFFs                                                                     [100%]
+=================================== FAILURES ===================================
+E   ConnectionRefusedError: [Errno 111] Connection refused
+=========================== short test summary info ============================
+FAILED tests/api/test_products.py::test_products_endpoint_up - requests.excep...
+FAILED tests/api/test_products.py::test_get_single_product - requests.excepti...
+FAILED tests/api/test_products.py::test_category_filter - requests.exceptions...
+3 failed, 1 skipped, 1 deselected in 0.02s
