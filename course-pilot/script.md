@@ -10,7 +10,7 @@ Screen: Title card: Modul 1: pytest əsasları
 
 **AZ:** Salam! Python for SDETs kursunun birinci moduluna xoş gəldin. Bu dərsdə pytest-in özünü öyrənəcəyik.
 
-Say: Salam! Paytan for es di i tiz kursunun birinci moduluna xoş gəldin. Bu dərsdə Paytestin özünü öyrənəcəyik.
+Say: Salam! Paytan for Es-Di-İ-Tiz kursunun birinci moduluna xoş gəldin. Bu dərsdə Paytestin özünü öyrənəcəyik.
 
 RU: Привет! Добро пожаловать в первый модуль курса Python for SDETs. В этом уроке разберём сам pytest.
 
@@ -173,13 +173,13 @@ EN: Now both tests pass. Remember: never compare computed floats with ==.
 ## s16  (2:24.5 to 2:40.0)
 Screen: Table: Gündəlik bayraqlar
 
-**AZ:** pytest standart olaraq hər şeyi işlədir, amma çox vaxt daha az işlətmək istəyəcəksən. -v ətraflı, -q qısa çıxış verir, -x ilk uğursuzluqda dayanır, -k isə adlara görə süzür.
+**AZ:** pytest standart olaraq hər şeyi işlədir, amma çox vaxt daha az işlətmək istəyəcəksən. -v ətraflı, -q qısa çıxış verir, -x ilk uğursuzluqda dayanır, -k isə adlara görə seçir.
 
-Say: Paytest standart olaraq hər şeyi işlədir, amma çox vaxt daha az işlətmək istəyəcəksən. tire vi ətraflı, tire kyu qısa çıxış verir. tire eks ilk uğursuzluqda dayanır, tire key isə adlara görə süzür.
+Say: Paytest standart olaraq hər şeyi işlədir, amma çox vaxt daha az işlətmək istəyəcəksən. tire vi ətraflı, tire kyu qısa çıxış verir. tire eks ilk uğursuzluqda dayanır, tire key isə adlara görə seçir.
 
-RU: По умолчанию pytest запускает всё, но часто нужно запустить меньше. -v даёт подробный вывод, -q краткий, -x останавливается на первом падении, а -k фильтрует по именам.
+RU: По умолчанию pytest запускает всё, но часто нужно запустить меньше. -v даёт подробный вывод, -q краткий, -x останавливается на первом падении, а -k выбирает тесты по именам.
 
-EN: By default pytest runs everything, but you'll often want to run less. -v is verbose, -q is quiet, -x stops at the first failure, and -k filters by name.
+EN: By default pytest runs everything, but you'll often want to run less. -v is verbose, -q is quiet, -x stops at the first failure, and -k selects tests by name.
 
 ## s17  (2:40.0 to 2:48.6)
 Screen: Real terminal output: outputs/k.txt
@@ -252,7 +252,7 @@ Screen: Title card: Növbəti: Modul 2
 
 **AZ:** Saytdakı tapşırıqları yerinə yetir. Növbəti modulda fixture-lar və parametrize ilə tanış olacağıq. Görüşənədək!
 
-Say: Saytdakı tapşırıqları yerinə yetir. Növbəti modulda fikscərlər və pərəmətrayz ilə tanış olacağıq. Görüşənədək!
+Say: Saytdakı tapşırıqları yerinə yetir. Növbəti modulda fiksçərlər və pərəmətrayz ilə tanış olacağıq. Görüşənədək!
 
 RU: Выполни задания на сайте. В следующем модуле познакомимся с фикстурами и parametrize. До встречи!
 

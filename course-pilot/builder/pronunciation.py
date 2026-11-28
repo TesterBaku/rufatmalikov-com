@@ -2,7 +2,7 @@
 
 Write a term in a segment's `say` text as {key}, e.g. "{pytest} testi" or "{float}ları".
 Each value is an Azerbaijani-letter spelling that makes an az-AZ voice read the term the English way.
-Fix a respelling here once and every lesson picks it up. Symbols (underscore, dash, equals) stay in
+Fix a respelling here once and every lesson picks it up. Azerbaijani "c" is the English "j" sound and "ç" is "ch". Symbols (underscore, dash, equals) stay in
 Azerbaijani: "alt xətt", "tire", "bərabərdir".
 """
 import re
@@ -18,8 +18,8 @@ TERMS = {
     "pip": "pip",
     "JSON": "Ceysən",
     "API": "ey pi ay",
-    "SDET": "es di i ti",
-    "SDETs": "es di i tiz",
+    "SDET": "Es-Di-İ-Ti",
+    "SDETs": "Es-Di-İ-Tiz",
     "GitHub": "Githab",
     "CI": "si ay",
     "TestMarket Lab": "Test Market Ləb",
@@ -32,7 +32,7 @@ TERMS = {
     "approx": "əproks",
     "as": "əz",
     "exc_info": "eks info",
-    "fixture": "fikscər",
+    "fixture": "fiksçər",
     "parametrize": "pərəmətrayz",
     "float": "flout",
     "debug": "dibaq",

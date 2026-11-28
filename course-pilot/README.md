@@ -97,7 +97,7 @@ The Azerbaijani voice would read "Python" or "pytest" as Azerbaijani words. So i
 `builder/pronunciation.py` holds one respelling for each, in Azerbaijani letters, that makes the voice
 say it the English way. Fix a respelling there once and every lesson picks it up. Suffixes go right
 after the braces: `{pytest}in`, `{float}ları`. A term with no entry stops the build with its name.
-Symbols stay in Azerbaijani: `_` is "alt xətt", `-` is "tire", `==` is "bərabərdir".
+Azerbaijani "c" is the English "j" sound and "ç" is "ch". Symbols stay in Azerbaijani: `_` is "alt xətt", `-` is "tire", `==` is "bərabərdir".
 
 | Term | Respelling |
 |---|---|
@@ -109,7 +109,7 @@ Symbols stay in Azerbaijani: `_` is "alt xətt", `-` is "tire", `==` is "bərab�
 | venv | vi env |
 | JSON | Ceysən |
 | API | ey pi ay |
-| SDET / SDETs | es di i ti / es di i tiz |
+| SDET / SDETs | Es-Di-İ-Ti / Es-Di-İ-Tiz |
 | GitHub | Githab |
 | CI | si ay |
 | assert | əsört |
@@ -119,7 +119,7 @@ Symbols stay in Azerbaijani: `_` is "alt xətt", `-` is "tire", `==` is "bərab�
 | approx | əproks |
 | as | əz |
 | exc_info | eks info |
-| fixture | fikscər |
+| fixture | fiksçər |
 | parametrize | pərəmətrayz |
 | float | flout |
 | debug | dibaq |
