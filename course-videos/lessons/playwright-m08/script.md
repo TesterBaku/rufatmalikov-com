@@ -4,7 +4,7 @@ Lesson page: https://rufatmalikov.com/az/course/module-8/
 
 Narration in Azerbaijani, one segment = one voice clip. `Say` is what the voice reads (English terms respelled from pronunciation.py). To record your own voice, read the **AZ** line and save it as `voice/own/<id>.wav` in this folder.
 
-Length: about 6:08 (estimated before voicing)
+Length: about 6:12 (estimated before voicing)
 
 ## s01  (~0:00)
 Screen: Title card: Modul 8: Fixtures və test datası
@@ -227,17 +227,17 @@ RU: Регистрация прошла. Почта каждый раз нова
 EN: Registration passed. Each run uses a new email, so tests don't collide with each other.
 
 ## s21  (~4:15)
-Screen: Code: .env (typed)
+Screen: Code: .env.example (typed)
 
-**AZ:** Kimlik məlumatları və əsas URL test fayllarında sabit kodlanmamalıdır. Onları git-ə düşməyən .env faylında saxlayırıq.
+**AZ:** Kimlik məlumatları və əsas URL test fayllarında sabit kodlanmamalıdır. Onları git-ə düşməyən .env faylında saxlayırıq, repoya isə yalnız dəyərsiz nümunə, .env.example düşür.
 
-Say: Kimlik məlumatları və əsas yu ar el, test fayllarında sabit kodlanmamalıdır. Onları gitə düşməyən dot env faylında saxlayırıq.
+Say: Kimlik məlumatları və əsas yu ar el, test fayllarında sabit kodlanmamalıdır. Onları gitə düşməyən dot env faylında saxlayırıq. Repoya isə yalnız dəyərsiz nümunə, dot env iqzampl düşür.
 
-RU: Учётные данные и базовый URL не должны быть зашиты в тестовых файлах. Храним их в файле .env, который не попадает в git.
+RU: Учётные данные и базовый URL не должны быть зашиты в тестовых файлах. Храним их в файле .env, который не попадает в git, а в репозиторий кладём только пример без значений, .env.example.
 
-EN: Credentials and the base URL should never be hard-coded in test files. We keep them in a .env file that stays out of git.
+EN: Credentials and the base URL should never be hard-coded in test files. We keep them in a .env file that stays out of git; only an example without real values, .env.example, goes into the repo.
 
-## s22  (~4:25)
+## s22  (~4:30)
 Screen: Code: playwright.config.ts (typed)
 
 **AZ:** dotenv paketini quraşdırıb konfiqurasiyada dotenv.config çağırırıq. baseURL indi process.env-dən gəlir, fixture-larda da literal yerinə process.env oxuyuruq. CI-də eyni dəyişənləri pipeline sirləri kimi qoyursan.
@@ -248,7 +248,7 @@ RU: Ставим пакет dotenv и вызываем dotenv.config в конф
 
 EN: We install dotenv and call dotenv.config in the config. baseURL now comes from process.env, and fixtures read process.env instead of literals too. In CI you set the same variables as pipeline secrets.
 
-## s23  (~4:44)
+## s23  (~4:48)
 Screen: Code: fixtures/clean-db.fixture.ts (typed)
 
 **AZ:** Fixture-ın həyat dövrü sadədir: use-dan əvvəlki kod testdən əvvəl, sonrakı kod testdən sonra işləyir. Burada hər testdən əvvəl API ilə verilənlər bazasını sıfırlayırıq.
@@ -259,7 +259,7 @@ RU: Жизненный цикл фикстуры прост: код до use в�
 
 EN: A fixture's lifecycle is simple: code before use runs before the test, code after it runs afterwards. Here we reset the database through the API before every test.
 
-## s24  (~4:57)
+## s24  (~5:02)
 Screen: Code: fixtures/clean-db.fixture.ts (held)
 
 **AZ:** Sıfırlamanı test faylındakı beforeEach-də yox, fixture içində saxla. Belə olduqda test yarıda uğursuz olsa belə, sıfırlama zəmanətlidir.
@@ -270,7 +270,7 @@ RU: Держи сброс не в beforeEach тестового файла, а �
 
 EN: Keep the reset inside a fixture, not in a beforeEach in the test file. That way it's guaranteed even if a test fails halfway.
 
-## s25  (~5:08)
+## s25  (~5:13)
 Screen: Code: fixtures/index.ts (typed)
 
 **AZ:** Bir neçə fixture faylını mergeTests ilə tək idxala birləşdiririk. Spec faylları artıq ayrı-ayrı fayllardan yox, yalnız fixtures qovluğundan idxal edir.
@@ -281,7 +281,7 @@ RU: Несколько файлов фикстур объединяем в од�
 
 EN: We merge several fixture files into a single import with mergeTests. Spec files now import only from the fixtures folder, not from separate files.
 
-## s26  (~5:21)
+## s26  (~5:25)
 Screen: Code: tests/workflow.spec.ts (typed)
 
 **AZ:** Bu test birləşdirilmiş faylı idxal edir və həm customerPage, həm də newUser alır. İki newUser çağırışının fərqli e-poçt verdiyini də yoxlayırıq.
@@ -292,7 +292,7 @@ RU: Этот тест импортирует объединённый файл �
 
 EN: This test imports the merged file and gets both customerPage and newUser. We also check that two newUser calls give different emails.
 
-## s27  (~5:33)
+## s27  (~5:37)
 Screen: Terminal: outputs/all.txt
 
 **AZ:** İndi bütün paketi işlədək. dotenv .env faylından beş dəyişən yükləyir və beş testin hamısı keçir.
@@ -303,7 +303,7 @@ RU: Теперь запустим весь набор. dotenv загружает
 
 EN: Now let's run the whole suite. dotenv loads five variables from .env and all five tests pass.
 
-## s28  (~5:41)
+## s28  (~5:46)
 Screen: Bullet list: Yadda saxla
 
 **AZ:** Xülasə: beş daxili fixture pulsuz gəlir. use-dan əvvəl setup, sonra teardown. Auth-u storageState ilə keşlə, scope-u test səviyyəsində saxla, data üçün faker, sirlər üçün .env, birləşdirmək üçün isə mergeTests.
@@ -314,7 +314,7 @@ RU: Итог: пять встроенных фикстур даются бесп
 
 EN: Summary: five built-in fixtures come free. Setup before use, teardown after. Cache auth with storageState, keep scope at test level, faker for data, .env for secrets, and mergeTests to combine.
 
-## s29  (~5:58)
+## s29  (~6:02)
 Screen: Title card: Növbəti: Modul 9
 
 **AZ:** Saytdakı tapşırıqları yerinə yetir. Növbəti modulda API testlərinə və şəbəkəni ələ keçirməyə keçəcəyik. Görüşənədək!

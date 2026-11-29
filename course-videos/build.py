@@ -168,9 +168,12 @@ PX0, PY0, PX1, PY1 = 90, 140, 1830, 840
 LH_CODE, LH_TERM = 44, 35
 CODE_X0 = PX0 + 110
 _m = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-CODE_CW = tw(_m, "M", F["code"]); TERM_CW = tw(_m, "M", F["term"])
-CODE_MAXCH = int((PX1 - 24 - CODE_X0) / CODE_CW)
-TERM_MAXCH = int((PX1 - 24 - (PX0 + 34)) / TERM_CW)
+# Fixed line widths, so a script that passes --check on one computer passes on every other one.
+# Pillow measures the same font differently with and without its "raqm" text engine (Windows usually
+# has none: 19 px per character instead of 18.66), so the code cell width is capped to fit 86 characters.
+CODE_MAXCH, TERM_MAXCH = 86, 103
+CODE_CW = min(tw(_m, "M", F["code"]), (PX1 - 24 - CODE_X0) / CODE_MAXCH)
+TERM_CW = tw(_m, "M", F["term"])
 CODE_VIS = int((PY1 - PY0 - 52 - 40) / LH_CODE)
 TERM_VIS = int((PY1 - PY0 - 52 - 34) / LH_TERM)
 

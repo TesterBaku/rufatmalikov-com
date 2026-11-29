@@ -23,7 +23,7 @@ python build.py --list                       # every lesson id
 python build.py python-sdet-m02              # one lesson
 python build.py --all                        # every lesson, one after the other
 python build.py --all --skip-built           # rerun: only lessons that changed
-python build.py --all --out C:\Rufat_docs\voice-samples\lessons   # put the output somewhere else
+python build.py --all --out D:\videos\lessons            # put the output somewhere else
 ```
 
 Older edge-tts versions (7.2.8 and below) get a 403 error from Microsoft. If one lesson fails,

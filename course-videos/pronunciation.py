@@ -243,6 +243,7 @@ TERMS = {
     'endpoint': 'endpoynt',
     'Enter': 'Entər',
     '.env': 'dot env',
+    '.env.example': 'dot env iqzampl',
     'Error': 'Error',
     'error': 'erər',
     'ES': 'i-es',

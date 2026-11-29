@@ -3,7 +3,7 @@ cat auth/customer.json
   "cookies": [
     {
       "name": "connect.sid",
-      "value": "s%3AgunYDxAxxtZaTIxqUHXdJgitE97TdmmU.0dU7%2FfFg36yL1IUSyj57HM4ZjDLfeMysaWyFDC5lLEo",
+      "value": "s%3A••••••••••••••••  (gizlədilib)",
       "domain": "localhost",
       "path": "/",
       "expires": 1795983714.361887,
