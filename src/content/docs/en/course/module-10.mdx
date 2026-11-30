@@ -341,40 +341,43 @@ For a large CI run, the setup-project + `storageState` column usually wins on sp
 
 ## API login
 
-UI login is convenient but slow (~1–3 seconds). When an app exposes a login API that returns a usable credential, you can authenticate programmatically and skip the form entirely. The exact mechanics depend on what the endpoint gives back:
+UI login is convenient but slow (~1–3 seconds). When an app lets you log in over plain HTTP, you can authenticate without the browser and skip the form entirely. What you save depends on what the endpoint gives back:
 
-- **Token in the response body** → read it, store it (`localStorage` or a cookie), then save `storageState`.
-- **Session cookie set by the API** → call it *from a browser context* so the `Set-Cookie` lands there, then keep using that context.
+- **Session cookie set by the response** → call it with `request`; the cookie lands in the request context's cookie jar, and `request.storageState()` writes it to the file.
+- **Token in the response body** → read it and store it where the app looks for it (for example `localStorage`, through a page visit), then save `storageState`.
 
-TestMarket Lab's `POST /api/auth/login` does **neither**: it returns user data only (`{ id, email, name, role }`) — no token — and it does not set a session cookie. So API login can't seed auth for this app; it's useful for asserting API behaviour, but for authenticated *setup* here you log in through the UI (then save `storageState`, or use a fixture).
+TestMarket Lab's JSON endpoint `POST /api/auth/login` does **neither**: it returns user data only (`{ id, email, name, role }`) — no token — and it does not set a session cookie. It is useful for testing the API, but it can't seed auth.
 
-When a token-based API *is* available, the speed win is real:
+The **form** endpoint that the login page submits to, `POST /auth/login`, is also plain HTTP — and it *does* set the `connect.sid` session cookie. So a setup test can call it through `request` and save the state, with no browser at all:
 
 ```ts
-// Illustrative: only for an app whose /api/auth/login returns a token.
-const response = await request.post('http://localhost:3000/api/auth/login', {
-  data: { email: 'customer@test.io', password: 'customer123' },
-});
-expect(response.ok()).toBeTruthy();
-const { token } = await response.json();        // exists only on token-based APIs
+// tests/setup/auth.setup.ts: replaces the UI login setup
+import { test as setup, expect } from '@playwright/test';
 
-const context = await browser.newContext();
-await context.addInitScript((t) => localStorage.setItem('token', t), token);
-await context.storageState({ path: 'auth/customer.json' });
-await context.close();
+setup('API login as customer', async ({ request }) => {
+  // The form endpoint answers with a redirect and sets the connect.sid session cookie
+  const response = await request.post('/auth/login', {
+    form: { email: 'customer@test.io', password: 'customer123' },
+  });
+  expect(response.ok()).toBeTruthy();
+
+  // The cookie lives in the request context's cookie jar: save it
+  await request.storageState({ path: 'auth/customer.json' });
+});
 ```
 
+Note `form:` (a form-encoded body, like the browser sends) instead of `data:` (JSON). The saved `auth/customer.json` contains `connect.sid`, and the same `chromium` project from the setup-project section loads it: the profile test passes without a single browser login.
+
 **When API login is the right choice:**
-- Token-based APIs where the response gives you something to store
+- Apps with an HTTP login endpoint that sets a session cookie (TestMarket Lab's `/auth/login` form POST) or returns a token you can store
 - High-volume setups where setup time is measurable in CI
 - Applications with long, multi-step UI login flows
 
 **When to stick with UI login (saved via `storageState`, or a fixture):**
-- Server-side session apps whose API returns no token or cookie (like TestMarket Lab)
-- SSO, OAuth2, or multi-factor flows with no direct API endpoint
-- When verifying the actual login UI is part of your coverage
+- SSO, OAuth2, or multi-factor flows with no direct endpoint you can call
+- When verifying the actual login UI is part of your coverage — keep at least one real UI login test
 
-**Remember:** API login only helps when the endpoint hands back something you can store (a token) or sets a cookie — TestMarket Lab's `/api/auth/login` returns neither, so authenticate through the UI and save `storageState`.
+**Remember:** API login works when an HTTP endpoint sets a session cookie or returns a token you can store. TestMarket Lab's JSON `/api/auth/login` returns neither, but the form endpoint `POST /auth/login` sets `connect.sid` — call it with `request` and save `request.storageState()`.
 
 <Practice missions={["login-with-validation"]} locale="en" />
 
@@ -494,4 +497,4 @@ Refactor a `customerPage` fixture so login happens **once per worker** instead o
 5. Why must you `import type { Page }` in the fixture file?
 6. Where does a non-admin land after requesting `/admin`, and what proves it failed?
 7. Why should `auth/` be in `.gitignore`?
-8. Why can't TestMarket Lab's `POST /api/auth/login` be used to seed authenticated state?
+8. Why can't TestMarket Lab's JSON `POST /api/auth/login` seed authenticated state, and which endpoint can?

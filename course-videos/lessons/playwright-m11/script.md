@@ -4,7 +4,7 @@ Lesson page: https://rufatmalikov.com/az/course/module-11/
 
 Narration in Azerbaijani, one segment = one voice clip. `Say` is what the voice reads (English terms respelled from pronunciation.py). To record your own voice, read the **AZ** line and save it as `voice/own/<id>.wav` in this folder.
 
-Length: about 6:35 (estimated before voicing)
+Length: about 6:46 (estimated before voicing)
 
 ## s01  (~0:00)
 Screen: Title card: Modul 11: Vizual testlər
@@ -141,15 +141,15 @@ EN: Some areas change on every load: timestamps, avatars, recommendation carouse
 ## s13  (~2:40)
 Screen: Code: snippets/tolerance.ts (typed)
 
-**AZ:** maxDiffPixels uğursuzluqdan əvvəl fərqlənə biləcək piksellərin mütləq sayıdır, kiçik sabit ölçülü komponentlər üçün yaxşıdır. Onu bütün paket üçün konfiqurasiyada və ya bir təkiddə vermək olur. fullPage isə bütün sürüşdürülə bilən sənədi çəkir.
+**AZ:** maxDiffPixels uğursuzluqdan əvvəl fərqlənə biləcək piksellərin mütləq sayıdır, kiçik sabit ölçülü komponentlər üçün yaxşıdır. Onu bütün paket üçün konfiqurasiyada və ya bir təkiddə vermək olur. Piksel payı üçün maxDiffPixelRatio var, threshold isə piksellərin faizi deyil, piksel başına rəng tolerantlığıdır. fullPage isə bütün sürüşdürülə bilən sənədi çəkir.
 
-Say: maks dif piksels, uğursuzluqdan əvvəl fərqlənə biləcək piksellərin mütləq sayıdır, kiçik sabit ölçülü komponentlər üçün yaxşıdır. Onu bütün paket üçün konfiqurasiyada, və ya bir təkiddə vermək olur. ful peyc isə bütün sürüşdürülə bilən sənədi çəkir.
+Say: maks dif piksels, uğursuzluqdan əvvəl fərqlənə biləcək piksellərin mütləq sayıdır, kiçik sabit ölçülü komponentlər üçün yaxşıdır. Onu bütün paket üçün konfiqurasiyada, və ya bir təkiddə vermək olur. Piksel payı üçün maks dif piksel reyşio var, treşhold isə piksellərin faizi deyil, piksel başına rəng tolerantlığıdır. ful peyc isə bütün sürüşdürülə bilən sənədi çəkir.
 
-RU: maxDiffPixels — абсолютное число пикселей, которые могут отличаться до падения теста; хорошо подходит для небольших компонентов фиксированного размера. Его можно задать в конфигурации для всего набора или в отдельной проверке. А fullPage снимает весь прокручиваемый документ.
+RU: maxDiffPixels — абсолютное число пикселей, которые могут отличаться до падения теста; хорошо подходит для небольших компонентов фиксированного размера. Его можно задать в конфигурации для всего набора или в отдельной проверке. Для доли пикселей есть maxDiffPixelRatio, а threshold — это не процент пикселей, а допуск по цвету для каждого пикселя. А fullPage снимает весь прокручиваемый документ.
 
-EN: maxDiffPixels is the absolute number of pixels that may differ before the test fails, good for small fixed-size components. You can set it in the config for the whole suite or on one assertion. fullPage captures the whole scrollable document.
+EN: maxDiffPixels is the absolute number of pixels that may differ before the test fails, good for small fixed-size components. You can set it in the config for the whole suite or on one assertion. For a share of pixels there is maxDiffPixelRatio, and threshold is not a percentage of pixels but a per-pixel colour tolerance. fullPage captures the whole scrollable document.
 
-## s14  (~3:00)
+## s14  (~3:09)
 Screen: Table: Hansı ekran görüntüsü?
 
 **AZ:** Tək komponent üçün element ekran görüntüsü götür, səhifənin başqa yerindəki dəyişikliklər ona təsir etmir. Tam səhifə görüntüsü daha yavaşdır və daha böyük fayl yaradır. Hər halda əvvəlcə render-in bitməsini gözlə.
@@ -160,7 +160,7 @@ RU: Для одного компонента бери скриншот элем�
 
 EN: For a single component take an element screenshot, so changes elsewhere on the page don't affect it. A full-page screenshot is slower and creates bigger files. Either way, wait for rendering to finish first.
 
-## s15  (~3:17)
+## s15  (~3:27)
 Screen: Bullet list: Cihaz profili nə təyin edir?
 
 **AZ:** Playwright devices xəritəsində hazır cihaz profilləri var. Profili yaymaq sadəcə ölçü dəyişmək deyil: klik əvəzinə toxunma hadisələri işləyir, meta viewport teqi nəzərə alınır və pointer coarse media sorğuları aktivləşir.
@@ -171,7 +171,7 @@ RU: В карте devices у Playwright есть готовые профили �
 
 EN: Playwright's devices map holds ready-made device profiles. Spreading a profile is more than a resize: touch events fire instead of clicks, the meta viewport tag is honored, and pointer coarse media queries kick in.
 
-## s16  (~3:35)
+## s16  (~3:44)
 Screen: Code: devices.js (typed)
 
 **AZ:** Bu profillərin içində nə olduğunu görək. Kiçik skript devices xəritəsindən dörd cihazı oxuyub çap edir.
@@ -182,7 +182,7 @@ RU: Посмотрим, что внутри этих профилей. Небо�
 
 EN: Let's see what's inside these profiles. A small script reads four devices from the devices map and prints them.
 
-## s17  (~3:44)
+## s17  (~3:53)
 Screen: Terminal: outputs/devices.txt
 
 **AZ:** Bu versiyada iki yüz yeddi profil var. Diqqət et: iPhone 13 və iPad profilləri WebKit brauzerini, Pixel 5 isə Chromium-u tələb edir. Telefon profillərinin viewport hündürlüyü ekranın özündən kiçikdir.
@@ -193,7 +193,7 @@ RU: В этой версии двести семь профилей. Обрат�
 
 EN: This version has two hundred seven profiles. Note: the iPhone 13 and iPad profiles need WebKit, while Pixel 5 needs Chromium. The viewport height of phone profiles is smaller than the screen itself.
 
-## s18  (~4:00)
+## s18  (~4:09)
 Screen: Code: playwright.config.ts (held)
 
 **AZ:** Tövsiyə olunan yol cihazı ayrıca layihə kimi əlavə etməkdir. Belə ki, paketdəki hər test masaüstündə, Pixel 5-də və iPhone 13-də avtomatik işləyir.
@@ -204,7 +204,7 @@ RU: Рекомендуемый путь — добавить устройств�
 
 EN: The recommended way is to add each device as its own project. Then every test in the suite runs automatically on desktop, Pixel 5 and iPhone 13.
 
-## s19  (~4:12)
+## s19  (~4:21)
 Screen: Code: tests/mobile/nav.spec.ts (held)
 
 **AZ:** Telefonda TestMarket naviqasiyanı hamburger düyməsinin arxasında gizlədir. Test düymənin göründüyünü, linklərin isə menyu açılana qədər gizli qaldığını yoxlayır.
@@ -215,7 +215,7 @@ RU: На телефоне TestMarket прячет навигацию за кно
 
 EN: On a phone TestMarket hides the navigation behind a hamburger button. The test checks that the button is visible and the links stay hidden until the menu opens.
 
-## s20  (~4:25)
+## s20  (~4:35)
 Screen: Terminal: outputs/mobile.txt
 
 **AZ:** Eyni test, layihəyə görə əks nəticə: mobile-chrome keçir, masaüstü chromium-da isə hamburger yoxdur. Responsiv reqressiya məhz belə görünür. mobile-safari WebKit tələb edir, bu mühitdə yalnız Chromium var, ona görə onu işlətmədik.
@@ -226,7 +226,7 @@ RU: Один тест — противоположные результаты п
 
 EN: Same test, opposite results per project: mobile-chrome passes, while desktop chromium has no hamburger. That's exactly what a responsive regression looks like. mobile-safari needs WebKit, and only Chromium is installed here, so we didn't run it.
 
-## s21  (~4:43)
+## s21  (~4:53)
 Screen: Code: snippets/context-options.ts (typed)
 
 **AZ:** Context real istifadəçi şəraitini də simulyasiya edir. locale və timezoneId tarix, rəqəm formatı və saat qurşağına təsir edir. geolocation koordinatları geolocation icazəsi ilə birlikdə verilməlidir. Bütün bunlar cihaz profili ilə birləşir.
@@ -237,7 +237,7 @@ RU: Контекст умеет симулировать и условия ре�
 
 EN: A context can also simulate real user conditions. locale and timezoneId affect date and number formats and the time zone. geolocation coordinates must come together with the geolocation permission. All of this combines with a device profile.
 
-## s22  (~5:03)
+## s22  (~5:12)
 Screen: Terminal: outputs/npm-axe.txt
 
 **AZ:** Əlçatımlılıq üçün axe-core mühərrikindən istifadə edirik. @axe-core/playwright paketini dev asılılığı kimi quraşdırırıq.
@@ -248,7 +248,7 @@ RU: Для доступности используем движок axe-core. У
 
 EN: For accessibility we use the axe-core engine. We install the @axe-core/playwright package as a dev dependency.
 
-## s23  (~5:12)
+## s23  (~5:21)
 Screen: Code: tests/a11y/a11y-scan.spec.ts (typed)
 
 **AZ:** AxeBuilder səhifəyə qoşulur, brauzerin içində axe-core-u işlədir və nəticə qaytarır. violations qayda pozuntularının massividir, boş massiv sıfır pozuntu deməkdir.
@@ -259,7 +259,7 @@ RU: AxeBuilder подключается к странице, запускает 
 
 EN: AxeBuilder attaches to the page, runs axe-core inside the browser and returns a result. violations is the array of rule failures; an empty array means zero violations.
 
-## s24  (~5:25)
+## s24  (~5:34)
 Screen: Terminal: outputs/a11y.txt
 
 **AZ:** TestMarket Lab-ın ana səhifəsi skandan pozuntusuz keçir.
@@ -270,7 +270,7 @@ RU: Главная страница TestMarket Lab проходит сканир
 
 EN: TestMarket Lab's home page passes the scan with no violations.
 
-## s25  (~5:30)
+## s25  (~5:39)
 Screen: Code: snippets/axe-options.ts (typed)
 
 **AZ:** include ilə skanı bir komponentə daraldırıq, exclude ilə düzəldə bilmədiyin üçüncü tərəf widget-i çıxarırıq, disableRules ilə isə bir qaydanı söndürürük. İstisnaları az işlət və hər birinin səbəbini yaz.
@@ -281,7 +281,7 @@ RU: Через include сужаем скан до одного компонен�
 
 EN: include narrows the scan to one component, exclude drops a third-party widget you can't fix, and disableRules turns off a rule. Use exclusions sparingly and document the reason for each.
 
-## s26  (~5:46)
+## s26  (~5:55)
 Screen: Table: axe-in tez-tez tapdığı xətalar
 
 **AZ:** Hər pozuntu qaydanın id-sini, impact səviyyəsini, kritikdən minora qədər, və uğursuz DOM elementlərini daşıyır. Ən çox rast gəlinənlər bunlardır: kontrast, alt mətni, etiketlər və düymə adları.
@@ -292,18 +292,18 @@ RU: Каждое нарушение содержит id правила, уров
 
 EN: Each violation carries the rule id, an impact level from critical to minor, and the failing DOM nodes. The most common ones are contrast, alt text, labels and button names.
 
-## s27  (~6:02)
+## s27  (~6:11)
 Screen: Bullet list: Yadda saxla
 
-**AZ:** Xülasə: ilk işlətmə bazis xəttini yazır, sonra hər işlətmə piksel-piksel müqayisə edir. Yeniləməni yalnız diff-ə baxdıqdan sonra et, vizual testləri bir OS-da saxla. Cihazları layihə kimi əlavə et, axe ilə isə violations boş olmalıdır.
+**AZ:** Xülasə: ilk işlətmə uğursuz olur və bazis xəttini saxlayır, sonra hər işlətmə piksel-piksel müqayisə edir. Yeniləməni yalnız diff-ə baxdıqdan sonra et, vizual testləri bir OS-da saxla. Cihazları layihə kimi əlavə et, axe ilə isə violations boş olmalıdır.
 
-Say: Xülasə: ilk işlətmə bazis xəttini yazır, sonra hər işlətmə piksel-piksel müqayisə edir. Yeniləməni yalnız difə baxdıqdan sonra et, vizual testləri bir əməliyyat sistemində saxla. Cihazları layihə kimi əlavə et, eks kor ilə isə vayoleyşınz boş olmalıdır.
+Say: Xülasə: ilk işlətmə uğursuz olur və bazis xəttini saxlayır, sonra hər işlətmə piksel-piksel müqayisə edir. Yeniləməni yalnız difə baxdıqdan sonra et, vizual testləri bir əməliyyat sistemində saxla. Cihazları layihə kimi əlavə et, eks kor ilə isə vayoleyşınz boş olmalıdır.
 
-RU: Итог: первый прогон записывает базовую линию, дальше каждый прогон сравнивает пиксели. Обновляй только после просмотра diff и держи визуальные тесты на одной ОС. Добавляй устройства как проекты, а в axe violations должен быть пустым.
+RU: Итог: первый прогон падает, но сохраняет базовую линию, дальше каждый прогон сравнивает пиксели. Обновляй только после просмотра diff и держи визуальные тесты на одной ОС. Добавляй устройства как проекты, а в axe violations должен быть пустым.
 
-EN: Summary: the first run writes the baseline, then every run compares pixels. Update only after reviewing the diff, and keep visual tests on one OS. Add devices as projects, and with axe, violations must be empty.
+EN: Summary: the first run fails but saves the baseline, then every run compares pixels. Update only after reviewing the diff, and keep visual tests on one OS. Add devices as projects, and with axe, violations must be empty.
 
-## s28  (~6:22)
+## s28  (~6:33)
 Screen: Title card: Növbəti: Modul 12
 
 **AZ:** Saytdakı tapşırıqları və öz-özünü yoxlama suallarını həll et. Növbəti modulda testləri CI-da və Docker-də işlədəcək, hesabatları yayımlayacağıq. Görüşənədək!

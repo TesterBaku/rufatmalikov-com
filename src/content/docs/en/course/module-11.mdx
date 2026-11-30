@@ -31,7 +31,7 @@ test('product card matches baseline', async ({ page }) => {
 });
 ```
 
-**How baselines work.** On the very first run the snapshot file does not yet exist, so Playwright writes it — the test is marked as "written" rather than passed or failed. Every subsequent run performs a pixel-by-pixel comparison against that baseline file. If the diff exceeds the configured tolerance, the test fails and Playwright writes a `-diff.png` and `-actual.png` alongside the baseline for easy inspection.
+**How baselines work.** On the very first run the snapshot file does not exist yet, so the test **fails** with this message: `A snapshot doesn't exist at .../product-card-chromium-linux.png, writing actual.` That failure is intentional: Playwright has just saved the screenshot it took as the new baseline file, and it wants you to look at it before you trust it. Run the test again and it passes. Every later run compares the page pixel by pixel against that baseline file. If the difference exceeds the configured tolerance, the test fails and Playwright saves `-expected.png`, `-actual.png` and `-diff.png` under `test-results/` (the HTML report shows them side by side).
 
 **Where snapshots are stored.** By default each spec gets its own `<spec-file>-snapshots/` folder right next to it, and the project name and platform are part of each file name (e.g. `...-chromium-linux.png`):
 
@@ -45,7 +45,7 @@ tests/
 
 The platform suffix (`linux`, `darwin`, `win32`) is appended automatically because rendering differs across OSes. Commit the baseline files for your target CI platform.
 
-**Remember:** the first run *writes* the baseline (status "written", not pass/fail); every later run diffs pixel-by-pixel and drops `-diff.png` / `-actual.png` on failure. Baselines live in a `<spec>-snapshots/` folder with a platform suffix — commit the one matching your CI OS.
+**Remember:** the first run *fails* with "A snapshot doesn't exist ..., writing actual" and saves the baseline; rerun and it passes. Later runs diff pixel-by-pixel and put `-expected/-actual/-diff.png` in `test-results/` on failure. Baselines live in a `<spec>-snapshots/` folder with a platform suffix — commit the one matching your CI OS.
 
 ---
 
@@ -67,7 +67,7 @@ Visual tests are environment-sensitive. The same pixel can render slightly diffe
 
 1. Run visual tests only on a single platform in CI (typically Linux).
 2. Generate the baseline on that same Linux runner and commit it.
-3. Locally, accept small diffs as noise — only fail CI when the diff exceeds your threshold.
+3. Locally, accept small diffs as noise — only fail CI when the diff exceeds your tolerance (see the next section).
 
 Never commit Windows or macOS baselines alongside Linux baselines. They will cause false failures in CI.
 
@@ -91,11 +91,13 @@ Masked regions are replaced with a solid rectangle in the diff, so their content
 
 ---
 
-## `maxDiffPixels` and `threshold`
+## `maxDiffPixels`, `maxDiffPixelRatio` and `threshold`
 
-Two config knobs control how strict the comparison is.
+Three options control how strict the comparison is. They answer two different questions: **which pixels count as different** (`threshold`) and **how many different pixels you tolerate** (`maxDiffPixels`, `maxDiffPixelRatio`).
 
-**`maxDiffPixels`** — the absolute number of pixels that may differ before the test fails. Good for suppressing sub-pixel anti-aliasing noise:
+**`threshold`** — a *per-pixel colour tolerance* from `0` (strict) to `1` (lax), default `0.2`. Playwright compares each pixel of the baseline with the same pixel of the new screenshot; if their perceived colour difference is below `threshold`, the pixel counts as the same. It is **not** a percentage of pixels.
+
+**`maxDiffPixels`** — the absolute *number* of pixels that may still differ before the test fails. Good for suppressing sub-pixel anti-aliasing noise on small, fixed-size components:
 
 ```ts
 // playwright.config.ts
@@ -114,15 +116,17 @@ Or inline per assertion:
 await expect(page).toHaveScreenshot('homepage.png', { maxDiffPixels: 50 });
 ```
 
-**`threshold`** — a ratio from 0 to 1 expressing the acceptable percentage of differing pixels relative to the total pixel count. Use this when the page size varies:
+**`maxDiffPixelRatio`** — the same limit as a *share* of all pixels, from `0` to `1`. Use it when the page size varies:
 
 ```ts
-await expect(page).toHaveScreenshot('homepage.png', { threshold: 0.02 }); // 2 %
+await expect(page).toHaveScreenshot('homepage.png', { maxDiffPixelRatio: 0.02 }); // up to 2 % of pixels
 ```
 
-Use `maxDiffPixels` for small, fixed-size components. Use `threshold` for full pages where the total pixel count changes with viewport or content.
+By default `maxDiffPixels` and `maxDiffPixelRatio` are unset, so a single differing pixel fails the test.
 
-**Remember:** `maxDiffPixels` caps the *absolute* number of differing pixels — best for small, fixed-size components; `threshold` is a 0–1 *ratio* of the total — best for full pages whose pixel count varies.
+You can check this yourself: take a baseline of a white 200×100 box, then change it. A barely different colour (`#fcfcfc`) passes with the default `threshold` of `0.2` but fails with `threshold: 0`. A clearly different colour (`#ff0000`) fails even with the default `threshold`, but passes with `maxDiffPixels: 20000` or `maxDiffPixelRatio: 0.03`, because the box covers 20,000 of the page's 921,600 pixels (about 2.2 %).
+
+**Remember:** `threshold` (0–1, default 0.2) is a *per-pixel colour tolerance* — it decides which pixels count as different. `maxDiffPixels` caps the *number* of differing pixels (small, fixed-size components); `maxDiffPixelRatio` caps their *share* of the total (0–1, full pages whose pixel count varies).
 
 ---
 
@@ -160,13 +164,14 @@ Always wait for the element or page to finish loading before taking the screensh
 
 ## Mobile emulation via `devices[...]`
 
-Playwright ships with 50+ device definitions in the `devices` map exported from `@playwright/test`. Each definition bundles:
+Playwright ships with more than 100 device definitions (plus a landscape variant of most) in the `devices` map exported from `@playwright/test`. Each definition bundles:
 
 - `viewport` — pixel dimensions
 - `deviceScaleFactor` — DPR (device pixel ratio)
 - `userAgent` — the real device user-agent string
 - `isMobile: true` — signals the browser to behave as a mobile browser
 - `hasTouch: true` — enables touch event simulation
+- `defaultBrowserType` — the browser engine that device runs on (`'webkit'` for an iPhone, `'chromium'` for a Pixel)
 
 ```ts
 import { test, expect, devices } from '@playwright/test';
@@ -180,6 +185,8 @@ test('home page loads on iPhone 13', async ({ page }) => {
   await expect(page.locator('.product-card').first()).toBeVisible();
 });
 ```
+
+Put `test.use({ ...devices[...] })` at the **top level of the file** (or in `playwright.config.ts`), as above. A device profile includes `defaultBrowserType`, and Playwright cannot switch the browser in the middle of a worker. The `iPhone 13` profile runs on WebKit, so install it once with `npx playwright install webkit`.
 
 Mobile emulation is not a visual trick. Applying `...devices['iPhone 13']` changes the browser's actual behavior: touch events fire instead of mouse events, the meta viewport tag is respected, and CSS media queries that target `pointer: coarse` activate.
 
@@ -215,43 +222,71 @@ export default defineConfig({
 
 Now running `npx playwright test` executes every test three times — once per device. A responsive layout regression surfaces immediately: the desktop project passes, the mobile project fails, you know exactly which breakpoint broke.
 
-For targeted responsive checks within a single spec, use `test.use()` at the describe level. On a phone viewport TestMarket collapses its navbar behind a hamburger toggle — the links stay hidden until you open the menu:
+For checks that only make sense on a phone, route them to the mobile project by file name. Name the spec `nav.mobile.spec.ts`, keep it out of the desktop project with `testIgnore`, and select it for the mobile project with `testMatch`:
 
 ```ts
-test.describe('mobile navigation', () => {
-  test.use({ ...devices['iPhone 13'] });
+// playwright.config.ts
+projects: [
+  {
+    name: 'chromium',
+    use: { ...devices['Desktop Chrome'] },
+    testIgnore: /.*\.mobile\.spec\.ts/,
+  },
+  {
+    name: 'mobile-chrome',
+    use: { ...devices['Pixel 5'] },
+    testMatch: /.*\.mobile\.spec\.ts/,
+  },
+],
+```
 
-  test('navbar collapses to a hamburger on mobile', async ({ page }) => {
-    await page.goto('/');
+```ts
+// tests/nav.mobile.spec.ts — no test.use() needed, the project supplies the device
+import { test, expect } from '@playwright/test';
 
-    // The toggle button only appears at narrow widths
-    const toggle = page.getByRole('button', { name: 'Open navigation' });
-    await expect(toggle).toBeVisible();
+test('navbar collapses to a hamburger on mobile', async ({ page }) => {
+  await page.goto('/');
 
-    // Nav links are hidden until you open the menu
-    await expect(page.getByTestId('nav-products')).not.toBeVisible();
+  // The toggle button only appears at narrow widths
+  const toggle = page.getByRole('button', { name: 'Open navigation' });
+  await expect(toggle).toBeVisible();
 
-    await toggle.click();
-    await expect(page.getByTestId('nav-products')).toBeVisible();
-  });
+  // Nav links are hidden until you open the menu
+  await expect(page.getByTestId('nav-products')).not.toBeVisible();
+
+  await toggle.click();
+  await expect(page.getByTestId('nav-products')).toBeVisible();
 });
 ```
 
-Run the same suite under `Desktop Chrome` and the assertions flip: the hamburger is hidden and the links are visible without a click. That contrast — same test, opposite result per project — is exactly what a responsive layout regression looks like.
+On a phone viewport TestMarket collapses its navbar behind a hamburger toggle — the links stay hidden until you open the menu.
+
+Why not `test.use({ ...devices['iPhone 13'] })` inside a `test.describe`? Because the profile contains `defaultBrowserType`, and Playwright refuses it there:
+
+```
+Cannot use({ defaultBrowserType }) in a describe group, because it forces a new worker.
+Make it top-level in the test file or put in the configuration file.
+```
+
+Use a project, as above. If you only need a small screen and not a different browser, you can set the worker-safe options on their own inside a describe: `test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })` works, because it changes the context and not the browser.
+
+Run the same page under the desktop project and the picture flips: the hamburger is hidden and the links are visible without a click. That contrast — same page, opposite result per project — is exactly what a responsive layout regression looks like.
 
 ### Popular built-in device definitions
 
-| Device name | Viewport | DPR |
-|---|---|---|
-| `Desktop Chrome` | 1280×720 | 1 |
-| `iPhone 13` | 390×844 | 3 |
-| `iPhone 13 Pro Max` | 428×926 | 3 |
-| `Pixel 5` | 393×851 | 3 |
-| `Pixel 7` | 412×915 | 3 |
-| `iPad Pro 11` | 834×1194 | 2 |
-| `Galaxy S21` | 360×800 | 3 |
+| Device name | Viewport | DPR | Default browser |
+|---|---|---|---|
+| `Desktop Chrome` | 1280×720 | 1 | Chromium |
+| `iPhone 13` | 390×664 | 3 | WebKit |
+| `iPhone 13 Pro Max` | 428×746 | 3 | WebKit |
+| `Pixel 5` | 393×727 | 2.75 | Chromium |
+| `Pixel 7` | 412×839 | 2.625 | Chromium |
+| `iPad Pro 11` | 834×1194 | 2 | WebKit |
+| `Galaxy S9+` | 320×658 | 4.5 | Chromium |
 
-**Remember:** add devices as separate `projects` to run the whole suite on each, or use `test.use()` at the describe level for one targeted mobile spec — a responsive regression then surfaces as the mobile project failing while desktop passes.
+The viewport is the visible page area (without the browser's address bar), so it is shorter than the phone's screen: the iPhone 13 screen is 390×844, its viewport 390×664. Every phone profile also exists as a `... landscape` variant. Print the full list yourself with `console.log(Object.keys(devices))`.
+
+**Remember:** add devices as separate `projects` to run the whole suite on each, and route phone-only specs to a mobile project with `testMatch` / `testIgnore` — never `test.use(devices[...])` inside a describe. A responsive regression then surfaces as the mobile project failing while desktop passes.
 
 ---
 
@@ -428,7 +463,7 @@ Create `tests/starter/tests/visual/product-card.spec.js`:
 1. Navigate to `/`
 2. Wait for `.product-card` elements to render
 3. Take an element-level screenshot of the first product card: `await expect(page.locator('.product-card').first()).toHaveScreenshot('product-card.png')`
-4. Run the test twice — first run writes the baseline, second run passes (comparison)
+4. Run the test twice — the first run fails with "A snapshot doesn't exist ..., writing actual" but saves the baseline, the second run passes (comparison)
 
 Verify the baseline file is created inside the new `*-snapshots/` folder next to your spec file.
 
@@ -461,7 +496,7 @@ test('home page renders on iPhone 13', async ({ page }) => {
 });
 ```
 
-Device emulation only works with Chromium. If you see an error on Firefox, this is expected behavior.
+The `iPhone 13` profile runs on WebKit (its `defaultBrowserType`), so run `npx playwright install webkit` once if you have not. Keep `test.use({ ...iPhone13 })` at the top level of the file, never inside a `describe`.
 
 ### Exercise 4 — Accessibility-first locators
 
@@ -493,35 +528,34 @@ If violations are reported, inspect `results.violations[0].id` and `results.viol
 
 ### Bonus challenge — Cross-device visual regression
 
-Run the same homepage screenshot on Desktop, iPhone 13, and Pixel 5:
+Run the same homepage screenshot on Desktop, iPhone 13, and Pixel 5. Use one project per device and a single spec; Playwright adds the project name to each baseline file, so the three baselines do not collide:
 
-```js
-const { test, expect, devices } = require('@playwright/test');
-
-const VIEWPORTS = [
-  { name: 'Desktop', viewport: { width: 1920, height: 1080 } },
-  { name: 'iPhone 13', ...devices['iPhone 13'] },
-  { name: 'Pixel 5', ...devices['Pixel 5'] },
-];
-
-for (const vp of VIEWPORTS) {
-  test.describe(`${vp.name}`, () => {
-    test.use({ ...vp });
-    test(`homepage screenshot — ${vp.name}`, async ({ page }) => {
-      await page.goto('/');
-      await expect(page.locator('.product-card').first()).toBeVisible();
-      await expect(page).toHaveScreenshot(
-        `homepage-${vp.name.toLowerCase().replace(/\s+/g, '-')}.png`
-      );
-    });
-  });
-}
+```ts
+// playwright.config.ts
+projects: [
+  { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } } },
+  { name: 'iphone-13', use: { ...devices['iPhone 13'] } },
+  { name: 'pixel-5', use: { ...devices['Pixel 5'] } },
+],
 ```
+
+```ts
+// tests/visual/homepage.spec.ts
+import { test, expect } from '@playwright/test';
+
+test('homepage screenshot', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.product-card').first()).toBeVisible();
+  await expect(page).toHaveScreenshot('homepage.png');
+});
+```
+
+The first run fails three times with "A snapshot doesn't exist ..., writing actual" and creates `homepage-desktop-linux.png`, `homepage-iphone-13-linux.png` and `homepage-pixel-5-linux.png`; the second run passes.
 
 ### Self-check questions
 
-1. What happens on the very first run of a `toHaveScreenshot()` test — does it pass, fail, or write?
-2. When should you use `maxDiffPixels` vs `threshold`?
+1. What happens on the very first run of a `toHaveScreenshot()` test, and what do you do next?
+2. What is the difference between `threshold`, `maxDiffPixels` and `maxDiffPixelRatio`?
 3. What does the `mask` option do in a screenshot assertion?
 4. What does `isMobile: true` change in the browser beyond viewport dimensions?
 5. Name two context options (other than `viewport`) that simulate real-device or real-user conditions.

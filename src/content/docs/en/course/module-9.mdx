@@ -227,9 +227,11 @@ test('page loads without images (faster)', async ({ page }) => {
   await page.route('**/*.{png,jpg,jpeg,gif,webp,svg}', route => route.abort());
   await page.goto('/products');
   // Test text content without waiting for images
-  await expect(page.getByText('Keyboard')).toBeVisible();
+  await expect(page.getByText('Mechanical Keyboard')).toBeVisible();
 });
 ```
+
+TestMarket Lab has no analytics scripts and no images, so these two routes never match anything there — the pattern is what matters. In the sections below we mock requests that TestMarket Lab really makes.
 
 **Remember:** `route.abort()` drops a request — block analytics, trackers, or images to make tests faster and steadier when you only care about text content.
 
@@ -237,24 +239,29 @@ test('page loads without images (faster)', async ({ page }) => {
 
 ## Mocking responses with `route.fulfill`
 
-Replace a real network response with a fake one using `route.fulfill`:
+Replace a real network response with a fake one using `route.fulfill`.
+
+A mock only helps if the browser really makes the request you mock. TestMarket Lab builds its product list **on the server**: the page never calls `/api/products` on its own, so mocking that URL would change nothing you can see. The one request the browser really makes for this page is the HTML document, `GET /products` — so that is the one we mock:
 
 ```ts
-test('shows product list from mocked API', async ({ page }) => {
-  await page.route('**/api/products', route =>
+test('shows the mocked product list', async ({ page }) => {
+  await page.route('**/products', route =>
     route.fulfill({
       status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify([
-        { id: 1, name: 'Mock Product', price: 9.99 },
-      ]),
+      contentType: 'text/html',
+      body: `<h1>All Products</h1>
+             <div data-testid="product-card"><h3>Mock Product</h3></div>`,
     })
   );
 
   await page.goto('/products');
   await expect(page.getByText('Mock Product')).toBeVisible();
+  await expect(page.getByTestId('product-card')).toHaveCount(1);
+  await expect(page.getByText('Mechanical Keyboard')).toHaveCount(0); // the real list is gone
 });
 ```
+
+The last two assertions prove the mock replaced the real page: only one card exists and the seeded products are gone. If your own app's front end loads data with `fetch('/api/products')`, you mock that URL the same way, with `contentType: 'application/json'` and a `JSON.stringify(...)` body.
 
 `route.fulfill` lets you control:
 - `status` — HTTP status code
@@ -271,25 +278,26 @@ test('shows product list from mocked API', async ({ page }) => {
 Sometimes you want to let the real request go through but change the response before the browser sees it. Use `route.fetch()` then `route.fulfill()`:
 
 ```ts
-test('adds extra field to API response', async ({ page }) => {
-  await page.route('**/api/products', async route => {
+test('adds a NEW badge to every product', async ({ page }) => {
+  await page.route('**/products', async route => {
     // Let the real request go through
     const response = await route.fetch();
-    const body = await response.json();
+    const html = await response.text();
 
     // Modify the response
-    const modified = body.map((p: any) => ({ ...p, badge: 'NEW' }));
+    const modified = html.replaceAll('<h3>', '<h3>NEW · ');
 
-    await route.fulfill({
-      response,
-      body: JSON.stringify(modified),
-    });
+    await route.fulfill({ response, body: modified });
   });
 
   await page.goto('/products');
-  // Now test how the UI handles the extra badge field
+  const cards = page.getByTestId('product-card');
+  await expect(cards.first()).toContainText('NEW · ');
+  await expect(page.getByText('NEW · ')).toHaveCount(await cards.count());
 });
 ```
+
+Here the response is HTML, so we read it with `response.text()`. For a JSON API you would use `response.json()` instead and send back `JSON.stringify(...)`.
 
 **Remember:** to tweak a real response, `await route.fetch()` to get it, edit the parsed body, then `route.fulfill({ response, body })` — the UI sees your modified version, not the original.
 
@@ -300,17 +308,19 @@ test('adds extra field to API response', async ({ page }) => {
 ### Simulate a server error
 
 ```ts
-test('shows error message when API returns 500', async ({ page }) => {
-  await page.route('**/api/products', route =>
+test('shows an error page when the server returns 500', async ({ page }) => {
+  await page.route('**/products', route =>
     route.fulfill({
       status: 500,
-      contentType: 'application/json',
-      body: JSON.stringify({ error: 'Internal Server Error' }),
+      contentType: 'text/html',
+      body: '<h1>Internal Server Error</h1>',
     })
   );
 
-  await page.goto('/products');
-  await expect(page.getByText('Something went wrong')).toBeVisible();
+  const response = await page.goto('/products');
+  expect(response!.status()).toBe(500);
+  await expect(page.getByText('Internal Server Error')).toBeVisible();
+  await expect(page.getByTestId('product-card')).toHaveCount(0);
 });
 ```
 
@@ -319,18 +329,21 @@ This pattern is essential for testing error boundaries, fallback UIs, and retry 
 ### Simulate a slow network
 
 ```ts
-test('shows loading state during slow API', async ({ page }) => {
-  await page.route('**/api/products', async route => {
-    // Delay the response by 2 seconds
+test('a slow response takes at least 2 seconds', async ({ page }) => {
+  await page.route('**/products', async route => {
+    // Delay the request by 2 seconds
     await new Promise(resolve => setTimeout(resolve, 2000));
     await route.continue();
   });
 
+  const start = Date.now();
   await page.goto('/products');
-  // Check that a loading spinner appears
-  await expect(page.getByTestId('loading-spinner')).toBeVisible();
+  expect(Date.now() - start).toBeGreaterThanOrEqual(2000);
+  await expect(page.getByTestId('product-card').first()).toBeVisible();
 });
 ```
+
+TestMarket Lab has no loading spinner, so here we measure the delay itself. In an app with a loading state you would assert that state (for example a spinner) while the route is held back.
 
 **Remember:** `fulfill` a 500 to test error UIs you can't trigger for real, and `await` a delay before `route.continue()` to exercise loading states — both are conditions a live backend won't reliably produce on demand.
 
@@ -341,17 +354,17 @@ test('shows loading state during slow API', async ({ page }) => {
 When you need to wait for a specific response to arrive before asserting, use `page.waitForResponse`:
 
 ```ts
-test('waits for products API before asserting', async ({ page }) => {
+test('waits for the products page before asserting', async ({ page }) => {
   // Start listening BEFORE the action that triggers the request
-  const responsePromise = page.waitForResponse('**/api/products');
+  const responsePromise = page.waitForResponse('**/products');
 
   await page.goto('/products');
 
   const response = await responsePromise;
   expect(response.status()).toBe(200);
 
-  // Now the data is loaded — safe to assert UI
-  await expect(page.getByRole('list')).toBeVisible();
+  // Now the response has arrived — safe to assert UI
+  await expect(page.getByTestId('product-card').first()).toBeVisible();
 });
 ```
 
@@ -361,7 +374,7 @@ You can also use `page.waitForResponse` with a predicate function for more compl
 
 ```ts
 const response = await page.waitForResponse(
-  res => res.url().includes('/api/products') && res.status() === 200
+  res => res.url().endsWith('/products') && res.status() === 200
 );
 ```
 

@@ -2,10 +2,14 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Ödəniş assertion-ları', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/auth/login');
-    await page.locator('#email').fill('customer@test.io');
-    await page.locator('#password').fill('customer123');
-    await page.getByTestId('login-submit').click();
+    // Hər test öz təzə istifadəçisi və öz boş səbəti ilə
+    const id = `${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
+    const email = `shopper-${id}@test.io`;
+    await page.goto('/auth/register');
+    await page.locator('#name').fill('Test Shopper');
+    await page.locator('#email').fill(email);
+    await page.locator('#password').fill('secret123');
+    await page.getByTestId('register-submit').click();
 
     await page.goto('/products');
     await page.getByTestId('add-to-cart').first().click();

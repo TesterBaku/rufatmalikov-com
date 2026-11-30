@@ -107,6 +107,7 @@ export class ProductsPage {
   readonly sortSelect: Locator;
   readonly productCards: Locator;
   readonly applyFiltersButton: Locator;
+  readonly addToCartButtons: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -115,6 +116,7 @@ export class ProductsPage {
     this.sortSelect = page.locator('[data-testid="sort-select"]');
     this.productCards = page.locator('.product-card');
     this.applyFiltersButton = page.locator('#apply-filters');
+    this.addToCartButtons = page.getByTestId('add-to-cart');
   }
 }
 ```
@@ -154,6 +156,10 @@ export class ProductsPage {
 
   async getDisplayedProductNames(): Promise<string[]> {
     return this.productCards.allTextContents();
+  }
+
+  async addFirstToCart() {
+    await this.addToCartButtons.first().click();
   }
 }
 ```
@@ -461,9 +467,10 @@ test('tam ödəniş axışı', async ({ page }) => {
   await pm.loginPage.login('customer@test.io', 'customer123');
 
   await pm.productsPage.goto();
-  await pm.productsPage.searchFor('Laptop');
+  await pm.productsPage.addFirstToCart();
 
   await pm.navPage.goToCart();
+  await pm.cartPage.proceedToCheckout();
   await pm.checkoutPage.fillShippingDetails({
     name: 'Əli Hüseynov',
     address: 'Nizami küçəsi 123',
@@ -498,8 +505,10 @@ test('təsadüfi çatdırılma məlumatları ilə ödəniş', async ({ page }) =
   await pm.loginPage.login('customer@test.io', 'customer123');
 
   await pm.productsPage.goto();
+  await pm.productsPage.addFirstToCart();
 
   await pm.navPage.goToCart();
+  await pm.cartPage.proceedToCheckout();
   await pm.checkoutPage.fillShippingDetails({
     name: faker.person.fullName(),
     address: faker.location.streetAddress(),
@@ -574,11 +583,12 @@ Bu tapşırıqlar yerli TestMarket tətbiqini istifadə edir. Modul 2-yə əməl
 
 `tests/pages/ProductsPage.ts` yaradın:
 
-- Lokatorlar: `searchInput`, `categoryFilter`, `sortSelect`, `productCards`, `applyFiltersButton`.
+- Lokatorlar: `searchInput`, `categoryFilter`, `sortSelect`, `productCards`, `applyFiltersButton`, `addToCartButtons`.
 - `goto()` → `/products`-a keçir.
 - `searchFor(term)` → axtarış inputunu doldurur və Filtrləri Tətbiq et düyməsini tıklayır.
 - `filterByCategory(category)` → kateqoriyanı seçir və tətbiq edir.
 - `getDisplayedProductNames()` → məhsul kartı başlıqlarının `Promise<string[]>` siyahısını qaytarır.
+- `addFirstToCart()` → ilk məhsulun səbətə əlavə et düyməsini (`addToCartButtons` lokatoru, `getByTestId('add-to-cart')`) tıklayır; 5-ci tapşırıqdakı ödəniş testi üçün lazımdır.
 
 `'Mouse'` axtaran və nəticələrin adında ən az bir `'mouse'` (hərfə həssas olmayan) olan element olduğunu yoxlayan bir test yazın. (Axtarış sətri ingiliscə qalmalıdır — tətbiqin məhsul adları ingiliscədir, məsələn "Wireless Mouse".)
 

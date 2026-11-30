@@ -2,7 +2,7 @@
 Əməliyyatlar və istifadəçi qarşılıqlı əlaqəsi | Playwright Kursu, Modul 3 (Azərbaycan dilində)
 
 # Description
-Real Playwright testindəki hər istifadəçi əməliyyatı: click və avtomatik gözləmə, fill() və pressSequentially() fərqi, klaviatura press() və Control+A / C / V, check() və setChecked(), native select üçün selectOption(), custom dropdown şablonu, hover, date picker və drag & drop, setInputFiles() ilə fayl yükləmə, page.on('dialog') ilə brauzer dialoqları və frameLocator() ilə iframe-lər. Checkout formasında paralel testlərin ortaq səbəti necə pozduğunu və describe.configure({ mode: 'serial' }) ilə düzəltməyi də görürük. Hamısı TestMarket Lab üzərində real testlərlə. Pulsuz kurs, Azərbaycan dilində.
+Real Playwright testindəki hər istifadəçi əməliyyatı: click və avtomatik gözləmə, fill() və pressSequentially() fərqi, klaviatura press() və Control+A / C / V, check() və setChecked(), native select üçün selectOption(), custom dropdown şablonu, hover, date picker və drag & drop, setInputFiles() ilə fayl yükləmə, page.on('dialog') ilə brauzer dialoqları və frameLocator() ilə iframe-lər. Checkout formasında paralel testlərin ortaq səbəti necə pozduğunu və hər test üçün təzə istifadəçi ilə düzəltməyi də görürük. Hamısı TestMarket Lab üzərində real testlərlə. Pulsuz kurs, Azərbaycan dilində.
 
 📖 Dərsin səhifəsi (bütün kod, izahlar və 7 tapşırıq): https://rufatmalikov.com/az/course/module-3/
 🎓 Bütün kurs (Playwright Kursu): https://rufatmalikov.com/az/course/

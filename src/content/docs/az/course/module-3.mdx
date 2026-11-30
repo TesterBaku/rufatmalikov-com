@@ -486,12 +486,12 @@ await page.locator('input[type="file"]').setInputFiles([]);
 import path from 'node:path';
 
 await page.locator('input[type="file"]').setInputFiles(
-  path.join(import.meta.dirname, '..', 'fixtures', 'test-upload.txt')
+  path.join(__dirname, '..', 'fixtures', 'test-upload.txt')
 );
 ```
 
 :::note[Node.js detalları]
-`path.join(...)` əməliyyat sisteminə uyğun path qurur (Windows `\` vs macOS/Linux `/`). `import.meta.dirname` cari test faylının qovluğudur — köhnə CommonJS `__dirname`-in ESM əvəzedicisi. `Buffer.from(...)` yaddaşda fayl baytları yaradır, beləcə diskdə fayl olmadan yükləyə bilərsən (`Buffer` Node qlobalıdır — import lazım deyil).
+`path.join(...)` əməliyyat sisteminə uyğun path qurur (Windows `\` vs macOS/Linux `/`). `__dirname` cari test faylının qovluğudur. Playwright test fayllarını standart olaraq CommonJS kimi yükləyir (`package.json`-da `"type": "module"` yoxdursa), ona görə burada `import.meta.dirname` işləmir — o, `Cannot use 'import.meta' outside a module` xətası verir. `Buffer.from(...)` yaddaşda fayl baytları yaradır, beləcə diskdə fayl olmadan yükləyə bilərsən (`Buffer` Node qlobalıdır — import lazım deyil).
 :::
 
 **Gizli fayl daxiletməsi:** `<input type="file">` `display: none` ya da `opacity: 0` ilə stilləndirilibsə, `{ force: true }` istifadə edin:
@@ -702,17 +702,21 @@ test.describe('Login form actions', () => {
 
 ### Tapşırıq 2: Checkout forması — doldur və göndər
 
-`tests/starter/tests/actions/checkout-actions.spec.js` yaradın. `beforeEach` daxil olur, səbətə məhsul əlavə edir və checkout səhifəsini açır:
+`tests/starter/tests/actions/checkout-actions.spec.js` yaradın. `beforeEach` təzə istifadəçi qeydiyyatdan keçirir, səbətə məhsul əlavə edir və checkout səhifəsini açır:
 
 ```javascript
 import { test, expect } from '@playwright/test';
 
 test.describe('Checkout əməliyyatları', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/auth/login');
-    await page.locator('#email').fill('customer@test.io');
-    await page.locator('#password').fill('customer123');
-    await page.locator('#login-btn').click();
+    // Hər test öz təzə istifadəçisi (və öz boş səbəti) ilə işləyir — paralel testlər səbəti bölüşmür
+    const id = `${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
+    const email = `shopper-${id}@test.io`;
+    await page.goto('/auth/register');
+    await page.locator('#name').fill('Test Shopper');
+    await page.locator('#email').fill(email);
+    await page.locator('#password').fill('secret123');
+    await page.getByTestId('register-submit').click();
 
     await page.goto('/products');
     await page.locator('[data-testid="add-to-cart"]').first().click();
@@ -747,6 +751,10 @@ test.describe('Checkout əməliyyatları', () => {
   });
 });
 ```
+
+:::note[Niyə hər test üçün təzə istifadəçi?]
+TestMarket Lab-da səbət istifadəçiyə bağlıdır. Testlər eyni `customer@test.io` hesabı ilə işləsəydi, onlar paralel gedəndə (başqa worker-də ya da başqa test faylında) biri sifariş verib ortaq səbəti boşaldardı və digər test checkout əvəzinə `/cart`-a düşərdi — nəticə təsadüfi (flaky) olardı. Hər testə öz təzə istifadəçisini verdiyimiz üçün testlər bir-birindən asılı deyil və istənilən paralellik ilə eyni nəticəni verir.
+:::
 
 ---
 
@@ -836,7 +844,7 @@ import fs from 'node:fs';
 test('path vasitəsilə fayl yükləyin', async ({ page }) => {
   await page.goto('/auth/register');
 
-  const tmpDir = path.join(import.meta.dirname, '..', '..', 'tmp');
+  const tmpDir = path.join(__dirname, '..', '..', 'tmp');
   if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
   const testFile = path.join(tmpDir, 'test-upload.txt');
   fs.writeFileSync(testFile, 'Playwright-dən salam!');

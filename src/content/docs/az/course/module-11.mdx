@@ -31,7 +31,7 @@ test('məhsul kartı bazis xəttinə uyğun gəlir', async ({ page }) => {
 });
 ```
 
-**Bazis xətləri necə işləyir.** İlk işlətmədə snapshot faylı hələ mövcud deyil, ona görə Playwright onu yazır — test keçdi ya uğursuz oldu kimi deyil, "yazıldı" kimi qeyd edilir. Sonrakı hər işlətmə həmin bazis faylına qarşı piksel-piksel müqayisə aparır. Fərq konfiqurasiya edilmiş tolerantlığı keçərsə, test uğursuz olur və Playwright nəzarəti asanlaşdırmaq üçün bazis faylının yanına `-diff.png` və `-actual.png` yazır.
+**Bazis xətləri necə işləyir.** İlk işlətmədə snapshot faylı hələ mövcud deyil, ona görə test bu mesajla **uğursuz olur**: `A snapshot doesn't exist at .../product-card-chromium-linux.png, writing actual.` Bu uğursuzluq qəsdəndir: Playwright çəkdiyi ekran görüntüsünü yeni bazis faylı kimi yenicə saxlayıb və ona güvənməzdən əvvəl baxmağınızı istəyir. Testi yenidən işlədin, keçəcək. Sonrakı hər işlətmə səhifəni həmin bazis faylı ilə piksel-piksel müqayisə edir. Fərq konfiqurasiya edilmiş tolerantlığı keçərsə, test uğursuz olur və Playwright `-expected.png`, `-actual.png` və `-diff.png` fayllarını `test-results/` qovluğuna saxlayır (HTML hesabat onları yan-yana göstərir).
 
 **Snapshot-lar harda saxlanır.** Varsayılan olaraq hər spec faylının yanında öz `<spec-faylı>-snapshots/` qovluğu yaranır; layihə adı və platforma isə fayl adının bir hissəsi olur (məsələn, `...-chromium-linux.png`):
 
@@ -45,7 +45,7 @@ tests/
 
 Platforma şəkilçisi (`linux`, `darwin`, `win32`) avtomatik əlavə edilir, çünki render OS-lər arasında fərqlənir. Hədəf CI platformanız üçün bazis fayllarını commit edin.
 
-**Yadda saxla:** ilk işlətmə bazis xəttini *yazır* (status "yazıldı", keçdi/uğursuz deyil); sonrakı hər işlətmə piksel-piksel müqayisə aparır və uğursuzluqda `-diff.png` / `-actual.png` buraxır. Bazis xətləri platforma şəkilçisi ilə `<spec>-snapshots/` qovluğunda yaşayır — CI OS-nizə uyğun olanı commit edin.
+**Yadda saxla:** ilk işlətmə "A snapshot doesn't exist ..., writing actual" mesajı ilə *uğursuz olur* və bazis xəttini saxlayır; yenidən işlədin, keçəcək. Sonrakı işlətmələr piksel-piksel müqayisə aparır və uğursuzluqda `-expected/-actual/-diff.png` fayllarını `test-results/`-a qoyur. Bazis xətləri platforma şəkilçisi ilə `<spec>-snapshots/` qovluğunda yaşayır — CI OS-nizə uyğun olanı commit edin.
 
 ---
 
@@ -67,7 +67,7 @@ Vizual testlər mühitə həssasdır. Eyni piksel OS şrift yığınları, GPU s
 
 1. Vizual testləri CI-da yalnız bir platformada (adətən Linux) işlədin.
 2. Bazis xəttini həmin Linux runner-da yaradın və commit edin.
-3. Lokal olaraq kiçik fərqləri səs-küy kimi qəbul edin — yalnız fərq həddini keçdikdə CI-ı uğursuz edin.
+3. Lokal olaraq kiçik fərqləri səs-küy kimi qəbul edin — yalnız fərq tolerantlığınızı keçdikdə CI-ı uğursuz edin (növbəti bölməyə baxın).
 
 Linux bazis xətlərinin yanına Windows və ya macOS bazis xətlərini heç vaxt commit etməyin. Bu CI-da yanlış uğursuzluqlara səbəb olacaq.
 
@@ -91,11 +91,13 @@ Maskalanan bölgələr fərqdə bərk düzbucaqlı ilə əvəzlənir, ona görə
 
 ---
 
-## `maxDiffPixels` və `threshold`
+## `maxDiffPixels`, `maxDiffPixelRatio` və `threshold`
 
-Müqayisənin nə qədər ciddi olduğunu iki konfiqurasiya parametri idarə edir.
+Müqayisənin nə qədər ciddi olduğunu üç seçim idarə edir. Onlar iki fərqli suala cavab verir: **hansı piksellər fərqli sayılır** (`threshold`) və **neçə fərqli pikselə dözürsünüz** (`maxDiffPixels`, `maxDiffPixelRatio`).
 
-**`maxDiffPixels`** — testin uğursuz olmadan əvvəl fərqlənə biləcəyi piksellərin mütləq sayı. Subpiksel kənar düzəltmə səs-küyünü bastırmaq üçün yaxşıdır:
+**`threshold`** — `0` (ciddi) ilə `1` (yumşaq) arasında *piksel başına rəng tolerantlığı*, defolt `0.2`. Playwright bazis xəttinin hər pikselini yeni ekran görüntüsünün eyni pikseli ilə müqayisə edir; qəbul edilən rəng fərqi `threshold`-dan kiçikdirsə, piksel eyni sayılır. Bu, piksellərin faizi **deyil**.
+
+**`maxDiffPixels`** — testin uğursuz olmasından əvvəl hələ də fərqlənə biləcək piksellərin mütləq *sayı*. Kiçik, sabit ölçülü komponentlərdə subpiksel kənar düzəltmə səs-küyünü bastırmaq üçün yaxşıdır:
 
 ```ts
 // playwright.config.ts
@@ -114,15 +116,17 @@ Və ya təkid daxilindəki sətirdə:
 await expect(page).toHaveScreenshot('homepage.png', { maxDiffPixels: 50 });
 ```
 
-**`threshold`** — ümumi piksel sayına nisbətən qəbul edilə bilən fərqli piksellərin faizini ifadə edən 0-dan 1-ə qədər nisbət. Səhifə ölçüsü dəyişəndə bunu istifadə edin:
+**`maxDiffPixelRatio`** — eyni limit, amma bütün piksellərin *payı* kimi, `0`-dan `1`-ə qədər. Səhifə ölçüsü dəyişəndə bunu istifadə edin:
 
 ```ts
-await expect(page).toHaveScreenshot('homepage.png', { threshold: 0.02 }); // 2 %
+await expect(page).toHaveScreenshot('homepage.png', { maxDiffPixelRatio: 0.02 }); // pikselin 2 %-nə qədəri
 ```
 
-Kiçik, sabit ölçülü komponentlər üçün `maxDiffPixels` istifadə edin. Ümumi piksel sayı viewport və ya məzmunla dəyişən tam səhifələr üçün `threshold` istifadə edin.
+Defolt olaraq `maxDiffPixels` və `maxDiffPixelRatio` təyin edilməyib, ona görə tək bir fərqli piksel də testi uğursuz edir.
 
-**Yadda saxla:** `maxDiffPixels` fərqlənən piksellərin *mütləq* sayını məhdudlaşdırır — kiçik, sabit ölçülü komponentlər üçün ən yaxşısıdır; `threshold` isə ümumi sayın 0–1 *nisbətidir* — piksel sayı dəyişən tam səhifələr üçün ən yaxşısıdır.
+Bunu özünüz yoxlaya bilərsiniz: ağ 200×100 qutunun bazis xəttini çəkin, sonra onu dəyişin. Çətinliklə fərqlənən rəng (`#fcfcfc`) defolt `threshold` `0.2` ilə keçir, `threshold: 0` ilə isə uğursuz olur. Açıq-aydın fərqli rəng (`#ff0000`) defolt `threshold` ilə də uğursuz olur, amma `maxDiffPixels: 20000` və ya `maxDiffPixelRatio: 0.03` ilə keçir, çünki qutu səhifənin 921 600 pikselindən 20 000-ni (təxminən 2,2 %) tutur.
+
+**Yadda saxla:** `threshold` (0–1, defolt 0.2) *piksel başına rəng tolerantlığıdır* — hansı pikselin fərqli sayılacağını o müəyyən edir. `maxDiffPixels` fərqlənən piksellərin *sayını* məhdudlaşdırır (kiçik, sabit ölçülü komponentlər); `maxDiffPixelRatio` isə onların ümumi sayda *payını* (0–1, piksel sayı dəyişən tam səhifələr).
 
 ---
 
@@ -160,13 +164,14 @@ Ekran görüntüsü almadan əvvəl həmişə elementin və ya səhifənin rende
 
 ## `devices[...]` vasitəsilə mobil emulyasiya
 
-Playwright `@playwright/test`-dən ixrac edilmiş `devices` xəritəsindəki 50-dən çox cihaz tərifi ilə gəlir. Hər tərif bunları ehtiva edir:
+Playwright `@playwright/test`-dən ixrac edilmiş `devices` xəritəsində 100-dən çox cihaz tərifi (əksəriyyətinin landşaft variantı da) ilə gəlir. Hər tərif bunları ehtiva edir:
 
 - `viewport` — piksel ölçüləri
 - `deviceScaleFactor` — DPR (cihaz piksel nisbəti)
 - `userAgent` — real cihaz user-agent sətri
 - `isMobile: true` — brauzerin mobil brauzer kimi davranmasına işarə edir
 - `hasTouch: true` — toxunma hadisəsi simulyasiyasını aktivləşdirir
+- `defaultBrowserType` — həmin cihazın işlədiyi brauzer mühərriki (iPhone üçün `'webkit'`, Pixel üçün `'chromium'`)
 
 ```ts
 import { test, expect, devices } from '@playwright/test';
@@ -181,7 +186,9 @@ test('iPhone 13-də ana səhifə yüklənir', async ({ page }) => {
 });
 ```
 
-Mobil emulyasiya vizual bir hiylə deyil. `...devices['iPhone 13']` tətbiq etmək brauze rin faktiki davranışını dəyişdirir: siçan hadisələri əvəzinə toxunma hadisələri atəşlənir, meta viewport teqi nəzərə alınır və `pointer: coarse`-u hədəf alan CSS media sorğuları aktivləşir.
+`test.use({ ...devices[...] })`-i yuxarıdakı kimi **faylın yuxarı səviyyəsinə** (və ya `playwright.config.ts`-ə) qoyun. Cihaz profilində `defaultBrowserType` var və Playwright worker-in ortasında brauzeri dəyişə bilməz. `iPhone 13` profili WebKit-də işləyir, ona görə onu bir dəfə `npx playwright install webkit` ilə quraşdırın.
+
+Mobil emulyasiya vizual bir hiylə deyil. `...devices['iPhone 13']` tətbiq etmək brauzerin faktiki davranışını dəyişdirir: siçan hadisələri əvəzinə toxunma hadisələri atəşlənir, meta viewport teqi nəzərə alınır və `pointer: coarse`-u hədəf alan CSS media sorğuları aktivləşir.
 
 **Yadda saxla:** `...devices['iPhone 13']`-i yaymaq sadəcə ölçü dəyişikliyi deyil — viewport, DPR, user-agent, `hasTouch` və `isMobile`-i təyin edir, beləcə klik əvəzinə toxunma hadisələri atəşlənir və `pointer: coarse` media sorğuları aktivləşir.
 
@@ -215,43 +222,71 @@ export default defineConfig({
 
 İndi `npx playwright test` işlətmək hər testi üç dəfə icra edir — hər cihaz üçün bir dəfə. Responsiv düzün reqressiyası dərhal üzə çıxır: masaüstü layihəsi keçir, mobil layihə uğursuz olur, hansı breakpoint-in pozulduğunu dəqiq bilirsiniz.
 
-Tək bir spec daxilindəki hədəfli responsiv yoxlamalar üçün `describe` səviyyəsindəki `test.use()` istifadə edin. Telefon viewport-unda TestMarket naviqasiya panelini hamburger toggle-ın arxasında gizlədir — siz menyunu açana qədər linklər gizli qalır:
+Yalnız telefonda mənası olan yoxlamaları fayl adı ilə mobil layihəyə yönləndirin. Spec-i `nav.mobile.spec.ts` adlandırın, `testIgnore` ilə masaüstü layihəsindən kənarda saxlayın və `testMatch` ilə mobil layihə üçün seçin:
 
 ```ts
-test.describe('mobil naviqasiya', () => {
-  test.use({ ...devices['iPhone 13'] });
+// playwright.config.ts
+projects: [
+  {
+    name: 'chromium',
+    use: { ...devices['Desktop Chrome'] },
+    testIgnore: /.*\.mobile\.spec\.ts/,
+  },
+  {
+    name: 'mobile-chrome',
+    use: { ...devices['Pixel 5'] },
+    testMatch: /.*\.mobile\.spec\.ts/,
+  },
+],
+```
 
-  test('naviqasiya mobildə hamburger menyuya sıxılır', async ({ page }) => {
-    await page.goto('/');
+```ts
+// tests/nav.mobile.spec.ts — test.use() lazım deyil, cihazı layihə verir
+import { test, expect } from '@playwright/test';
 
-    // Toggle düyməsi yalnız dar enlərdə görünür
-    const toggle = page.getByRole('button', { name: 'Open navigation' });
-    await expect(toggle).toBeVisible();
+test('naviqasiya mobildə hamburger menyuya sıxılır', async ({ page }) => {
+  await page.goto('/');
 
-    // Linklər menyunu açana qədər gizlidir
-    await expect(page.getByTestId('nav-products')).not.toBeVisible();
+  // Toggle düyməsi yalnız dar enlərdə görünür
+  const toggle = page.getByRole('button', { name: 'Open navigation' });
+  await expect(toggle).toBeVisible();
 
-    await toggle.click();
-    await expect(page.getByTestId('nav-products')).toBeVisible();
-  });
+  // Linklər menyunu açana qədər gizlidir
+  await expect(page.getByTestId('nav-products')).not.toBeVisible();
+
+  await toggle.click();
+  await expect(page.getByTestId('nav-products')).toBeVisible();
 });
 ```
 
-Eyni paketi `Desktop Chrome` altında işlədin və təkidlər tərsinə çevrilir: hamburger gizlənir, linklər klik olmadan görünür. Həmin ziddiyyət — eyni test, layihəyə görə əks nəticə — məhz responsiv düzün reqressiyasının necə göründüyüdür.
+Telefon viewport-unda TestMarket naviqasiya panelini hamburger toggle-ın arxasında gizlədir — siz menyunu açana qədər linklər gizli qalır.
+
+Niyə `test.describe` daxilində `test.use({ ...devices['iPhone 13'] })` yox? Çünki profildə `defaultBrowserType` var və Playwright onu orada qəbul etmir:
+
+```
+Cannot use({ defaultBrowserType }) in a describe group, because it forces a new worker.
+Make it top-level in the test file or put in the configuration file.
+```
+
+Yuxarıdakı kimi layihədən istifadə edin. Yalnız kiçik ekran lazımdırsa, başqa brauzer yox, `describe` daxilində worker üçün təhlükəsiz seçimləri ayrıca təyin edə bilərsiniz: `test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })` işləyir, çünki brauzeri yox, context-i dəyişir.
+
+Eyni səhifəni masaüstü layihəsi altında işlədin və mənzərə tərsinə çevrilir: hamburger gizlənir, linklər klik olmadan görünür. Həmin ziddiyyət — eyni səhifə, layihəyə görə əks nəticə — məhz responsiv düzün reqressiyasının necə göründüyüdür.
 
 ### Populyar daxili cihaz tərifləri
 
-| Cihaz adı | Viewport | DPR |
-|---|---|---|
-| `Desktop Chrome` | 1280×720 | 1 |
-| `iPhone 13` | 390×844 | 3 |
-| `iPhone 13 Pro Max` | 428×926 | 3 |
-| `Pixel 5` | 393×851 | 3 |
-| `Pixel 7` | 412×915 | 3 |
-| `iPad Pro 11` | 834×1194 | 2 |
-| `Galaxy S21` | 360×800 | 3 |
+| Cihaz adı | Viewport | DPR | Defolt brauzer |
+|---|---|---|---|
+| `Desktop Chrome` | 1280×720 | 1 | Chromium |
+| `iPhone 13` | 390×664 | 3 | WebKit |
+| `iPhone 13 Pro Max` | 428×746 | 3 | WebKit |
+| `Pixel 5` | 393×727 | 2.75 | Chromium |
+| `Pixel 7` | 412×839 | 2.625 | Chromium |
+| `iPad Pro 11` | 834×1194 | 2 | WebKit |
+| `Galaxy S9+` | 320×658 | 4.5 | Chromium |
 
-**Yadda saxla:** bütün paketi hər cihazda işlətmək üçün cihazları ayrıca `projects` kimi əlavə edin, ya da bir hədəfli mobil spec üçün `describe` səviyyəsində `test.use()` istifadə edin — responsiv reqressiya o zaman masaüstü keçərkən mobil layihənin uğursuz olması kimi üzə çıxır.
+Viewport səhifənin görünən sahəsidir (brauzerin ünvan çubuğu olmadan), ona görə telefonun ekranından qısadır: iPhone 13 ekranı 390×844, viewport-u isə 390×664-dür. Hər telefon profilinin `... landscape` variantı da var. Tam siyahını özünüz çıxarın: `console.log(Object.keys(devices))`.
+
+**Yadda saxla:** bütün paketi hər cihazda işlətmək üçün cihazları ayrıca `projects` kimi əlavə edin, yalnız telefon üçün olan spec-ləri isə `testMatch` / `testIgnore` ilə mobil layihəyə yönləndirin — heç vaxt `describe` daxilində `test.use(devices[...])` yazmayın. Responsiv reqressiya o zaman masaüstü keçərkən mobil layihənin uğursuz olması kimi üzə çıxır.
 
 ---
 
@@ -428,7 +463,7 @@ Bu tapşırıqlar bu modulun iş vərəqəsindəki tapşırıqlara uyğundur. On
 1. `/`-ə keçin
 2. `.product-card` elementlərinin render bitməsini gözləyin
 3. İlk məhsul kartının element səviyyəsindəki ekran görüntüsünü alın: `await expect(page.locator('.product-card').first()).toHaveScreenshot('product-card.png')`
-4. Testi iki dəfə işlədin — ilk işlətmə bazis xəttini yazır, ikinci isə keçir (müqayisə)
+4. Testi iki dəfə işlədin — ilk işlətmə "A snapshot doesn't exist ..., writing actual" ilə uğursuz olur, amma bazis xəttini saxlayır; ikinci işlətmə keçir (müqayisə)
 
 Bazis xətti faylının spec faylınızın yanındakı `*-snapshots/` qovluğunda yaradıldığını yoxlayın.
 
@@ -461,7 +496,7 @@ test('iPhone 13-də ana səhifə render olunur', async ({ page }) => {
 });
 ```
 
-Cihaz emulyasiyası yalnız Chromium ilə işləyir. Firefox-da xəta görsəniz, bu gözlənilən davranışdır.
+`iPhone 13` profili WebKit-də işləyir (onun `defaultBrowserType`-ı), ona görə hələ etməmisinizsə, bir dəfə `npx playwright install webkit` işlədin. `test.use({ ...iPhone13 })`-i faylın yuxarı səviyyəsində saxlayın, heç vaxt `describe` daxilində yox.
 
 ### Tapşırıq 4 — Əlçatımlılıq yönümlü locator-lar
 
@@ -493,35 +528,34 @@ Pozuntular bildirilsə, hansı elementin niyə uğursuz olduğunu anlamaq üçü
 
 ### Bonus tapşırıq — Çoxcihazlı vizual reqressiya
 
-Eyni ana səhifə ekran görüntüsünü Masaüstü, iPhone 13 və Pixel 5-də işlədin:
+Eyni ana səhifə ekran görüntüsünü Masaüstü, iPhone 13 və Pixel 5-də işlədin. Hər cihaz üçün bir layihə və tək bir spec istifadə edin; Playwright layihə adını hər bazis faylının adına əlavə edir, ona görə üç bazis xətti toqquşmur:
 
-```js
-const { test, expect, devices } = require('@playwright/test');
-
-const VIEWPORTS = [
-  { name: 'Desktop', viewport: { width: 1920, height: 1080 } },
-  { name: 'iPhone 13', ...devices['iPhone 13'] },
-  { name: 'Pixel 5', ...devices['Pixel 5'] },
-];
-
-for (const vp of VIEWPORTS) {
-  test.describe(`${vp.name}`, () => {
-    test.use({ ...vp });
-    test(`ana səhifə ekran görüntüsü — ${vp.name}`, async ({ page }) => {
-      await page.goto('/');
-      await expect(page.locator('.product-card').first()).toBeVisible();
-      await expect(page).toHaveScreenshot(
-        `homepage-${vp.name.toLowerCase().replace(/\s+/g, '-')}.png`
-      );
-    });
-  });
-}
+```ts
+// playwright.config.ts
+projects: [
+  { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } } },
+  { name: 'iphone-13', use: { ...devices['iPhone 13'] } },
+  { name: 'pixel-5', use: { ...devices['Pixel 5'] } },
+],
 ```
+
+```ts
+// tests/visual/homepage.spec.ts
+import { test, expect } from '@playwright/test';
+
+test('ana səhifə ekran görüntüsü', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.product-card').first()).toBeVisible();
+  await expect(page).toHaveScreenshot('homepage.png');
+});
+```
+
+İlk işlətmə üç dəfə "A snapshot doesn't exist ..., writing actual" ilə uğursuz olur və `homepage-desktop-linux.png`, `homepage-iphone-13-linux.png`, `homepage-pixel-5-linux.png` fayllarını yaradır; ikinci işlətmə keçir.
 
 ### Öz-özünü yoxlama sualları
 
-1. `toHaveScreenshot()` testinin ilk işlətməsindəki nə olur — keçir, uğursuz olur, yoxsa yazır?
-2. `maxDiffPixels`-i `threshold`-dan nə zaman üstün tutmalısınız?
+1. `toHaveScreenshot()` testinin ilk işlətməsində nə baş verir və sonra nə edirsiniz?
+2. `threshold`, `maxDiffPixels` və `maxDiffPixelRatio` arasında fərq nədir?
 3. Ekran görüntüsü təkidindəki `mask` seçimi nə edir?
 4. `isMobile: true` brauzerdə viewport ölçülərindən başqa nəyi dəyişdirir?
 5. Real cihaz və ya real istifadəçi şərtlərini simulyasiya edən iki context seçimini adlandırın (viewport-dan başqa).

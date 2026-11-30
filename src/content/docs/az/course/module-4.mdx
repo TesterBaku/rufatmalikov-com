@@ -453,18 +453,22 @@ Bu tapşırıqlar `http://localhost:3000`-də yerli olaraq işləyən TestMarket
 
 ### Tapşırıq 1: Səbət vəziyyətini iddia edin
 
-`tests/starter/mod4/cart-assertions.spec.js` yaradın. `beforeEach` daxil olur; sonra hər test veb-first assertion-larla bir səbət vəziyyətini iddia edir.
+`tests/starter/mod4/cart-assertions.spec.js` yaradın. `beforeEach` təzə istifadəçi qeydiyyatdan keçirir; sonra hər test veb-first assertion-larla bir səbət vəziyyətini iddia edir.
 
 ```javascript
 import { test, expect } from '@playwright/test';
 
 test.describe('Səbət assertion-ları', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/auth/login');
-    await page.locator('#email').fill('customer@test.io');
-    await page.locator('#password').fill('customer123');
-    await page.getByTestId('login-submit').click();
-    await expect(page.locator('.alert.alert-success')).toBeVisible();
+    // Hər test öz təzə istifadəçisi (və öz boş səbəti) ilə işləyir — paralel testlər səbəti bölüşmür
+    const id = `${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
+    const email = `shopper-${id}@test.io`;
+    await page.goto('/auth/register');
+    await page.locator('#name').fill('Test Shopper');
+    await page.locator('#email').fill(email);
+    await page.locator('#password').fill('secret123');
+    await page.getByTestId('register-submit').click();
+    await expect(page.getByTestId('flash-success')).toBeVisible();
   });
 
   test('elementləri olan səbət sətirlər, cəm və ödəniş keçidi göstərir', async ({ page }) => {
@@ -478,7 +482,7 @@ test.describe('Səbət assertion-ları', () => {
   });
 
   test('boş səbət boş vəziyyət mesajını göstərir', async ({ page }) => {
-    // Təzə brauzer konteksti boş (sessiya əhatəli) səbətlə başlayır
+    // Təzə istifadəçinin səbəti boşdur — heç nə əlavə etmirik
     await page.goto('/cart');
 
     await expect(page.getByText('Your cart is empty')).toBeVisible();
@@ -496,17 +500,21 @@ test.describe('Səbət assertion-ları', () => {
 
 ### Tapşırıq 2: Ödəniş təsdiqi assertion-ları
 
-`tests/starter/mod4/checkout-assertions.spec.js` yaradın. `beforeEach` daxil olur, məhsul əlavə edir və ödənişi açır.
+`tests/starter/mod4/checkout-assertions.spec.js` yaradın. `beforeEach` təzə istifadəçi qeydiyyatdan keçirir, məhsul əlavə edir və ödənişi açır.
 
 ```javascript
 import { test, expect } from '@playwright/test';
 
 test.describe('Ödəniş assertion-ları', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/auth/login');
-    await page.locator('#email').fill('customer@test.io');
-    await page.locator('#password').fill('customer123');
-    await page.getByTestId('login-submit').click();
+    // Hər test öz təzə istifadəçisi (və öz boş səbəti) ilə işləyir — paralel testlər səbəti bölüşmür
+    const id = `${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
+    const email = `shopper-${id}@test.io`;
+    await page.goto('/auth/register');
+    await page.locator('#name').fill('Test Shopper');
+    await page.locator('#email').fill(email);
+    await page.locator('#password').fill('secret123');
+    await page.getByTestId('register-submit').click();
 
     await page.goto('/products');
     await page.getByTestId('add-to-cart').first().click();
@@ -524,7 +532,7 @@ test.describe('Ödəniş assertion-ları', () => {
     await expect(page).toHaveURL(/\/orders\/\d+/);
     // Başlıq "Order Confirmation" oxuyur — alt string uyğunluğu
     await expect(page.locator('h1')).toContainText('Order');
-    await expect(page.locator('.alert.alert-success')).toBeVisible();
+    await expect(page.getByTestId('flash-success')).toBeVisible();
   });
 
   test('boş forma HTML5 validasiyası ilə bloklanır', async ({ page }) => {
@@ -562,10 +570,14 @@ test.describe('Admin assertion-ları', () => {
   });
 
   test('müştəri /admin-dən xəta ilə yönləndirilir', async ({ page }) => {
-    await page.goto('/auth/login');
-    await page.locator('#email').fill('customer@test.io');
-    await page.locator('#password').fill('customer123');
-    await page.getByTestId('login-submit').click();
+    // Hər test öz təzə istifadəçisi (və öz boş səbəti) ilə işləyir — paralel testlər səbəti bölüşmür
+    const id = `${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
+    const email = `shopper-${id}@test.io`;
+    await page.goto('/auth/register');
+    await page.locator('#name').fill('Test Shopper');
+    await page.locator('#email').fill(email);
+    await page.locator('#password').fill('secret123');
+    await page.getByTestId('register-submit').click();
 
     await page.goto('/admin');
 

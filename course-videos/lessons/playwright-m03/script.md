@@ -4,7 +4,7 @@ Lesson page: https://rufatmalikov.com/az/course/module-3/
 
 Narration in Azerbaijani, one segment = one voice clip. `Say` is what the voice reads (English terms respelled from pronunciation.py). To record your own voice, read the **AZ** line and save it as `voice/own/<id>.wav` in this folder.
 
-Length: about 6:39 (estimated before voicing)
+Length: about 6:42 (estimated before voicing)
 
 ## s01  (~0:00)
 Screen: Title card: Əməliyyatlar və qarşılıqlı əlaqə
@@ -216,39 +216,39 @@ RU: Сюрприз: тест с Tab упал и вместо заказа вер
 EN: Surprise: the Tab test failed and landed back on the cart page instead of an order. The reason: the config has fullyParallel true, so tests run at once in two workers. In TestMarket the cart belongs to the user, so when the first test places its order, it empties the shared cart.
 
 ## s20  (~4:34)
-Screen: Code: serial-fix.ts (typed)
+Screen: Code: fresh-user-fix.ts (typed)
 
-**AZ:** Bu testlər eyni hesabı paylaşdığı üçün onları ardıcıl işlədək: describe.configure ilə mode serial. Digər yol hər test üçün ayrı istifadəçidir, onu sonrakı modullarda görəcəyik.
+**AZ:** Testlər eyni hesabı paylaşdığı üçün mane olurlar. Həll: hər test öz təzə istifadəçisini qeydiyyatdan keçirir və beləcə öz boş səbətini alır. Onda testlər paralel də işləsə, bir-birinə toxunmur.
 
-Say: Bu testlər eyni hesabı paylaşdığı üçün, onları ardıcıl işlədək: diskrayb konfiqyur ilə moud siriəl. Digər yol, hər test üçün ayrı istifadəçidir, onu sonrakı modullarda görəcəyik.
+Say: Testlər eyni hesabı paylaşdığı üçün, mane olurlar. Həll: hər test, öz təzə istifadəçisini qeydiyyatdan keçirir, və beləcə öz boş səbətini alır. Onda testlər paralel də işləsə, bir-birinə toxunmur.
 
-RU: Раз эти тесты делят один аккаунт, запустим их последовательно: describe.configure с mode serial. Другой путь — отдельный пользователь на каждый тест, его увидим в следующих модулях.
+RU: Тесты мешают друг другу, потому что делят один аккаунт. Решение: каждый тест регистрирует собственного нового пользователя и получает свою пустую корзину. Тогда даже при параллельном запуске тесты не задевают друг друга.
 
-EN: Since these tests share one account, let's run them one after another: describe.configure with mode serial. The other way is a separate user per test, which we'll see in later modules.
+EN: The tests get in each other's way because they share one account. The fix: every test registers its own fresh user and so gets its own empty cart. Then even when the tests run in parallel, they don't touch each other.
 
-## s21  (~4:49)
+## s21  (~4:50)
 Screen: Terminal: outputs/checkout-fixed.txt
 
-**AZ:** İndi bir worker, üç test ardıcıl, üçü də keçir. Dərs: təsadüfi çökən test çox vaxt paylaşılan məlumatdan xəbər verir.
+**AZ:** İndi yenə iki worker, amma üç test də keçir. Dərs: təsadüfi çökən test çox vaxt paylaşılan məlumatdan xəbər verir.
 
-Say: İndi bir vörkər, üç test ardıcıl, üçü də keçir. Dərs: təsadüfi çökən test, çox vaxt paylaşılan məlumatdan xəbər verir.
+Say: İndi yenə iki vörkər, amma üç test də keçir. Dərs: təsadüfi çökən test, çox vaxt paylaşılan məlumatdan xəbər verir.
 
-RU: Теперь один worker, три теста по очереди, и все три проходят. Урок: тест, который падает случайно, часто указывает на общие данные.
+RU: Теперь снова два worker, но все три теста проходят. Урок: тест, который падает случайно, часто указывает на общие данные.
 
-EN: Now it's one worker, three tests in order, and all three pass. The lesson: a test that fails at random often points to shared data.
+EN: Now it's two workers again, and all three tests pass. The lesson: a test that fails at random often points to shared data.
 
-## s22  (~4:58)
+## s22  (~4:59)
 Screen: Code: tests/actions/file-upload-actions.spec.ts (held)
 
-**AZ:** setInputFiles əməliyyat sisteminin fayl dialoqunu tamamilə əvəz edir. Fayl yolu, yolların massivi və ya yaddaşdakı Buffer verə bilərsən. Saytdakı nümunə import.meta.dirname işlədir, bizim layihədə o xəta verdi, ona görə burada __dirname yazdım.
+**AZ:** setInputFiles əməliyyat sisteminin fayl dialoqunu tamamilə əvəz edir. Fayl yolu, yolların massivi və ya yaddaşdakı Buffer verə bilərsən. Playwright test fayllarını CommonJS kimi yüklədiyi üçün import.meta.dirname işləmir, ona görə burada və saytda __dirname yazırıq.
 
-Say: set input faylz, əməliyyat sisteminin fayl dialoqunu tamamilə əvəz edir. Fayl yolu, yolların massivi, və ya yaddaşdakı Bafər verə bilərsən. Saytdakı nümunə import meta dirneym işlədir. Bizim layihədə o xəta verdi, ona görə burada dirneym yazdım.
+Say: set input faylz, əməliyyat sisteminin fayl dialoqunu tamamilə əvəz edir. Fayl yolu, yolların massivi, və ya yaddaşdakı Bafər verə bilərsən. Pleyrayt test fayllarını CommonJS kimi yüklədiyi üçün, import meta dirneym işləmir. Ona görə burada və saytda, dirneym yazırıq.
 
-RU: setInputFiles полностью заменяет файловый диалог операционной системы. Можно передать путь, массив путей или Buffer в памяти. Пример с сайта использует import.meta.dirname; в нашем проекте он выдал ошибку, поэтому здесь я написал __dirname.
+RU: setInputFiles полностью заменяет файловый диалог операционной системы. Можно передать путь, массив путей или Buffer в памяти. Playwright по умолчанию загружает тесты как CommonJS, поэтому import.meta.dirname не работает, и здесь и на сайте мы пишем __dirname.
 
-EN: setInputFiles completely replaces the operating system's file dialog. You can pass a path, an array of paths or an in-memory Buffer. The example on the site uses import.meta.dirname; in our project that threw an error, so here I wrote __dirname.
+EN: setInputFiles completely replaces the operating system's file dialog. You can pass a path, an array of paths or an in-memory Buffer. Playwright loads test files as CommonJS by default, so import.meta.dirname doesn't work; here and on the site we write __dirname.
 
-## s23  (~5:18)
+## s23  (~5:20)
 Screen: Code: tests/actions/dialog-actions.spec.ts (held)
 
 **AZ:** Brauzer dialoqları üçün page on dialog dinləyicisini dialoqu açan klikdən əvvəl qeyd et. Sonra qeyd etsən, dialoq artıq açılıb avtomatik rədd olunub. accept qəbul edir, dismiss rədd edir, prompt-a isə accept mətnlə cavab verir.
@@ -259,7 +259,7 @@ RU: Для диалогов браузера регистрируй слушат
 
 EN: For browser dialogs, register the page.on dialog listener before the click that opens the dialog. Register it afterwards and the dialog has already opened and been auto-dismissed. accept confirms, dismiss cancels, and for a prompt, accept answers with text.
 
-## s24  (~5:36)
+## s24  (~5:39)
 Screen: Code: tests/actions/iframe-actions.spec.ts (held)
 
 **AZ:** iframe içindəki elementləri page lokatoru görmür. frameLocator iframe-ə girir və orada bütün adi lokator metodları işləyir. Ödəniş formaları çox vaxt məhz iframe içindədir.
@@ -270,7 +270,7 @@ RU: Элементы внутри iframe не видны обычному лок
 
 EN: A page locator can't see elements inside an iframe. frameLocator steps into the iframe, and all the usual locator methods work there. Payment forms very often live inside an iframe.
 
-## s25  (~5:51)
+## s25  (~5:53)
 Screen: Terminal: outputs/upload.txt
 
 **AZ:** Fayl yükləmə, üç dialoq və iki iframe testi: yeddisi də keçir.
@@ -281,7 +281,7 @@ RU: Загрузка файлов, три диалога и два теста с
 
 EN: File upload, three dialogs and two iframe tests: all seven pass.
 
-## s26  (~5:56)
+## s26  (~5:59)
 Screen: Table: Yaddaş vərəqi
 
 **AZ:** Bütün modul bir cədvəldə: fill, press, check, selectOption, setInputFiles və frameLocator. Bunu yaddaş vərəqi kimi saxla.
@@ -292,7 +292,7 @@ RU: Весь модуль в одной таблице: fill, press, check, sele
 
 EN: The whole module in one table: fill, press, check, selectOption, setInputFiles and frameLocator. Keep it as a cheat sheet.
 
-## s27  (~6:06)
+## s27  (~6:09)
 Screen: Bullet list: Yadda saxla
 
 **AZ:** Xülasə: formlar üçün fill, xüsusi hallar üçün pressSequentially. Native select üçün selectOption, custom dropdown üçün klik, gözlə, klik. Dialoq dinləyicisi həmişə tetikdən əvvəl. Və paylaşılan məlumatla paralel test flaky testin hazır reseptidir.
@@ -303,7 +303,7 @@ RU: Итог: fill для форм, pressSequentially для особых слу
 
 EN: Summary: fill for forms, pressSequentially for special cases. selectOption for a native select; click, wait, click for a custom dropdown. The dialog listener always goes before the trigger. And parallel tests on shared data are a ready-made recipe for a flaky test.
 
-## s28  (~6:26)
+## s28  (~6:28)
 Screen: Title card: Növbəti: Modul 4
 
 **AZ:** Saytda yeddi tapşırıq və doqquz BrauzerLab missiyası səni gözləyir. Növbəti modulda expect-i tam öyrənirik: həm dəqiq, həm də zamanlamaya davamlı iddialar. Görüşənədək!

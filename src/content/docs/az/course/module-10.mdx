@@ -341,40 +341,43 @@ Böyük CI işlətməsi üçün setup-layihəsi + `storageState` sütunu adətə
 
 ## API girişi
 
-UI girişi əlverişli, amma yavaşdır (~1–3 saniyə). Tətbiq istifadə edilə bilən kimlik qaytaran giriş API-si təqdim edəndə, proqramlı autentifikasiya edib formanı tamamilə ötürə bilərsiniz. Dəqiq mexanizm endpoint-in nə qaytardığından asılıdır:
+UI girişi əlverişli, amma yavaşdır (~1–3 saniyə). Tətbiq adi HTTP ilə giriş etməyə imkan verəndə, brauzersiz autentifikasiya edib formanı tamamilə ötürə bilərsiniz. Nəyi saxlayacağınız endpoint-in nə qaytardığından asılıdır:
 
-- **Cavab gövdəsində token** → onu oxuyun, saxlayın (`localStorage` və ya kuki), sonra `storageState`-i saxlayın.
-- **API tərəfindən təyin edilən sessiya kukisi** → onu *brauzer kontekstindən* çağırın ki, `Set-Cookie` orada yerləşsin, sonra həmin konteksti istifadə etməyə davam edin.
+- **Cavabın təyin etdiyi sessiya kukisi** → onu `request` ilə çağırın; kuki request kontekstinin kuki qabına düşür və `request.storageState()` onu fayla yazır.
+- **Cavab gövdəsində token** → onu oxuyun və tətbiqin axtardığı yerdə saxlayın (məsələn, səhifəyə daxil olub `localStorage`-də), sonra `storageState`-i saxlayın.
 
-TestMarket Lab-ın `POST /api/auth/login`-i **heç birini** etmir: yalnız istifadəçi məlumatı qaytarır (`{ id, email, name, role }`) — token yoxdur — və sessiya kukisi təyin etmir. Ona görə API girişi bu tətbiq üçün auth-u toxumlaya bilməz; API davranışını yoxlamaq üçün faydalıdır, amma burada autentifikasiya edilmiş *quraşdırma* üçün UI vasitəsilə giriş edin (sonra `storageState`-i saxlayın və ya fixture istifadə edin).
+TestMarket Lab-ın JSON endpoint-i `POST /api/auth/login` **heç birini** etmir: yalnız istifadəçi məlumatı qaytarır (`{ id, email, name, role }`) — token yoxdur — və sessiya kukisi təyin etmir. API-ni test etmək üçün faydalıdır, amma auth qura bilməz.
 
-Token əsaslı API *mövcud olduqda* sürət qazancı realdır:
+Login səhifəsinin göndərdiyi **forma** endpoint-i `POST /auth/login` isə həm adi HTTP-dir, həm də `connect.sid` sessiya kukisini *təyin edir*. Ona görə setup testi onu `request` ilə çağırıb vəziyyəti saxlaya bilər, heç brauzer açmadan:
 
 ```ts
-// İllüstrativ: yalnız /api/auth/login-i token qaytaran tətbiq üçün.
-const response = await request.post('http://localhost:3000/api/auth/login', {
-  data: { email: 'customer@test.io', password: 'customer123' },
-});
-expect(response.ok()).toBeTruthy();
-const { token } = await response.json();        // yalnız token əsaslı API-lərdə mövcuddur
+// tests/setup/auth.setup.ts: UI giriş setup-ını əvəz edir
+import { test as setup, expect } from '@playwright/test';
 
-const context = await browser.newContext();
-await context.addInitScript((t) => localStorage.setItem('token', t), token);
-await context.storageState({ path: 'auth/customer.json' });
-await context.close();
+setup('API ilə müştəri kimi giriş', async ({ request }) => {
+  // Forma endpoint-i yönləndirir və connect.sid sessiya kukisini təyin edir
+  const response = await request.post('/auth/login', {
+    form: { email: 'customer@test.io', password: 'customer123' },
+  });
+  expect(response.ok()).toBeTruthy();
+
+  // Kuki request kontekstinin kuki qabındadır: onu saxlayırıq
+  await request.storageState({ path: 'auth/customer.json' });
+});
 ```
 
+`data:` (JSON) əvəzinə `form:` yazıldığına diqqət edin: brauzerin göndərdiyi kimi form-kodlu gövdə. Saxlanmış `auth/customer.json` içində `connect.sid` var və setup layihəsi bölməsindəki eyni `chromium` layihəsi onu yükləyir: profil testi tək bir brauzer girişi olmadan keçir.
+
 **API girişinin doğru seçim olduğu hallar:**
-- Cavabın saxlamağa bir şey verdiyi token əsaslı API-lər
+- Sessiya kukisi təyin edən (TestMarket Lab-ın `/auth/login` forma POST-u) və ya saxlaya biləcəyiniz token qaytaran HTTP giriş endpoint-i olan tətbiqlər
 - Quraşdırma vaxtının CI-də ölçülə bildiyi yüksək həcmli quraşdırmalar
 - Uzun, çoxaddımlı UI giriş axınları olan tətbiqlər
 
 **UI girişində qalmaq lazım olan hallar (`storageState` ilə saxlanmış, ya da fixture):**
-- API-si token və ya kuki qaytarmayan server tərəfli sessiya tətbiqləri (TestMarket Lab kimi)
-- Birbaşa API endpoint-i olmayan SSO, OAuth2 və ya çoxfaktorlu axınlar
-- Real giriş UI-nı yoxlamaq əhatənizin bir hissəsi olduqda
+- Çağıra biləcəyiniz birbaşa endpoint-i olmayan SSO, OAuth2 və ya çoxfaktorlu axınlar
+- Real giriş UI-nı yoxlamaq əhatənizin bir hissəsi olduqda — ən azı bir real UI giriş testi saxlayın
 
-**Yadda saxla:** API girişi yalnız endpoint saxlaya biləcəyiniz bir şey (token) qaytaranda və ya kuki təyin edəndə kömək edir — TestMarket Lab-ın `/api/auth/login`-i heç birini etmir, ona görə UI vasitəsilə autentifikasiya edin və `storageState`-i saxlayın.
+**Yadda saxla:** API girişi HTTP endpoint-i sessiya kukisi təyin edəndə və ya saxlaya biləcəyiniz token qaytaranda işləyir. TestMarket Lab-ın JSON `/api/auth/login`-i heç birini etmir, amma `POST /auth/login` forma endpoint-i `connect.sid` təyin edir — onu `request` ilə çağırın və `request.storageState()`-i saxlayın.
 
 <Practice missions={["login-with-validation"]} locale="az" />
 
@@ -494,4 +497,4 @@ test('giriş axını uçdan-uca işləyir', async ({ page }) => {
 5. Fixture faylında niyə `import type { Page }` etməlisiniz?
 6. Admin olmayan `/admin` istəyəndən sonra harada düşür və uğursuzluğu nə sübut edir?
 7. `auth/` niyə `.gitignore`-da olmalıdır?
-8. TestMarket Lab-ın `POST /api/auth/login`-i niyə autentifikasiya vəziyyətini toxumlamaq üçün istifadə edilə bilməz?
+8. TestMarket Lab-ın JSON `POST /api/auth/login`-i niyə autentifikasiya vəziyyətini toxumlaya bilmir və bunu hansı endpoint edə bilər?

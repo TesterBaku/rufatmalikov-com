@@ -486,12 +486,12 @@ await page.locator('input[type="file"]').setInputFiles([]);
 import path from 'node:path';
 
 await page.locator('input[type="file"]').setInputFiles(
-  path.join(import.meta.dirname, '..', 'fixtures', 'test-upload.txt')
+  path.join(__dirname, '..', 'fixtures', 'test-upload.txt')
 );
 ```
 
 :::note[The Node.js bits]
-`path.join(...)` builds an OS-correct path (Windows `\` vs macOS/Linux `/`). `import.meta.dirname` is the folder of the current test file — the ESM replacement for the old CommonJS `__dirname`. `Buffer.from(...)` makes in-memory file bytes, so you can upload without a file on disk (`Buffer` is a Node global — no import needed).
+`path.join(...)` builds an OS-correct path (Windows `\` vs macOS/Linux `/`). `__dirname` is the folder of the current test file. Playwright loads test files as CommonJS by default (when `package.json` has no `"type": "module"`), so `import.meta.dirname` does not work here — it fails with `Cannot use 'import.meta' outside a module`. `Buffer.from(...)` makes in-memory file bytes, so you can upload without a file on disk (`Buffer` is a Node global — no import needed).
 :::
 
 **Hidden file input:** If the `<input type="file">` is styled with `display: none` or `opacity: 0`, use `{ force: true }`:
@@ -702,17 +702,21 @@ test.describe('Login form actions', () => {
 
 ### Exercise 2: Checkout form — fill & submit
 
-Create `tests/starter/tests/actions/checkout-actions.spec.js`. A `beforeEach` logs in, adds a product to the cart, then opens the checkout page:
+Create `tests/starter/tests/actions/checkout-actions.spec.js`. A `beforeEach` registers a fresh user, adds a product to the cart, then opens the checkout page:
 
 ```javascript
 import { test, expect } from '@playwright/test';
 
 test.describe('Checkout actions', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/auth/login');
-    await page.locator('#email').fill('customer@test.io');
-    await page.locator('#password').fill('customer123');
-    await page.locator('#login-btn').click();
+    // Every test gets its own fresh user (and its own empty cart) — parallel tests don't share a cart
+    const id = `${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
+    const email = `shopper-${id}@test.io`;
+    await page.goto('/auth/register');
+    await page.locator('#name').fill('Test Shopper');
+    await page.locator('#email').fill(email);
+    await page.locator('#password').fill('secret123');
+    await page.getByTestId('register-submit').click();
 
     await page.goto('/products');
     await page.locator('[data-testid="add-to-cart"]').first().click();
@@ -747,6 +751,10 @@ test.describe('Checkout actions', () => {
   });
 });
 ```
+
+:::note[Why a fresh user for every test?]
+In TestMarket Lab the cart belongs to the user. If the tests all used the same `customer@test.io` account, then when they run in parallel (in another worker or another test file) one test would place an order and empty the shared cart, and another test would land on `/cart` instead of checkout — the result would be flaky. Because each test gets its own fresh user, the tests don't depend on each other and give the same result at any level of parallelism.
+:::
 
 ---
 
@@ -836,7 +844,7 @@ import fs from 'node:fs';
 test('upload a file via path', async ({ page }) => {
   await page.goto('/auth/register');
 
-  const tmpDir = path.join(import.meta.dirname, '..', '..', 'tmp');
+  const tmpDir = path.join(__dirname, '..', '..', 'tmp');
   if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
   const testFile = path.join(tmpDir, 'test-upload.txt');
   fs.writeFileSync(testFile, 'Hello from Playwright!');

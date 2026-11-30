@@ -1,25 +1,29 @@
 import { test, expect } from '@playwright/test';
 
-// TestMarket Lab-da /products serverdə render olunur, ona görə API-ni birbaşa açırıq
+// /products serverdə render olunur: brauzerin yeganə sorğusu HTML sənədidir
 test('mock cavab brauzerə çatır', async ({ page }) => {
-  await page.route('**/api/products', route =>
+  await page.route('**/products', route =>
     route.fulfill({
       status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify([{ id: 1, name: 'Mock Məhsul', price: 9.99 }]),
+      contentType: 'text/html; charset=utf-8',
+      body: `<h1>All Products</h1>
+             <div data-testid="product-card"><h3>Mock Məhsul</h3></div>`,
     })
   );
-  await page.goto('/api/products');
+  await page.goto('/products');
   await expect(page.getByText('Mock Məhsul')).toBeVisible();
+  await expect(page.getByText('Mechanical Keyboard')).toHaveCount(0);
 });
 
 test('500 xətası simulyasiya olunur', async ({ page }) => {
-  await page.route('**/api/products', route =>
+  await page.route('**/products', route =>
     route.fulfill({
       status: 500,
-      body: JSON.stringify({ error: 'Daxili Server Xətası' }),
+      contentType: 'text/html',
+      body: '<h1>Internal Server Error</h1>',
     })
   );
-  const response = await page.goto('/api/products');
+  const response = await page.goto('/products');
   expect(response!.status()).toBe(500);
+  await expect(page.getByText('Internal Server Error')).toBeVisible();
 });

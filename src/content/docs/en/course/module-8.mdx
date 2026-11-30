@@ -131,9 +131,11 @@ export const test = base.extend<PageFixtures>({
     await use(new CartPage(page));
   },
 });
+
+export { expect } from '@playwright/test';
 ```
 
-Tests become a clean list of actions — no construction, no imports of individual page classes:
+The last line re-exports `expect`, so a test imports both `test` and `expect` from this one file. Tests become a clean list of actions — no construction, no imports of individual page classes:
 
 ```typescript
 import { test, expect } from '../fixtures/pages.fixture';
@@ -142,7 +144,7 @@ test('add to cart and verify count', async ({ loginPage, productsPage, cartPage 
   await loginPage.goto();
   await loginPage.login('customer@test.io', 'customer123');
   await productsPage.goto();
-  await productsPage.addFirstItemToCart();
+  await productsPage.addFirstToCart();
   await cartPage.goto();
   expect(await cartPage.getItemCount()).toBe(1);
 });
@@ -234,6 +236,8 @@ export const test = base.extend<TestDataFixtures>({
     await use(factory);
   },
 });
+
+export { expect } from '@playwright/test';
 ```
 
 Using the factory in a test:

@@ -131,9 +131,11 @@ export const test = base.extend<PageFixtures>({
     await use(new CartPage(page));
   },
 });
+
+export { expect } from '@playwright/test';
 ```
 
-Testlər əməliyyatların təmiz siyahısına çevrilir — konstruksiya yoxdur, fərdi səhifə sinifləri idxal edilmir:
+Sonuncu sətir `expect`-i yenidən ixrac edir, ona görə test həm `test`-i, həm də `expect`-i bu tək fayldan idxal edir. Testlər əməliyyatların təmiz siyahısına çevrilir — konstruksiya yoxdur, fərdi səhifə sinifləri idxal edilmir:
 
 ```typescript
 import { test, expect } from '../fixtures/pages.fixture';
@@ -142,7 +144,7 @@ test('səbətə əlavə et və sayı yoxla', async ({ loginPage, productsPage, c
   await loginPage.goto();
   await loginPage.login('customer@test.io', 'customer123');
   await productsPage.goto();
-  await productsPage.addFirstItemToCart();
+  await productsPage.addFirstToCart();
   await cartPage.goto();
   expect(await cartPage.getItemCount()).toBe(1);
 });
@@ -234,6 +236,8 @@ export const test = base.extend<TestDataFixtures>({
     await use(factory);
   },
 });
+
+export { expect } from '@playwright/test';
 ```
 
 Bir testdə factory istifadəsi:

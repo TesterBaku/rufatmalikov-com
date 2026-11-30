@@ -1,6 +1,6 @@
-test('products API-ni gözləyib yoxlayır', async ({ page }) => {
+test('products səhifəsini gözləyib yoxlayır', async ({ page }) => {
   // Sorğunu tətikləyən əməliyyatdan ƏVVƏL dinləməyə başlayın
-  const cavabVədi = page.waitForResponse('**/api/products');
+  const cavabVədi = page.waitForResponse('**/products');
 
   await page.goto('/products');
   const response = await cavabVədi;
@@ -9,5 +9,5 @@ test('products API-ni gözləyib yoxlayır', async ({ page }) => {
 
 // Predikat ilə: URL və status birlikdə
 const response = await page.waitForResponse(
-  res => res.url().includes('/api/products') && res.status() === 200
+  res => res.url().endsWith('/products') && res.status() === 200
 );

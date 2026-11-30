@@ -453,18 +453,22 @@ These exercises use TestMarket Lab running locally at `http://localhost:3000`.
 
 ### Exercise 1: Assert cart state
 
-Create `tests/starter/mod4/cart-assertions.spec.js`. A `beforeEach` logs in; each test then asserts a cart state with web-first assertions.
+Create `tests/starter/mod4/cart-assertions.spec.js`. A `beforeEach` registers a fresh user; each test then asserts a cart state with web-first assertions.
 
 ```javascript
 import { test, expect } from '@playwright/test';
 
 test.describe('Cart assertions', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/auth/login');
-    await page.locator('#email').fill('customer@test.io');
-    await page.locator('#password').fill('customer123');
-    await page.getByTestId('login-submit').click();
-    await expect(page.locator('.alert.alert-success')).toBeVisible();
+    // Every test gets its own fresh user (and its own empty cart) — parallel tests don't share a cart
+    const id = `${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
+    const email = `shopper-${id}@test.io`;
+    await page.goto('/auth/register');
+    await page.locator('#name').fill('Test Shopper');
+    await page.locator('#email').fill(email);
+    await page.locator('#password').fill('secret123');
+    await page.getByTestId('register-submit').click();
+    await expect(page.getByTestId('flash-success')).toBeVisible();
   });
 
   test('cart with items shows rows, a total, and a checkout link', async ({ page }) => {
@@ -478,7 +482,7 @@ test.describe('Cart assertions', () => {
   });
 
   test('empty cart shows the empty-state message', async ({ page }) => {
-    // A fresh browser context starts with an empty (session-scoped) cart
+    // A freshly registered user starts with an empty cart — we add nothing
     await page.goto('/cart');
 
     await expect(page.getByText('Your cart is empty')).toBeVisible();
@@ -496,17 +500,21 @@ test.describe('Cart assertions', () => {
 
 ### Exercise 2: Checkout confirmation assertions
 
-Create `tests/starter/mod4/checkout-assertions.spec.js`. The `beforeEach` logs in, adds a product, and opens checkout.
+Create `tests/starter/mod4/checkout-assertions.spec.js`. The `beforeEach` registers a fresh user, adds a product, and opens checkout.
 
 ```javascript
 import { test, expect } from '@playwright/test';
 
 test.describe('Checkout assertions', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/auth/login');
-    await page.locator('#email').fill('customer@test.io');
-    await page.locator('#password').fill('customer123');
-    await page.getByTestId('login-submit').click();
+    // Every test gets its own fresh user (and its own empty cart) — parallel tests don't share a cart
+    const id = `${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
+    const email = `shopper-${id}@test.io`;
+    await page.goto('/auth/register');
+    await page.locator('#name').fill('Test Shopper');
+    await page.locator('#email').fill(email);
+    await page.locator('#password').fill('secret123');
+    await page.getByTestId('register-submit').click();
 
     await page.goto('/products');
     await page.getByTestId('add-to-cart').first().click();
@@ -524,7 +532,7 @@ test.describe('Checkout assertions', () => {
     await expect(page).toHaveURL(/\/orders\/\d+/);
     // The heading reads "Order Confirmation" — substring match
     await expect(page.locator('h1')).toContainText('Order');
-    await expect(page.locator('.alert.alert-success')).toBeVisible();
+    await expect(page.getByTestId('flash-success')).toBeVisible();
   });
 
   test('empty form is blocked by HTML5 validation', async ({ page }) => {
@@ -562,10 +570,14 @@ test.describe('Admin assertions', () => {
   });
 
   test('a customer is redirected away from /admin with an error', async ({ page }) => {
-    await page.goto('/auth/login');
-    await page.locator('#email').fill('customer@test.io');
-    await page.locator('#password').fill('customer123');
-    await page.getByTestId('login-submit').click();
+    // Every test gets its own fresh user (and its own empty cart) — parallel tests don't share a cart
+    const id = `${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
+    const email = `shopper-${id}@test.io`;
+    await page.goto('/auth/register');
+    await page.locator('#name').fill('Test Shopper');
+    await page.locator('#email').fill(email);
+    await page.locator('#password').fill('secret123');
+    await page.getByTestId('register-submit').click();
 
     await page.goto('/admin');
 

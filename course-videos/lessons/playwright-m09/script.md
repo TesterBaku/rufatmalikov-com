@@ -4,7 +4,7 @@ Lesson page: https://rufatmalikov.com/az/course/module-9/
 
 Narration in Azerbaijani, one segment = one voice clip. `Say` is what the voice reads (English terms respelled from pronunciation.py). To record your own voice, read the **AZ** line and save it as `voice/own/<id>.wav` in this folder.
 
-Length: about 5:29 (estimated before voicing)
+Length: about 5:43 (estimated before voicing)
 
 ## s01  (~0:00)
 Screen: Title card: Modul 9: API testi və şəbəkə
@@ -174,15 +174,15 @@ EN: route.fulfill replaces the real response with a fake one. You control the st
 ## s16  (~3:24)
 Screen: Code: snippets/modify.spec.ts (held)
 
-**AZ:** Bəzən real sorğunun keçməsini, amma cavabın dəyişməsini istəyirsən. route.fetch ilə real cavabı alırıq, gövdəyə yeni sahə əlavə edirik və route.fulfill ilə brauzerə dəyişdirilmiş versiyanı veririk.
+**AZ:** Bəzən real sorğunun keçməsini, amma cavabın dəyişməsini istəyirsən. route.fetch ilə real cavabı alırıq, HTML mətnini oxuyub hər məhsul başlığına YENİ əlavə edirik və route.fulfill ilə brauzerə dəyişdirilmiş versiyanı veririk.
 
-Say: Bəzən real sorğunun keçməsini, amma cavabın dəyişməsini istəyirsən. raut feç ilə real cavabı alırıq, gövdəyə yeni sahə əlavə edirik, və raut fulfil ilə brauzerə dəyişdirilmiş versiyanı veririk.
+Say: Bəzən real sorğunun keçməsini, amma cavabın dəyişməsini istəyirsən. raut feç ilə real cavabı alırıq, eyç ti em el mətnini oxuyub hər məhsul başlığına YENİ əlavə edirik, və raut fulfil ilə brauzerə dəyişdirilmiş versiyanı veririk.
 
-RU: Иногда нужно пропустить настоящий запрос, но изменить ответ. Через route.fetch получаем реальный ответ, добавляем в тело новое поле и через route.fulfill отдаём браузеру изменённую версию.
+RU: Иногда нужно пропустить настоящий запрос, но изменить ответ. Через route.fetch получаем реальный ответ, читаем его HTML и добавляем к каждому заголовку товара пометку НОВОЕ, а через route.fulfill отдаём браузеру изменённую версию.
 
-EN: Sometimes you want the real request to go through but change the response. We get the real response with route.fetch, add a new field to the body and give the browser the modified version with route.fulfill.
+EN: Sometimes you want the real request to go through but change the response. We get the real response with route.fetch, read its HTML, add a NEW marker to every product title and give the browser the modified version with route.fulfill.
 
-## s17  (~3:39)
+## s17  (~3:42)
 Screen: Code: snippets/error-500.spec.ts (typed)
 
 **AZ:** Server xətası üçün 500 statusunu fulfill edirik. Test mühitində real 500 xətasını etibarlı şəkildə yaratmaq mümkün deyil, ona görə xəta UI-ını belə yoxlayırıq.
@@ -193,40 +193,40 @@ RU: Для ошибки сервера отдаём через fulfill стат�
 
 EN: For a server error we fulfill a 500 status. You can't reliably trigger a real 500 in a test environment, so this is how we test the error UI.
 
-## s18  (~3:54)
+## s18  (~3:56)
 Screen: Code: snippets/slow.spec.ts (typed)
 
-**AZ:** Yavaş şəbəkə üçün isə route.continue-dan əvvəl iki saniyə gözləyirik. Bu müddətdə yükləmə vəziyyətinin göründüyünü yoxlaya bilərsən.
+**AZ:** Yavaş şəbəkə üçün isə route.continue-dan əvvəl iki saniyə gözləyirik. TestMarket Lab-da yükləmə fırlanıcısı yoxdur, ona görə gecikmənin özünü ölçürük. Yükləmə vəziyyəti olan tətbiqdə həmin vəziyyəti yoxlayardın.
 
-Say: Yavaş şəbəkə üçün isə, raut kəntinyu-dan əvvəl iki saniyə gözləyirik. Bu müddətdə yükləmə vəziyyətinin göründüyünü yoxlaya bilərsən.
+Say: Yavaş şəbəkə üçün isə, raut kəntinyu-dan əvvəl iki saniyə gözləyirik. Test Market Ləb-da yükləmə fırlanıcısı yoxdur, ona görə gecikmənin özünü ölçürük. Yükləmə vəziyyəti olan tətbiqdə, həmin vəziyyəti yoxlayardın.
 
-RU: А для медленной сети ждём две секунды перед route.continue. За это время можно проверить, что видно состояние загрузки.
+RU: А для медленной сети ждём две секунды перед route.continue. В TestMarket Lab нет индикатора загрузки, поэтому измеряем саму задержку. В приложении с состоянием загрузки ты бы проверял это состояние.
 
-EN: For a slow network we wait two seconds before route.continue. During that time you can check that the loading state is visible.
+EN: For a slow network we wait two seconds before route.continue. TestMarket Lab has no loading spinner, so we measure the delay itself. In an app with a loading state you would check that state.
 
-## s19  (~4:04)
+## s19  (~4:13)
 Screen: Code: tests/network/testmarket-mock.spec.ts (held)
 
-**AZ:** İndi bunu TestMarket Lab-da sınayaq. Bu tətbiqdə məhsullar səhifəsi serverdə qurulur, brauzer API-ni ayrıca çağırmır. Ona görə mock-u görmək üçün API ünvanını brauzerdə birbaşa açırıq.
+**AZ:** İndi bunu TestMarket Lab-da sınayaq. Bu tətbiqdə məhsullar səhifəsi serverdə qurulur, brauzer API-ni ayrıca çağırmır. Brauzerin göndərdiyi yeganə sorğu HTML sənədi olan products-dır, ona görə məhz onu mock edirik.
 
-Say: İndi bunu Test Market Ləb-da sınayaq. Bu tətbiqdə məhsullar səhifəsi serverdə qurulur, brauzer ey pi ay-ni ayrıca çağırmır. Ona görə moku görmək üçün, ey pi ay ünvanını brauzerdə birbaşa açırıq.
+Say: İndi bunu Test Market Ləb-da sınayaq. Bu tətbiqdə məhsullar səhifəsi serverdə qurulur, brauzer ey pi ay-ni ayrıca çağırmır. Brauzerin göndərdiyi yeganə sorğu, eyç ti em el sənədi olan prodəkts-dır, ona görə məhz onu mok edirik.
 
-RU: Теперь попробуем это на TestMarket Lab. В этом приложении страница товаров собирается на сервере, браузер не вызывает API отдельно. Поэтому, чтобы увидеть мок, открываем адрес API в браузере напрямую.
+RU: Теперь попробуем это на TestMarket Lab. В этом приложении страница товаров собирается на сервере, браузер не вызывает API отдельно. Единственный запрос браузера — это HTML-документ products, поэтому мокаем именно его.
 
-EN: Now let's try it on TestMarket Lab. In this app the products page is built on the server; the browser doesn't call the API separately. So to see the mock, we open the API address directly in the browser.
+EN: Now let's try it on TestMarket Lab. In this app the products page is built on the server; the browser doesn't call the API separately. The only request the browser makes is the products HTML document, so that is the one we mock.
 
-## s20  (~4:20)
+## s20  (~4:32)
 Screen: Terminal: outputs/network.txt
 
-**AZ:** Hər iki test keçir. Birincidə brauzer bizim mock cavabı gördü, ikincidə səhifə 500 statusu aldı. Hər iki sorğu serverə heç çatmadı.
+**AZ:** Hər iki test keçir. Birincidə brauzer bizim mock cavabı gördü və real məhsullar yoxa çıxdı, ikincidə səhifə 500 statusu aldı. Hər iki sorğu serverə heç çatmadı.
 
-Say: Hər iki test keçir. Birincidə brauzer bizim mok cavabı gördü, ikincidə səhifə beş yüz statusu aldı. Hər iki sorğu serverə heç çatmadı.
+Say: Hər iki test keçir. Birincidə brauzer bizim mok cavabı gördü, və real məhsullar yoxa çıxdı, ikincidə səhifə beş yüz statusu aldı. Hər iki sorğu serverə heç çatmadı.
 
-RU: Оба теста проходят. В первом браузер увидел наш мок, во втором страница получила статус 500. Ни один из запросов так и не дошёл до сервера.
+RU: Оба теста проходят. В первом браузер увидел наш мок, и настоящие товары исчезли, во втором страница получила статус 500. Ни один из запросов так и не дошёл до сервера.
 
-EN: Both tests pass. In the first the browser saw our mock response, in the second the page got a 500. Neither request ever reached the server.
+EN: Both tests pass. In the first the browser saw our mock response and the real products disappeared, in the second the page got a 500. Neither request ever reached the server.
 
-## s21  (~4:31)
+## s21  (~4:45)
 Screen: Screenshot: images/mock.png
 
 **AZ:** Brauzerdə belə görünür: real məhsul siyahısının yerinə yalnız bizim Mock Məhsul.
@@ -237,7 +237,7 @@ RU: В браузере это выглядит так: вместо насто�
 
 EN: In the browser it looks like this: instead of the real product list, only our Mock Məhsul.
 
-## s22  (~4:38)
+## s22  (~4:51)
 Screen: Code: snippets/wait-response.spec.ts (typed)
 
 **AZ:** Müəyyən cavabın gəlməsini gözləmək üçün page.waitForResponse var. Predikat funksiyası ilə isə URL-i və statusu birlikdə uyğunlaşdıra bilərsən.
@@ -248,7 +248,7 @@ RU: Чтобы дождаться конкретного ответа, есть 
 
 EN: To wait for a specific response there's page.waitForResponse. With a predicate function you can match the URL and status together.
 
-## s23  (~4:50)
+## s23  (~5:04)
 Screen: Code: snippets/wait-response.spec.ts (held)
 
 **AZ:** Vacib qayda: vədi sorğunu tətikləyən əməliyyatdan əvvəl qur. Sonra qursan, cavab artıq gəlib keçmiş ola bilər və test ilişib qalar.
@@ -259,7 +259,7 @@ RU: Важное правило: создавай промис до действ
 
 EN: Key rule: set up the promise before the action that triggers the request. Set it up afterwards and the response may already be gone, leaving the test stuck.
 
-## s24  (~5:01)
+## s24  (~5:14)
 Screen: Bullet list: Yadda saxla
 
 **AZ:** Xülasə: datanı API ilə qur, brauzerdə yoxla. Yarat, id-ni saxla, sonra əməliyyat et. Həm statusu, həm gövdəni yoxla. Şəbəkə üçün abort, fulfill və fetch, cavab üçün isə əvvəlcə dinlə.
@@ -270,7 +270,7 @@ RU: Итог: готовь данные через API, проверяй в бр
 
 EN: Summary: set up data through the API, verify in the browser. Create, keep the id, then act. Check both status and body. For the network use abort, fulfill and fetch, and for responses, start listening first.
 
-## s25  (~5:17)
+## s25  (~5:31)
 Screen: Title card: Növbəti: Modul 10
 
 **AZ:** Saytdakı tapşırıqları yerinə yetir. Növbəti modulda hər testdən əvvəl login etməyi dayandıracağıq və storageState ilə tanış olacağıq. Görüşənədək!

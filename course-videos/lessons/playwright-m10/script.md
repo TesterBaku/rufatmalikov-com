@@ -4,7 +4,7 @@ Lesson page: https://rufatmalikov.com/az/course/module-10/
 
 Narration in Azerbaijani, one segment = one voice clip. `Say` is what the voice reads (English terms respelled from pronunciation.py). To record your own voice, read the **AZ** line and save it as `voice/own/<id>.wav` in this folder.
 
-Length: about 5:47 (estimated before voicing)
+Length: about 6:13 (estimated before voicing)
 
 ## s01  (~0:00)
 Screen: Title card: Modul 10: Autentifikasiya
@@ -229,26 +229,48 @@ EN: Both approaches work for TestMarket Lab. In a big CI suite storageState plus
 ## s21  (~4:25)
 Screen: Terminal: outputs/apilogin.txt
 
-**AZ:** Bəs API ilə login? login.json-dakı email və parolu göndəririk. TestMarket Lab-ın login API-si yalnız istifadəçi məlumatını qaytarır, token yoxdur və daxil olmuş sessiya da yaratmır. Ona görə burada UI ilə login edib storageState saxlayırıq.
+**AZ:** Bəs API ilə login? login.json-dakı email və parolu göndəririk. TestMarket Lab-ın JSON login API-si yalnız istifadəçi məlumatını qaytarır, token yoxdur və daxil olmuş sessiya da yaratmır. Ona görə bu endpoint auth qura bilmir.
 
-Say: Bəs ey pi ay ilə login? login ceysən-dakı email və parolu göndəririk. Test Market Ləbın login ey pi ay-si yalnız istifadəçi məlumatını qaytarır, touken yoxdur, və daxil olmuş sessiya da yaratmır. Ona görə burada yu ay ilə login edib, storic steyt saxlayırıq.
+Say: Bəs ey pi ay ilə login? login ceysən-dakı email və parolu göndəririk. Test Market Ləbın Ceysən login ey pi ay-si yalnız istifadəçi məlumatını qaytarır, touken yoxdur, və daxil olmuş sessiya da yaratmır. Ona görə bu endpoint auth qura bilmir.
 
-RU: А логин через API? Отправляем email и пароль из login.json. API логина TestMarket Lab возвращает только данные пользователя, токена нет, и залогиненную сессию он не создаёт. Поэтому здесь логинимся через UI и сохраняем storageState.
+RU: А логин через API? Отправляем email и пароль из login.json. JSON-API логина TestMarket Lab возвращает только данные пользователя, токена нет, и залогиненную сессию он не создаёт. Поэтому этот эндпоинт не может подготовить авторизацию.
 
-EN: What about logging in through the API? We send the email and password from login.json. TestMarket Lab's login API returns only user data: no token, and it doesn't create a logged-in session. So here we log in through the UI and save storageState.
+EN: What about logging in through the API? We send the email and password from login.json. TestMarket Lab's JSON login API returns only user data: no token, and it doesn't create a logged-in session. So this endpoint can't set up auth.
 
-## s22  (~4:46)
+## s21b  (~4:44)
+Screen: Code: tests/setup/api-login.setup.ts (held)
+
+**AZ:** Amma login səhifəsinin göndərdiyi forma endpoint-i də sadə HTTP-dir və connect.sid sessiya kukisini təyin edir. Onu request ilə çağırırıq. Kuki request kontekstinin kuki qabında qalır, storageState isə onu fayla yazır.
+
+Say: Amma login səhifəsinin göndərdiyi forma endpoint-i də, sadə eyç ti ti pi-dir, və kənekt sid sessiya kukisini təyin edir. Onu rikvest ilə çağırırıq. Kuki rikvest kontekstinin kuki qabında qalır, storic steyt isə onu fayla yazır.
+
+RU: Но эндпоинт формы, на который отправляет страница логина, — тоже обычный HTTP, и он ставит сессионную куку connect.sid. Вызываем его через request. Кука остаётся в хранилище кук контекста request, а storageState записывает её в файл.
+
+EN: But the form endpoint that the login page submits to is plain HTTP too, and it sets the connect.sid session cookie. We call it with request. The cookie stays in the request context's cookie jar, and storageState writes it to the file.
+
+## s21c  (~5:02)
+Screen: Terminal: outputs/apisetup.txt
+
+**AZ:** Setup testi brauzer açmadan keçir, profil və admin testləri isə həmin fayldan daxil olmuş halda başlayır.
+
+Say: setap testi brauzer açmadan keçir, profil və admin testləri isə həmin fayldan daxil olmuş halda başlayır.
+
+RU: Setup-тест проходит без открытия браузера, а тесты профиля и админки стартуют уже залогиненными из этого файла.
+
+EN: The setup test passes without opening a browser, and the profile and admin tests start logged in from that file.
+
+## s22  (~5:11)
 Screen: Bullet list: API girişi nə vaxt?
 
-**AZ:** API girişi yalnız endpoint saxlaya biləcəyin bir token qaytaranda və ya kuki təyin edəndə kömək edir. SSO, OAuth və çoxfaktorlu axınlarda, eləcə də TestMarket Lab kimi sessiya tətbiqlərində UI login-də qal.
+**AZ:** API girişi yalnız endpoint saxlaya biləcəyin bir token qaytaranda və ya kuki təyin edəndə kömək edir. SSO, OAuth və çoxfaktorlu axınlarda, eləcə də çağıra biləcəyin login endpoint-i olmayanda UI login-də qal.
 
-Say: ey pi ay girişi, yalnız endpoint saxlaya biləcəyin bir touken qaytaranda, və ya kuki təyin edəndə kömək edir. es-es-ou, ou-os və çoxfaktorlu axınlarda, eləcə də Test Market Ləb kimi sessiya tətbiqlərində, yu ay login-də qal.
+Say: ey pi ay girişi, yalnız endpoint saxlaya biləcəyin bir touken qaytaranda, və ya kuki təyin edəndə kömək edir. es-es-ou, ou-os və çoxfaktorlu axınlarda, eləcə də çağıra biləcəyin login endpoint-i olmayanda, yu ay login-də qal.
 
-RU: Логин через API помогает, только если эндпоинт возвращает токен, который можно сохранить, или ставит куку. В SSO, OAuth и многофакторных сценариях, а также в сессионных приложениях вроде TestMarket Lab оставайся на UI-логине.
+RU: Логин через API помогает, только если эндпоинт возвращает токен, который можно сохранить, или ставит куку. В SSO, OAuth и многофакторных сценариях, а также когда нет эндпоинта логина, который можно вызвать, оставайся на UI-логине.
 
-EN: API login only helps when the endpoint returns a token you can save or sets a cookie. For SSO, OAuth and multi-factor flows, and for session apps like TestMarket Lab, stick with UI login.
+EN: API login only helps when the endpoint returns a token you can save or sets a cookie. For SSO, OAuth and multi-factor flows, and when there is no login endpoint you can call, stick with UI login.
 
-## s23  (~5:03)
+## s23  (~5:29)
 Screen: Code: .gitignore (typed)
 
 **AZ:** Saxlanmış auth faylı canlı sessiyadır, parol qədər dəyərlidir. auth qovluğunu gitignore-a əlavə et, kimlik məlumatlarını .env və CI sirlərində saxla, faylı isə hər işlətmədə təzədən yarat.
@@ -259,7 +281,7 @@ RU: Сохранённый файл авторизации — это живая
 
 EN: A saved auth file is a live session, as valuable as a password. Add the auth folder to .gitignore, keep credentials in .env and CI secrets, and regenerate the file on every run.
 
-## s24  (~5:19)
+## s24  (~5:44)
 Screen: Bullet list: Yadda saxla
 
 **AZ:** Xülasə: bir dəfə login et, hər yerdə istifadə et. storageState HttpOnly kukini də tutur, setup layihəsi isə onu hər işlətmədə təzələyir. Canlı kontekst və rollar üçün fixture. auth qovluğunu commit etmə.
@@ -270,7 +292,7 @@ RU: Итог: логинься один раз, используй везде. s
 
 EN: Summary: log in once, use it everywhere. storageState captures HttpOnly cookies too, and a setup project refreshes it every run. A fixture for a live context and roles. Never commit the auth folder.
 
-## s25  (~5:36)
+## s25  (~6:01)
 Screen: Title card: Növbəti: Modul 11
 
 **AZ:** Saytdakı tapşırıqları və öz-özünü yoxlama suallarını həll et. Növbəti modulda vizual, mobil və əlçatımlılıq testlərinə keçəcəyik. Görüşənədək!

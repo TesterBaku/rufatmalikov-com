@@ -220,16 +220,18 @@ test('səhifə analytics olmadan yüklənir', async ({ page }) => {
   await page.route('**/*tracking*', route => route.abort());
 
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Xoş gəldiniz' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Welcome' })).toBeVisible();
 });
 
 test('səhifə şəkilsiz yüklənir (daha sürətli)', async ({ page }) => {
   await page.route('**/*.{png,jpg,jpeg,gif,webp,svg}', route => route.abort());
   await page.goto('/products');
   // Şəkilləri gözləmədən mətn məzmununu test edin
-  await expect(page.getByText('Klaviatura')).toBeVisible();
+  await expect(page.getByText('Mechanical Keyboard')).toBeVisible();
 });
 ```
+
+TestMarket Lab-da nə analytics skripti, nə də şəkil var, ona görə bu iki marşrut orada heç nəyə uyğun gəlmir — burada nümunənin özü vacibdir. Aşağıdakı bölmələrdə TestMarket Lab-ın həqiqətən göndərdiyi sorğuları mock edəcəyik.
 
 **Yadda saxla:** `route.abort()` sorğunu atır — yalnız mətn məzmunu önəmli olduqda testləri sürətli və sabit etmək üçün analytics, izləyiciləri və ya şəkilləri bloklayın.
 
@@ -237,24 +239,31 @@ test('səhifə şəkilsiz yüklənir (daha sürətli)', async ({ page }) => {
 
 ## `route.fulfill` ilə cavabları mock etmək
 
-`route.fulfill` istifadə edərək real şəbəkə cavabını saxta ilə əvəz edin:
+`route.fulfill` istifadə edərək real şəbəkə cavabını saxta ilə əvəz edin.
+
+Mock yalnız brauzerin həqiqətən göndərdiyi sorğuda işləyir. TestMarket Lab məhsul siyahısını **serverdə** qurur: səhifə özü `/api/products`-u heç vaxt çağırmır, ona görə həmin ünvanı mock etmək gözlə görünən heç nəyi dəyişməz. Brauzerin bu səhifə üçün göndərdiyi yeganə sorğu HTML sənədidir, `GET /products` — mock etdiyimiz də elə odur:
 
 ```ts
-test('mock API-dən məhsul siyahısını göstərir', async ({ page }) => {
-  await page.route('**/api/products', route =>
+test('mock məhsul siyahısını göstərir', async ({ page }) => {
+  await page.route('**/products', route =>
     route.fulfill({
       status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify([
-        { id: 1, name: 'Mock Məhsul', price: 9.99 },
-      ]),
+      contentType: 'text/html; charset=utf-8',
+      body: `<h1>All Products</h1>
+             <div data-testid="product-card"><h3>Mock Məhsul</h3></div>`,
     })
   );
 
   await page.goto('/products');
   await expect(page.getByText('Mock Məhsul')).toBeVisible();
+  await expect(page.getByTestId('product-card')).toHaveCount(1);
+  await expect(page.getByText('Mechanical Keyboard')).toHaveCount(0); // real siyahı yoxdur
 });
 ```
+
+`charset=utf-8` vacibdir: onsuz brauzer `ə` kimi hərfləri səhv oxuyur və mətn tapılmır.
+
+Son iki yoxlama mock-un real səhifəni əvəz etdiyini sübut edir: yalnız bir kart var, seed məhsulları isə yoxdur. Öz tətbiqinizin front-endi məlumatı `fetch('/api/products')` ilə yükləyirsə, həmin ünvanı eyni qaydada mock edirsiniz: `contentType: 'application/json'` və `JSON.stringify(...)` gövdəsi ilə.
 
 `route.fulfill` sizə idarə etməyə imkan verir:
 - `status` — HTTP status kodu
@@ -271,25 +280,26 @@ test('mock API-dən məhsul siyahısını göstərir', async ({ page }) => {
 Bəzən real sorğunun keçməsinə icazə vermək, lakin brauzer görmədən əvvəl cavabı dəyişdirmək istəyirsiniz. `route.fetch()` sonra `route.fulfill()` istifadə edin:
 
 ```ts
-test('API cavabına əlavə sahə qoyur', async ({ page }) => {
-  await page.route('**/api/products', async route => {
+test('hər məhsula YENİ nişanı əlavə edir', async ({ page }) => {
+  await page.route('**/products', async route => {
     // Real sorğunun keçməsinə icazə verin
     const response = await route.fetch();
-    const body = await response.json();
+    const html = await response.text();
 
     // Cavabı dəyişdirin
-    const dəyişdirilmiş = body.map((p: any) => ({ ...p, nişan: 'YENİ' }));
+    const dəyişdirilmiş = html.replaceAll('<h3>', '<h3>YENİ · ');
 
-    await route.fulfill({
-      response,
-      body: JSON.stringify(dəyişdirilmiş),
-    });
+    await route.fulfill({ response, body: dəyişdirilmiş });
   });
 
   await page.goto('/products');
-  // İndi UI-ın əlavə nişan sahəsini necə idarə etdiyini test edin
+  const kartlar = page.getByTestId('product-card');
+  await expect(kartlar.first()).toContainText('YENİ · ');
+  await expect(page.getByText('YENİ · ')).toHaveCount(await kartlar.count());
 });
 ```
+
+Burada cavab HTML-dir, ona görə onu `response.text()` ilə oxuyuruq. JSON API üçün `response.json()` istifadə edib `JSON.stringify(...)` qaytarardınız.
 
 **Yadda saxla:** real cavabı dəyişmək üçün `await route.fetch()` ilə onu alın, ayrıştırılmış gövdəni redaktə edin, sonra `route.fulfill({ response, body })` edin — UI orijinalı yox, sizin dəyişdirilmiş versiyanızı görür.
 
@@ -300,17 +310,19 @@ test('API cavabına əlavə sahə qoyur', async ({ page }) => {
 ### Server xətasını simulyasiya etmək
 
 ```ts
-test('API 500 qaytardıqda xəta mesajı göstərir', async ({ page }) => {
-  await page.route('**/api/products', route =>
+test('server 500 qaytardıqda xəta səhifəsi göstərir', async ({ page }) => {
+  await page.route('**/products', route =>
     route.fulfill({
       status: 500,
-      contentType: 'application/json',
-      body: JSON.stringify({ error: 'Daxili Server Xətası' }),
+      contentType: 'text/html',
+      body: '<h1>Internal Server Error</h1>',
     })
   );
 
-  await page.goto('/products');
-  await expect(page.getByText('Bir şey səhv getdi')).toBeVisible();
+  const response = await page.goto('/products');
+  expect(response!.status()).toBe(500);
+  await expect(page.getByText('Internal Server Error')).toBeVisible();
+  await expect(page.getByTestId('product-card')).toHaveCount(0);
 });
 ```
 
@@ -319,18 +331,21 @@ Bu nümunə xəta sərhədlərini, ehtiyat UI-larını və yenidən cəhd mənti
 ### Yavaş şəbəkəni simulyasiya etmək
 
 ```ts
-test('yavaş API zamanı yükləmə vəziyyətini göstərir', async ({ page }) => {
-  await page.route('**/api/products', async route => {
-    // Cavabı 2 saniyə gecikdir
+test('yavaş cavab ən azı 2 saniyə çəkir', async ({ page }) => {
+  await page.route('**/products', async route => {
+    // Sorğunu 2 saniyə gecikdir
     await new Promise(resolve => setTimeout(resolve, 2000));
     await route.continue();
   });
 
+  const start = Date.now();
   await page.goto('/products');
-  // Yükləmə fırlanıcısının göründüyünü yoxlayın
-  await expect(page.getByTestId('yuklenme-firlanici')).toBeVisible();
+  expect(Date.now() - start).toBeGreaterThanOrEqual(2000);
+  await expect(page.getByTestId('product-card').first()).toBeVisible();
 });
 ```
+
+TestMarket Lab-da yükləmə fırlanıcısı yoxdur, ona görə burada gecikmənin özünü ölçürük. Yükləmə vəziyyəti olan tətbiqdə isə marşrut saxlanılarkən həmin vəziyyəti (məsələn, fırlanıcını) yoxlayardınız.
 
 **Yadda saxla:** real tətikləyə bilmədiyiniz xəta UI-larını test etmək üçün 500-ü `fulfill` edin, yükləmə vəziyyətlərini yoxlamaq üçün `route.continue()`-dən əvvəl gecikmə `await` edin — hər ikisi canlı backend-in tələblə etibarlı yaratmadığı şərtlərdir.
 
@@ -341,17 +356,17 @@ test('yavaş API zamanı yükləmə vəziyyətini göstərir', async ({ page }) 
 Yoxlamadan əvvəl müəyyən bir cavabın gəlməsini gözləmək lazım olduqda `page.waitForResponse` istifadə edin:
 
 ```ts
-test('products API-ni gözləyib yoxlayır', async ({ page }) => {
+test('products səhifəsini gözləyib yoxlayır', async ({ page }) => {
   // Sorğunu tətikləyən əməliyyatdan ƏVVƏL dinləməyə başlayın
-  const cavabVədi = page.waitForResponse('**/api/products');
+  const cavabVədi = page.waitForResponse('**/products');
 
   await page.goto('/products');
 
   const response = await cavabVədi;
   expect(response.status()).toBe(200);
 
-  // Məlumat yükləndi — UI-ı yoxlamaq təhlükəsizdir
-  await expect(page.getByRole('list')).toBeVisible();
+  // Cavab gəldi — UI-ı yoxlamaq təhlükəsizdir
+  await expect(page.getByTestId('product-card').first()).toBeVisible();
 });
 ```
 
@@ -361,7 +376,7 @@ Daha mürəkkəb uyğunlaşdırma üçün predikat funksiyasından da istifadə 
 
 ```ts
 const response = await page.waitForResponse(
-  res => res.url().includes('/api/products') && res.status() === 200
+  res => res.url().endsWith('/products') && res.status() === 200
 );
 ```
 

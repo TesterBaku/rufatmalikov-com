@@ -1,12 +1,12 @@
-test('API 500 qaytardıqda xəta mesajı göstərir', async ({ page }) => {
-  await page.route('**/api/products', route =>
+test('server 500 qaytardıqda xəta səhifəsi göstərir', async ({ page }) => {
+  await page.route('**/products', route =>
     route.fulfill({
       status: 500,
-      contentType: 'application/json',
-      body: JSON.stringify({ error: 'Daxili Server Xətası' }),
+      contentType: 'text/html',
+      body: '<h1>Internal Server Error</h1>',
     })
   );
-
-  await page.goto('/products');
-  await expect(page.getByText('Bir şey səhv getdi')).toBeVisible();
+  const response = await page.goto('/products');
+  expect(response!.status()).toBe(500);
+  await expect(page.getByText('Internal Server Error')).toBeVisible();
 });

@@ -409,6 +409,8 @@ TERMS = {
     'mask': 'mask',
     'matrix': 'meytriks',
     'maxDiffPixels': 'maks dif piksels',
+    'maxDiffPixelRatio': 'maks dif piksel reyşio',
+    'threshold': 'treşhold',
     'Mechanical Keyboard': 'mekənikəl kibord',
     'merge-reports': 'mörc riports',
     'mergeTests': 'mörc tests',

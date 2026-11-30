@@ -107,6 +107,7 @@ export class ProductsPage {
   readonly sortSelect: Locator;
   readonly productCards: Locator;
   readonly applyFiltersButton: Locator;
+  readonly addToCartButtons: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -115,6 +116,7 @@ export class ProductsPage {
     this.sortSelect = page.locator('[data-testid="sort-select"]');
     this.productCards = page.locator('.product-card');
     this.applyFiltersButton = page.locator('#apply-filters');
+    this.addToCartButtons = page.getByTestId('add-to-cart');
   }
 }
 ```
@@ -154,6 +156,10 @@ export class ProductsPage {
 
   async getDisplayedProductNames(): Promise<string[]> {
     return this.productCards.allTextContents();
+  }
+
+  async addFirstToCart() {
+    await this.addToCartButtons.first().click();
   }
 }
 ```
@@ -461,9 +467,10 @@ test('full checkout flow', async ({ page }) => {
   await pm.loginPage.login('customer@test.io', 'customer123');
 
   await pm.productsPage.goto();
-  await pm.productsPage.searchFor('Laptop');
+  await pm.productsPage.addFirstToCart();
 
   await pm.navPage.goToCart();
+  await pm.cartPage.proceedToCheckout();
   await pm.checkoutPage.fillShippingDetails({
     name: 'Jane Doe',
     address: '123 Main St',
@@ -498,8 +505,10 @@ test('checkout with random shipping details', async ({ page }) => {
   await pm.loginPage.login('customer@test.io', 'customer123');
 
   await pm.productsPage.goto();
+  await pm.productsPage.addFirstToCart();
 
   await pm.navPage.goToCart();
+  await pm.cartPage.proceedToCheckout();
   await pm.checkoutPage.fillShippingDetails({
     name: faker.person.fullName(),
     address: faker.location.streetAddress(),
@@ -574,11 +583,12 @@ Refactor `LoginPage` to extend `BasePage`. Update `goto()` to call `this.navigat
 
 Create `tests/pages/ProductsPage.ts`:
 
-- Locators: `searchInput`, `categoryFilter`, `sortSelect`, `productCards`, `applyFiltersButton`.
+- Locators: `searchInput`, `categoryFilter`, `sortSelect`, `productCards`, `applyFiltersButton`, `addToCartButtons`.
 - `goto()` → navigates to `/products`.
 - `searchFor(term)` → fills search input and clicks Apply Filters.
 - `filterByCategory(category)` → selects the category and applies.
 - `getDisplayedProductNames()` → returns `Promise<string[]>` of product card titles.
+- `addFirstToCart()` → clicks the first product's add-to-cart button (the `addToCartButtons` locator, `getByTestId('add-to-cart')`); you need it for the checkout test in Exercise 5.
 
 Write a test that searches for `'Mouse'` and checks the results contain at least one item with `'mouse'` (case-insensitive) in the name.
 

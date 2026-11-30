@@ -2,11 +2,15 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Səbət assertion-ları', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/auth/login');
-    await page.locator('#email').fill('customer@test.io');
-    await page.locator('#password').fill('customer123');
-    await page.getByTestId('login-submit').click();
-    await expect(page.locator('.alert.alert-success')).toBeVisible();
+    // Hər test öz təzə istifadəçisi və öz boş səbəti ilə
+    const id = `${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
+    const email = `shopper-${id}@test.io`;
+    await page.goto('/auth/register');
+    await page.locator('#name').fill('Test Shopper');
+    await page.locator('#email').fill(email);
+    await page.locator('#password').fill('secret123');
+    await page.getByTestId('register-submit').click();
+    await expect(page.getByTestId('flash-success')).toBeVisible();
   });
 
   test('boş səbət boş vəziyyət mesajını göstərir', async ({ page }) => {

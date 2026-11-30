@@ -1,0 +1,9 @@
+npx playwright test tests/profile.spec.ts tests/no-admin.spec.ts
+
+Running 3 tests using 2 workers
+
+  ✓  1 [setup] › tests/setup/api-login.setup.ts:4:1 › API ilə müştəri kimi giriş (140ms)
+  ✓  2 [chromium] › tests/profile.spec.ts:3:1 › müştəri profil linkini görür (133ms)
+  ✓  3 [chromium] › tests/no-admin.spec.ts:3:1 › müştəri admin panelinə çata bilmir (163ms)
+
+  3 passed (1.4s)
