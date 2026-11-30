@@ -103,6 +103,18 @@ def wav_len(p):
 def to_wav(src, dst):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", "22050", dst], check=True)
 
+# edge-tts over IPv4 only: on some networks the voice service resets IPv6 connections during the TLS
+# handshake, and aiohttp tries the IPv6 addresses first. Same command line as `python -m edge_tts`.
+EDGE_TTS_IPV4 = """import socket, aiohttp.connector as c
+_init = c.TCPConnector.__init__
+def init(self, *a, **k):
+    k["family"] = socket.AF_INET
+    _init(self, *a, **k)
+c.TCPConnector.__init__ = init
+from edge_tts.util import main
+main()
+"""
+
 def run_edge_tts(cmd, tries=5):
     """Run edge-tts, retrying with backoff: Microsoft's voice service sometimes drops the connection."""
     for n in range(1, tries + 1):
@@ -138,7 +150,7 @@ def make_voice(L, engine, edge_voice, outdir):
                 print(f"  voice {s['id']}", flush=True)
                 if engine == "edge":
                     mp3 = sp[:-4] + ".mp3"
-                    run_edge_tts([sys.executable, "-m", "edge_tts", "--voice", edge_voice, "--rate=-5%", "--text", say,
+                    run_edge_tts([sys.executable, "-c", EDGE_TTS_IPV4, "--voice", edge_voice, "--rate=-5%", "--text", say,
                                   "--write-media", mp3])
                     tmp = sp + ".tmp.wav"; to_wav(mp3, tmp); os.remove(mp3)
                     # 0.15 s lead and 0.45 s tail so scenes breathe between sentences
