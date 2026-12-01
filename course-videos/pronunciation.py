@@ -833,6 +833,12 @@ TERMS = {
     'npm init playwright@latest': 'en-pi-em init pleyrayt et leytist',
     'code .': 'koud nöqtə',
     'I do not accept': 'Ay du not əksept',
+
+    # added with the beginner Python course (Python Kursu) videos
+    'print': 'print',
+    'YouTube': 'Yutub',
+    'WhatsApp': 'Vatsap',
+    'XP': 'eks pi',
 }
 
 def expand(text, extra=None):

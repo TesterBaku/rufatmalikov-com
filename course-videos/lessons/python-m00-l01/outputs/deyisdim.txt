@@ -1,0 +1,3 @@
+Salam! Mən Python öyrənirəm!
+Bu, mənim ilk proqramımdır!
+******************************

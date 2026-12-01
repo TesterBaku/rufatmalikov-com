@@ -306,6 +306,58 @@ def draw_term(img, d, prompt, cmd, out_lines, cmd_chars, n_lines, focus=None, t=
             d.text((x0, y), clip_line(txt, TERM_MAXCH), font=F["term"], fill=term_color(txt))
     return d
 
+# "run" scenes: the in-browser playground of the beginner Python course (code, Run button, output),
+# drawn like the lesson page's own runner, because that course runs in the browser and installs nothing.
+RUN_BTN = (176, 58, 20); RUN_BTN_DOWN = (130, 40, 12)
+RUN_OUT_VIS = 6
+
+def run_layout(ncode):
+    ed0 = PY0 + 52 + 22
+    ed1 = ed0 + max(3, ncode) * LH_CODE + 18
+    by0 = ed1 + 26
+    oy0 = by0 + 64 + 58
+    return ed0, ed1, by0, oy0
+
+def draw_run(img, d, src, fname, out_lines, shown, n_out, pressed, ran, focus=None, cursor=True, t=0.0):
+    toks = code_tokens(src, fname)
+    shown = min(shown, len(toks))
+    lines = [[]]
+    for ch, c in toks[:shown]:
+        if ch == "\n": lines.append([])
+        else: lines[-1].append((ch, c))
+    all_lines = src.split("\n")
+    ed0, ed1, by0, oy0 = run_layout(len(all_lines))
+    ov = Image.new("RGBA", img.size, (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+    fcode = next((i for i, l in enumerate(all_lines) if focus and focus in l), None)
+    fout = next((i for i, l in enumerate(out_lines) if focus and focus in l), None) if fcode is None else None
+    if fcode is not None:
+        y = ed0 + fcode * LH_CODE; od.rectangle((PX0 + 2, y - 4, PX1 - 2, y + LH_CODE - 6), fill=FOCUS)
+    if fout is not None and n_out > fout:
+        y = oy0 + 18 + fout * LH_TERM; od.rectangle((PX0 + 24, y - 3, PX1 - 24, y + LH_TERM - 3), fill=(227, 179, 65, 55))
+    img.alpha_composite(ov); d = ImageDraw.Draw(img)
+    cur_line = len(lines) - 1
+    for li, ln in enumerate(lines):
+        y = ed0 + li * LH_CODE
+        d.text((PX0 + 30, y), f"{li + 1:>3}", font=F["code"], fill=(72, 79, 88))
+        x = CODE_X0
+        for ch, c in ln[:CODE_MAXCH]:
+            d.text((x, y), ch, font=F["code"], fill=c); x += CODE_CW
+        if cursor and li == cur_line and int(t * 2) % 2 == 0:
+            d.rectangle((x + 2, y + 2, x + CODE_CW * 0.55, y + 36), fill=ACCENT)
+    d.line((PX0 + 2, ed1, PX1 - 2, ed1), fill=BORDER, width=2)
+    # the Run button, as on the lesson page: a triangle and "İşə sal"
+    bx0 = PX0 + 34; label = "İşə sal"; bw = 70 + tw(d, label, F["note"]) + 34
+    rr(d, (bx0, by0, bx0 + bw, by0 + 64), 12, RUN_BTN_DOWN if pressed else RUN_BTN)
+    d.polygon([(bx0 + 30, by0 + 18), (bx0 + 30, by0 + 46), (bx0 + 54, by0 + 32)], fill=FG)
+    d.text((bx0 + 70, by0 + 13), label, font=F["note"], fill=FG)
+    if ran: d.text((bx0 + bw + 28, by0 + 17), "Hazırdır", font=F["win"], fill=GREEN)
+    d.line((PX0 + 2, by0 + 64 + 24, PX1 - 2, by0 + 64 + 24), fill=BORDER, width=2)
+    d.text((PX0 + 34, by0 + 64 + 30), "NƏTİCƏ", font=F["win"], fill=DIM)
+    rr(d, (PX0 + 22, oy0, PX1 - 22, PY1 - 22), 10, BG, BORDER)
+    for i, l in enumerate(out_lines[:min(n_out, RUN_OUT_VIS)]):
+        d.text((PX0 + 46, oy0 + 18 + i * LH_TERM), clip_line(l, TERM_MAXCH - 2), font=F["term"], fill=term_color(l))
+    return d
+
 def ease(x): return 0 if x <= 0 else 1 if x >= 1 else 1 - (1 - x) ** 3
 
 def read_output(L, name):
@@ -321,6 +373,10 @@ class Scene:
             self.nchars = len(code_tokens(self.src, self.s["file"]))
         elif typ == "term":
             self.cmd, self.out = read_output(L, self.s["out"])
+        elif typ == "run":
+            self.src = open(L.path("code", self.s["file"]), encoding="utf-8").read().rstrip("\n")
+            self.nchars = len(code_tokens(self.src, self.s["file"]))
+            self.out = open(L.path("outputs", self.s["out"] + ".txt"), encoding="utf-8").read().rstrip("\n").split("\n")
         elif typ == "image":
             self.pic = Image.open(L.path("images", self.s["file"])).convert("RGB")
 
@@ -367,6 +423,20 @@ class Scene:
             n = 0 if t < 0.3 + ct + 0.25 else int(len(self.out) * min(1, (t - 0.55 - ct) / 0.7)) + 1
             d = draw_term(img, d, self.L.meta["prompt"], self.cmd, self.out, cmd_chars, min(n, len(self.out)),
                           focus=s.get("focus"), t=t)
+        elif typ == "run":
+            window(d, "Kod meydançası  —  " + self.L.meta["project"])
+            if s.get("hold"):   # already run: code and output in place
+                d = draw_run(img, d, self.src, s["file"], self.out, self.nchars, len(self.out), False, True,
+                             focus=s.get("focus"), cursor=False, t=t)
+            elif s.get("ready"):  # code already in the editor (as on the page): press Run, then the output appears
+                shown, tp = self.nchars, max(1.2, self.dur * 0.55)
+            else:               # type the code, press Run, then the output appears
+                type_end = max(1.2, self.dur * 0.5)
+                shown = int(self.nchars * min(1, max(0, (t - 0.3) / type_end)))
+                tp = 0.3 + type_end + 0.3
+                n = 0 if t < tp + 0.35 else int(len(self.out) * min(1, (t - tp - 0.35) / 0.5)) + 1
+                d = draw_run(img, d, self.src, s["file"], self.out, shown, min(n, len(self.out)),
+                             tp <= t < tp + 0.25, t >= tp + 0.35, focus=s.get("focus"), cursor=t < tp, t=t)
         elif typ == "image":
             window(d, s.get("url") or s["file"])
             bx0, by0, bx1, by1 = PX0 + 2, PY0 + 52, PX1 - 2, PY1 - 2
@@ -492,7 +562,7 @@ def check_lesson(L, outdir, render=True):
         try: L.say(s)
         except KeyError as e: problems.append(f"{sid}: {e.args[0]}")
         typ = sc.get("type")
-        if typ not in ("title", "note", "table", "code", "term", "image"):
+        if typ not in ("title", "note", "table", "code", "term", "run", "image"):
             problems.append(f"{sid}: unknown scene type {typ!r}"); continue
         if sc.get("section") and d.textlength(sc["section"], font=F["section"]) > PX1 - PX0:
             problems.append(f"{sid}: section text too wide")
@@ -534,6 +604,21 @@ def check_lesson(L, outdir, render=True):
                 warns.append(f"{sid}: output '{sc['out']}' has lines over {TERM_MAXCH} chars (shown cut with …)")
             if sc.get("focus") and not any(sc["focus"] in l for l in out):
                 problems.append(f"{sid}: focus text not found in output {sc['out']}")
+        elif typ == "run":
+            p = L.path("code", sc.get("file", "")); po = L.path("outputs", sc.get("out", "") + ".txt")
+            if not os.path.isfile(p): problems.append(f"{sid}: code file missing: {sc.get('file')}"); continue
+            if not os.path.isfile(po): problems.append(f"{sid}: output missing: {sc.get('out')}"); continue
+            src = open(p, encoding="utf-8").read().rstrip("\n").split("\n")
+            out = open(po, encoding="utf-8").read().rstrip("\n").split("\n")
+            if any(len(l) > CODE_MAXCH for l in src): problems.append(f"{sid}: {sc['file']} has lines over {CODE_MAXCH} chars")
+            if run_layout(len(src))[3] + 18 + min(len(out), RUN_OUT_VIS) * LH_TERM > PY1 - 22:
+                problems.append(f"{sid}: code and output too tall for one run scene")
+            if len(out) > RUN_OUT_VIS: warns.append(f"{sid}: output has {len(out)} lines; only {RUN_OUT_VIS} fit")
+            if any(len(l) > TERM_MAXCH - 2 for l in out): warns.append(f"{sid}: output lines cut off with …")
+            if sc.get("focus") and not any(sc["focus"] in l for l in src + out):
+                problems.append(f"{sid}: focus text not found in code or output")
+            for ch in set("".join(src + out)):
+                if ord(ch) > 0xFFFF: problems.append(f"{sid}: {ch!r} can't be drawn by the code font; leave it out")
         elif typ == "image":
             if not os.path.isfile(L.path("images", sc.get("file", ""))): problems.append(f"{sid}: image missing: {sc.get('file')}")
     yt = L.path("youtube.md")
@@ -583,7 +668,8 @@ def write_script_md(L, timeline, estimated=False):
         screen = {"title": f"Title card: {sc.get('title')}", "note": f"Bullet list: {sc.get('heading')}",
                   "table": f"Table: {sc.get('heading')}",
                   "code": f"Code: {sc.get('file')}" + (" (held)" if sc.get("hold") else " (typed)"),
-                  "term": f"Terminal: outputs/{sc.get('out')}.txt", "image": f"Screenshot: images/{sc.get('file')}"}[typ]
+                  "term": f"Terminal: outputs/{sc.get('out')}.txt",
+                  "run": f"Playground: {sc.get('file')} → outputs/{sc.get('out')}.txt" + (" (held)" if sc.get("hold") else " (run)" if sc.get("ready") else " (typed, run)"), "image": f"Screenshot: images/{sc.get('file')}"}[typ]
         lines += [f"## {s['id']}  (~{mmss(st)})", f"Screen: {screen}", "",
                   f"**AZ:** {s['az']}", "", f"Say: {L.say(s)}", "", f"RU: {s['ru']}", "", f"EN: {s['en']}", ""]
     open(L.path("script.md"), "w", encoding="utf-8").write("\n".join(lines))

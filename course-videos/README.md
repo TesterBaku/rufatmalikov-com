@@ -4,6 +4,7 @@ Narrated videos for every lesson of the two free courses on rufatmalikov.com, Az
 
 - **Python for SDETs**, Modules 0 to 12 (`python-sdet-m00` … `python-sdet-m12`)
 - **Playwright Kursu**, Modules 0 to 14 (`playwright-m00` … `playwright-m14`)
+- **Python Kursu**, the beginner course that runs in the browser (`python-m00-l01` …): lesson 1 is the pilot
 - three short **Module 0 setup videos** for the Playwright course: installing Node.js, VS Code and Git
   on Windows (`playwright-m00-node`, `playwright-m00-vscode`, `playwright-m00-git`), narrated over the
   slides of the install decks
@@ -100,6 +101,16 @@ anything personal (real names in terminal prompts, paths, e-mail addresses, toke
 | `terms.py` | Pronunciations for this lesson's English words (optional) |
 | `script.md` | The script as a readable table (made by `--check`) |
 | `voice/own/` | Optional: your own recordings (below) |
+
+### Playground scenes (Python Kursu)
+
+The beginner course runs its code in the browser, so its videos show the lesson page's playground
+instead of a terminal: a `run` scene draws the code, the **İşə sal** button and the **Nəticə** panel.
+`scene=dict(type="run", file="salam.py", out="salam")` types `code/salam.py`, presses the button and shows
+`outputs/salam.txt` (the whole file is output: there is no command line). `ready=True` starts with the code
+already in the editor, as on the page; `hold=True` shows the code and output in place, with `focus` and
+`note` to point at a line. Make the output by running the file (`python code/salam.py > outputs/salam.txt`).
+The code font can't draw emoji, so leave them out of the code shown.
 
 ## Swap in your own voice for a segment
 
