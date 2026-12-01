@@ -48,11 +48,11 @@ Output, per lesson, in `out/<lesson-id>/` (or the `--out` folder):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File run-build.ps1 -Lessons playwright-m02,playwright-m03
-powershell -ExecutionPolicy Bypass -File run-build.ps1 -Lessons --all,--skip-built -Out D:ideos\lessons
+powershell -ExecutionPolicy Bypass -File run-build.ps1 -Lessons --all,--skip-built -Out D:\videos\lessons
 ```
 
 `-Lessons` is passed to `build.py` as is (lesson ids or options, comma separated), `-Out` is the output
-folder (default `out/`), `-Python` picks another interpreter. Progress goes to `<out>uild.log`; the
+folder (default `out/`), `-Python` picks another interpreter. Progress goes to `<out>\build.log`; the
 last line, `wrapper: build exited with code N`, says it has ended. The keep-awake request ends with the
 process and changes no power settings (closing the lid still sleeps the laptop).
 
