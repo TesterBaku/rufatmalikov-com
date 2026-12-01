@@ -15,7 +15,6 @@ Real Playwright testindəki hər istifadəçi əməliyyatı: click və avtomatik
 • playwright.config.ts-də baseURL: 'http://localhost:3000'
 • TestMarket Lab (dərsdə test etdiyimiz tətbiq), http://localhost:3000-də işlək: https://github.com/TesterBaku/testmarket-lab
   git clone, sonra npm install və npm start
-• Demo hesablar: customer@test.io / customer123 və admin@test.io / admin123
 
 ⏱ Fəsillər:
 {{CHAPTERS}}
