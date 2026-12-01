@@ -4,6 +4,9 @@ Narrated videos for every lesson of the two free courses on rufatmalikov.com, Az
 
 - **Python for SDETs**, Modules 0 to 12 (`python-sdet-m00` … `python-sdet-m12`)
 - **Playwright Kursu**, Modules 0 to 14 (`playwright-m00` … `playwright-m14`)
+- three short **Module 0 setup videos** for the Playwright course: installing Node.js, VS Code and Git
+  on Windows (`playwright-m00-node`, `playwright-m00-vscode`, `playwright-m00-git`), narrated over the
+  slides of the install decks
 
 Each video is 1920x1080 with the Azerbaijani voice **Babek** (Microsoft az-AZ-BabekNeural), and
 Azerbaijani, Russian and English subtitles. The builder also writes the YouTube title, description
@@ -39,9 +42,49 @@ Output, per lesson, in `out/<lesson-id>/` (or the `--out` folder):
 | `segments.json` | Timings and text of every segment |
 | `clips/` | Cached voice clips; a rerun only re-voices segments whose text changed |
 
+### Long builds, unattended (Windows)
+
+`--all` takes hours. `run-build.ps1` runs a build with the computer kept awake and everything logged:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File run-build.ps1 -Lessons playwright-m02,playwright-m03
+powershell -ExecutionPolicy Bypass -File run-build.ps1 -Lessons --all,--skip-built -Out D:ideos\lessons
+```
+
+`-Lessons` is passed to `build.py` as is (lesson ids or options, comma separated), `-Out` is the output
+folder (default `out/`), `-Python` picks another interpreter. Progress goes to `<out>uild.log`; the
+last line, `wrapper: build exited with code N`, says it has ended. The keep-awake request ends with the
+process and changes no power settings (closing the lid still sleeps the laptop).
+
+If the voice service drops connections, just rerun: voiced segments are cached and only the missing
+ones are fetched. The builder already talks to it over IPv4 only, because some networks reset its IPv6
+connections.
+
 `python build.py --check --all` needs no internet and no voice: it validates every script, renders
 preview frames to `out/<lesson-id>/preview/` (contact sheet `preview.png`), writes each lesson's
 `script.md` and an estimated `youtube.txt`.
+
+## Publish on YouTube
+
+All videos are on the channel **AI with Rufat** (`@AIwithRufat`); `youtube-videos.tsv` lists the video of
+every lesson. For a new or rebuilt lesson, in YouTube Studio:
+
+1. Check Studio is on the right channel, then upload `<lesson-id>.mp4`.
+2. Title, description and tags: paste them from `youtube.txt` unchanged. Stop if it still shows
+   `{{CHAPTERS}}` or the title is over 100 characters.
+3. Audience: "No, it's not made for kids". Under "Show more": paid promotion **No**, altered or synthetic
+   content (AI) **Yes** (the voice is synthetic), video language **Azerbaijani**.
+4. Wait for "Checks complete. No issues found", then set the visibility and save.
+5. Subtitles (Languages page): upload `.az.srt` as the video-language subtitles, then add Russian and
+   English and upload `.ru.srt` and `.en.srt`. An uploaded file is only a draft until you press
+   **Publish** in the subtitle editor.
+6. Reopen the video and check that the answers from step 3 are still set; Studio sometimes drops them.
+7. Add the link to `youtube-videos.tsv` and pass the video id to `<Video id="…">` on the lesson page
+   (Azerbaijani and English).
+
+Keep descriptions free of logins and passwords, the demo accounts of TestMarket Lab included: say they
+are on the lesson page instead. Before uploading, look through the preview frames and subtitles for
+anything personal (real names in terminal prompts, paths, e-mail addresses, tokens).
 
 ## A lesson's folder
 
