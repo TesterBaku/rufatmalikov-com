@@ -2,11 +2,11 @@ npx playwright test
 
 Running 6 tests using 2 workers
 
-  ✓  1 tests/cart.spec.ts:4:1 › boş səbət mesajı görünür (179ms)
-  ✓  2 tests/auth.spec.ts:4:1 › uğurlu giriş flash mesajı göstərir (415ms)
-  ✓  4 tests/login.spec.ts:4:1 › müştəri daxil ola bilər (379ms)
+  ✓  1 tests/cart.spec.ts:4:1 › boş səbət mesajı görünür (141ms)
+  ✓  2 tests/auth.spec.ts:4:1 › uğurlu giriş flash mesajı göstərir (314ms)
+  ✓  4 tests/login.spec.ts:4:1 › müştəri daxil ola bilər (265ms)
   ✓  5 tests/products.spec.ts:4:1 › axtarış uyğun məhsulları qaytarır (1.8s)
-  ✓  3 tests/checkout.spec.ts:5:1 › təsadüfi çatdırılma məlumatları ilə ödəniş (2.5s)
-  ✓  6 tests/raw-login.spec.ts:3:1 › müştəri daxil ola bilər (358ms)
+  ✓  3 tests/checkout.spec.ts:5:1 › təsadüfi çatdırılma məlumatları ilə ödəniş (2.3s)
+  ✓  6 tests/raw-login.spec.ts:3:1 › müştəri daxil ola bilər (292ms)
 
-  6 passed (4.2s)
+  6 passed (3.2s)
