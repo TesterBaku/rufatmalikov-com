@@ -41,7 +41,7 @@ def run_like_site(code, inputs):
                     line = fr.lineno
             if line is None:
                 line = getattr(e, "lineno", None)
-            err = (type(e).__name__, str(e), line)
+            err = (type(e).__name__, e.msg if isinstance(e, SyntaxError) else str(e), line)
     out = buf.getvalue()
     if err:
         if out and not out.endswith("\n"):

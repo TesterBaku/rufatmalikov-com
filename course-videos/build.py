@@ -335,8 +335,6 @@ def draw_run(img, d, src, fname, out_lines, shown, n_out, pressed, ran, focus=No
     fout = next((i for i, l in enumerate(out_lines) if focus and focus in l), None) if fcode is None else None
     if fcode is not None:
         y = ed0 + fcode * LH_CODE; od.rectangle((PX0 + 2, y - 4, PX1 - 2, y + LH_CODE - 6), fill=FOCUS)
-    if fout is not None and n_out > fout:
-        y = oy0 + 18 + fout * LH_TERM; od.rectangle((PX0 + 24, y - 3, PX1 - 24, y + LH_TERM - 3), fill=(227, 179, 65, 55))
     img.alpha_composite(ov); d = ImageDraw.Draw(img)
     cur_line = len(lines) - 1
     for li, ln in enumerate(lines):
@@ -363,6 +361,10 @@ def draw_run(img, d, src, fname, out_lines, shown, n_out, pressed, ran, focus=No
     d.line((PX0 + 2, by0 + 64 + 24, PX1 - 2, by0 + 64 + 24), fill=BORDER, width=2)
     d.text((PX0 + 34, by0 + 64 + 30), "NƏTİCƏ", font=F["win"], fill=DIM)
     rr(d, (PX0 + 22, oy0, PX1 - 22, PY1 - 22), 10, BG, BORDER)
+    if fout is not None and n_out > fout and fout < RUN_OUT_VIS:   # highlight drawn over the panel, under the text
+        ov = Image.new("RGBA", img.size, (0, 0, 0, 0)); y = oy0 + 18 + fout * LH_TERM
+        ImageDraw.Draw(ov).rectangle((PX0 + 24, y - 3, PX1 - 24, y + LH_TERM - 3), fill=(227, 179, 65, 55))
+        img.alpha_composite(ov); d = ImageDraw.Draw(img)
     for i, l in enumerate(out_lines[:min(n_out, RUN_OUT_VIS)]):
         d.text((PX0 + 46, oy0 + 18 + i * LH_TERM), clip_line(l, TERM_MAXCH - 2), font=F["term"], fill=run_color(l))
     return d
@@ -443,6 +445,7 @@ class Scene:
                 type_end = max(1.2, self.dur * 0.5)
                 shown = int(self.nchars * min(1, max(0, (t - 0.3) / type_end)))
                 tp = 0.3 + type_end + 0.3
+            if not s.get("hold"):
                 n = 0 if t < tp + 0.35 else int(len(self.out) * min(1, (t - tp - 0.35) / 0.5)) + 1
                 d = draw_run(img, d, self.src, s["file"], self.out, shown, min(n, len(self.out)),
                              tp <= t < tp + 0.25, t >= tp + 0.35, focus=s.get("focus"), cursor=t < tp, t=t,
