@@ -1,6 +1,6 @@
 ---
 title: "Module 8: Fixtures & Test Data"
-description: "How Playwright fixtures eliminate login boilerplate and keep tests isolated — built-in fixtures, base.extend, page-object fixtures, worker scope, test-data generation with faker, .env secrets, and setup/teardown strategy."
+description: "How Playwright fixtures eliminate login boilerplate and keep tests isolated — built-in fixtures, base.extend, page-object fixtures, worker scope, test-data generation with faker, a fresh customer per test for parallel runs, .env secrets, and setup/teardown strategy."
 ---
 
 import Video from '../../../../components/course/Video.astro';
@@ -110,6 +110,7 @@ Fixtures and the Page Object Model combine naturally. Instead of constructing pa
 ```typescript
 // fixtures/pages.fixture.ts
 import { test as base } from '@playwright/test';
+import { faker } from '@faker-js/faker';
 import { LoginPage } from '../pages/LoginPage';
 import { ProductsPage } from '../pages/ProductsPage';
 import { CartPage } from '../pages/CartPage';
@@ -118,6 +119,7 @@ type PageFixtures = {
   loginPage: LoginPage;
   productsPage: ProductsPage;
   cartPage: CartPage;
+  freshCustomer: { name: string; email: string; password: string };
 };
 
 export const test = base.extend<PageFixtures>({
@@ -130,19 +132,38 @@ export const test = base.extend<PageFixtures>({
   cartPage: async ({ page }, use) => {
     await use(new CartPage(page));
   },
+  // A brand-new customer for each test: their own, empty cart
+  freshCustomer: async ({ page }, use) => {
+    const customer = {
+      name: faker.person.fullName(),
+      email: `user.${faker.string.uuid()}@example.com`, // UUID: never repeats
+      password: faker.internet.password({ length: 12 }),
+    };
+    await page.goto('/auth/register');
+    await page.locator('#name').fill(customer.name);
+    await page.locator('#email').fill(customer.email);
+    await page.locator('#password').fill(customer.password);
+    await page.locator('button[type="submit"]').click();
+    // Registration logs the new customer straight in
+    await page.locator('.flash-success').waitFor();
+    await use(customer);
+  },
 });
 
 export { expect } from '@playwright/test';
 ```
 
-The last line re-exports `expect`, so a test imports both `test` and `expect` from this one file. Tests become a clean list of actions — no construction, no imports of individual page classes:
+The last line re-exports `expect`, so a test imports both `test` and `expect` from this one file.
+
+The `freshCustomer` fixture finishes what [Module 7](/en/course/module-7/) started. TestMarket Lab keeps one cart per user, and Playwright runs test files in parallel. If every cart test logs in as the same `customer@test.io`, they all share one cart: one test's item shows up in another test's count, and the cart is never empty at the start. `freshCustomer` registers a brand-new customer through the form on the test's own `page`. Registration logs that customer straight in, so the test starts signed in, with an empty cart that no other test can touch.
+
+Tests become a clean list of actions — no construction, no login code, no imports of individual page classes:
 
 ```typescript
 import { test, expect } from '../fixtures/pages.fixture';
 
-test('add to cart and verify count', async ({ loginPage, productsPage, cartPage }) => {
-  await loginPage.goto();
-  await loginPage.login('customer@test.io', 'customer123');
+test('add to cart and verify count', async ({ freshCustomer, productsPage, cartPage }) => {
+  // freshCustomer: this test's own customer, already signed in, empty cart
   await productsPage.goto();
   await productsPage.addFirstToCart();
   await cartPage.goto();
@@ -150,7 +171,9 @@ test('add to cart and verify count', async ({ loginPage, productsPage, cartPage 
 });
 ```
 
-**Remember:** declare page objects as fixtures so Playwright injects them — tests become a clean list of actions with zero `new SomePage(page)` construction.
+The shared `customer@test.io` account is still fine for tests that only read, like the profile check in the auth fixture above.
+
+**Remember:** declare page objects as fixtures so Playwright injects them — tests become a clean list of actions with zero `new SomePage(page)` construction. Any test that changes a cart gets its own customer from a fixture.
 
 ---
 
@@ -187,7 +210,7 @@ export const test = base.extend<{}, { sharedApiClient: ApiClient }>({
 
 **When to stay test-scoped (the default):**
 
-- Anything that carries state between tests: browser contexts, authenticated pages, database records.
+- Anything that carries state between tests: browser contexts, authenticated pages, database records. `freshCustomer` is test-scoped for exactly this reason: each test needs its own customer and cart.
 - When in doubt, keep it test-scoped. Worker scope can cause subtle cross-test pollution.
 
 **Remember:** keep fixtures test-scoped by default; reach for `{ scope: 'worker' }` only for expensive, stateless, read-only resources — shared state across tests invites pollution.
@@ -220,7 +243,7 @@ type TestDataFixtures = {
 export const test = base.extend<TestDataFixtures>({
   newUser: async ({}, use) => {
     const factory = (): User => ({
-      email: faker.internet.email(),
+      email: `user.${faker.string.uuid()}@example.com`, // UUID: unique on every run
       password: faker.internet.password({ length: 12 }),
       name: faker.person.fullName(),
     });
@@ -258,7 +281,7 @@ test('new user can register', async ({ page, newUser }) => {
 });
 ```
 
-Calling `newUser()` twice in the same test produces two different users — no collision.
+Calling `newUser()` twice in the same test produces two different users — no collision. The email carries a UUID because registered users stay in the database: `faker.internet.email()` alone repeats now and then, and a repeated email makes registration fail on a later run.
 
 **Remember:** centralise data in a faker factory fixture so every run uses fresh values and a test never couples to a hardcoded string.
 
@@ -361,6 +384,35 @@ apiHelper: async ({ request }, use) => {
 
 Keeping the reset inside the fixture means it is guaranteed to run, even if a test fails mid-way and never reaches any `afterEach` block.
 
+### Resets and parallel runs
+
+A reset wipes the whole shared database, not just this test's data. When tests run in parallel, a reset in one worker deletes the users, carts and products that tests in other workers have just created, and they fail. So use a per-test reset only when the tests run one at a time (`--workers=1`).
+
+For a parallel suite, reset once before any worker starts, with a global setup file:
+
+```typescript
+// global-setup.ts — runs once, before all workers start
+import { request } from '@playwright/test';
+
+export default async function globalSetup() {
+  const api = await request.newContext({
+    baseURL: process.env.BASE_URL ?? 'http://localhost:3000',
+  });
+  await api.post('/api/test/reset'); // reset once for the whole run
+  await api.dispose();
+}
+```
+
+```typescript
+// playwright.config.ts
+export default defineConfig({
+  globalSetup: './global-setup',
+  // ...
+});
+```
+
+Then every test brings its own data, like `freshCustomer` and `newUser()`, so it never depends on a reset at all.
+
 ### Combining fixtures
 
 Multiple fixture files can be composed into a single import:
@@ -386,7 +438,7 @@ test('full workflow', async ({ customerPage, newProduct, apiHelper }) => {
 });
 ```
 
-**Remember:** setup goes before `await use()`, teardown after; reset the DB inside a fixture (not `beforeEach`) so it runs even when a test fails, and compose fixture files with `mergeTests`.
+**Remember:** setup goes before `await use()`, teardown after; reset the DB inside a fixture (not `beforeEach`) so it runs even when a test fails; in parallel runs, reset once in global setup and give each test its own data; compose fixture files with `mergeTests`.
 
 ---
 
@@ -400,9 +452,11 @@ These exercises run against TestMarket Lab at `http://localhost:3000` — see [M
 
 Create `tests/starter/fixtures/pages.fixture.ts`.
 
-- Extend `base` with `loginPage`, `productsPage`, and `cartPage`.
-- Each fixture should construct the corresponding page object with the test's `page` fixture.
-- Write a test that uses all three. Assert `cartPage` shows zero items after a fresh login.
+- Extend `base` with `loginPage`, `productsPage`, `cartPage` and `freshCustomer`.
+- Each page fixture should construct the corresponding page object with the test's `page` fixture.
+- `freshCustomer` registers a new customer with a UUID email, so the test starts signed in with an empty cart.
+- Write a test that uses `freshCustomer` and `cartPage`. Assert the cart shows zero items, then add one product and assert it shows one.
+- Run it with `npx playwright test --workers=4 --repeat-each=5` and confirm every run passes.
 
 ---
 
@@ -432,7 +486,7 @@ apiRequest: async ({ playwright }, use) => {
 },
 ```
 
-Write a test that uses `customerPage` and `apiRequest` together: reset the database via `apiRequest`, then navigate to the products page and confirm the default seed data is present.
+Write a test that uses `customerPage` and `apiRequest` together: reset the database via `apiRequest`, then navigate to the products page and confirm the default seed data is present. Run it on its own with `--workers=1`, since a reset would wipe data that tests in other workers are using.
 
 ---
 
@@ -440,7 +494,7 @@ Write a test that uses `customerPage` and `apiRequest` together: reset the datab
 
 Create `tests/starter/fixtures/test-data.fixture.ts`:
 
-- `newUser` fixture: factory that returns `{ email, password, name }` using faker.
+- `newUser` fixture: factory that returns `{ email, password, name }` using faker, with a UUID in the email so it stays unique across runs.
 - `newProduct` fixture: factory that returns `{ name, price, category }` using faker.
 
 Write a test that registers a newly generated user via the registration form and asserts the welcome message. Calling `newUser()` twice in the same test must produce two distinct email addresses.
@@ -473,7 +527,7 @@ Create `tests/starter/fixtures/clean-db.fixture.ts`:
 - Add an `apiHelper` fixture that calls `api.resetDatabase()` before `await use(api)`.
 - The fixture should NOT need any call inside the test itself.
 
-Write a describe block with three tests that all modify the database. Confirm that each test starts with a clean state by asserting the initial product count is always the same seeded value.
+Write a describe block with three tests that all modify the database. Confirm that each test starts with a clean state by asserting the initial product count is always the same seeded value. Run the block with `--workers=1`: a reset in one worker would wipe what tests in other workers are using. Then move the reset into a global setup file and confirm the rest of your suite still passes with `--workers=4`.
 
 ---
 
@@ -497,5 +551,6 @@ Create `tests/starter/fixtures/index.ts` that merges the auth fixture and the te
 4. **Fixtures inject page objects.** Defining POM classes as fixtures eliminates all construction boilerplate from tests.
 5. **Test-scoped is the safe default.** Use worker scope only for truly stateless, expensive-to-create resources.
 6. **Never hard-code credentials or base URLs.** `.env` + `process.env` keeps secrets out of source control and makes tests portable.
-7. **Reset the database in a fixture, not in `beforeEach`.** The fixture guarantees cleanup even when a test fails partway through.
-8. **`mergeTests` composes fixture files cleanly.** One import in every spec file — no duplicated fixture definitions.
+7. **Reset the database in a fixture, not in `beforeEach`.** The fixture guarantees cleanup even when a test fails partway through. In parallel runs, reset once in global setup instead.
+8. **Each test that changes a cart gets its own customer.** A `freshCustomer` fixture keeps parallel tests out of each other's carts.
+9. **`mergeTests` composes fixture files cleanly.** One import in every spec file — no duplicated fixture definitions.
