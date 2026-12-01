@@ -13,7 +13,7 @@ type TestDataFixtures = {
 export const test = base.extend<TestDataFixtures>({
   newUser: async ({}, use) => {
     const factory = (): User => ({
-      email: faker.internet.email(),
+      email: `user.${faker.string.uuid()}@example.com`, // UUID: hər işlətmədə unikal
       password: faker.internet.password({ length: 12 }),
       name: faker.person.fullName(),
     });

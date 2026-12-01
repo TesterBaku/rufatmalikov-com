@@ -4,7 +4,7 @@ Lesson page: https://rufatmalikov.com/az/course/module-8/
 
 Narration in Azerbaijani, one segment = one voice clip. `Say` is what the voice reads (English terms respelled from pronunciation.py). To record your own voice, read the **AZ** line and save it as `voice/own/<id>.wav` in this folder.
 
-Length: about 6:12 (estimated before voicing)
+Length: about 7:40 (estimated before voicing)
 
 ## s01  (~0:00)
 Screen: Title card: Modul 8: Fixtures və test datası
@@ -139,28 +139,39 @@ RU: Фикстуры естественно сочетаются с Page Object 
 EN: Fixtures pair naturally with the Page Object Model. We declare each page object as a fixture and build it from the test's page fixture. At the end we also export expect, so the test imports everything from one file.
 
 ## s13  (~2:33)
+Screen: Code: fixtures/pages.fixture.ts (held)
+
+**AZ:** Bir fixture də əlavə edirik: freshCustomer. Modul yeddidə gördük ki, paralel testlər eyni müştəri ilə daxil olanda bir səbəti paylaşır və bir-birini pozur. Bu fixture hər test üçün qeydiyyat forması ilə tamamilə yeni müştəri yaradır. Qeydiyyat onu dərhal daxil edir, ona görə test boş səbətlə başlayır. E-poçtda UUID var, heç vaxt təkrarlanmır.
+
+Say: Bir fiksçər də əlavə edirik: freş kastəmər. Modul yeddidə gördük ki, paralel testlər eyni müştəri ilə daxil olanda bir səbəti paylaşır, və bir-birini pozur. Bu fiksçər hər test üçün qeydiyyat forması ilə tamamilə yeni müştəri yaradır. Qeydiyyat onu dərhal daxil edir, ona görə test boş səbətlə başlayır. E-poçtda yu-yu-ay-di var, heç vaxt təkrarlanmır.
+
+RU: Добавляем ещё одну фикстуру: freshCustomer. В седьмом модуле мы видели, что параллельные тесты под одним покупателем делят одну корзину и мешают друг другу. Эта фикстура для каждого теста регистрирует совершенно нового покупателя через форму. Регистрация сразу его авторизует, поэтому тест начинается с пустой корзиной. В email есть UUID, он никогда не повторяется.
+
+EN: We add one more fixture: freshCustomer. In Module 7 we saw that parallel tests logged in as the same customer share one cart and break each other. This fixture registers a brand-new customer through the form for each test. Registration logs them straight in, so the test starts with an empty cart. The email has a UUID, so it never repeats.
+
+## s14  (~3:00)
 Screen: Code: tests/cart.spec.ts (typed)
 
-**AZ:** Test əməliyyatların təmiz siyahısına çevrilir: login, məhsul əlavə et, səbəti aç. Heç bir new LoginPage yoxdur, Playwright page object-ləri özü inject edir.
+**AZ:** Test əməliyyatların təmiz siyahısına çevrilir: freshCustomer istə, məhsul əlavə et, səbəti aç. Nə login kodu var, nə new LoginPage, Playwright hamısını özü inject edir. Hər testin öz müştərisi olduğu üçün paralel testlər bir-birinin səbətinə toxunmur.
 
-Say: Test əməliyyatların təmiz siyahısına çevrilir: login, məhsul əlavə et, səbəti aç. Heç bir nyu loqin peyc yoxdur, Pleyrayt peyc obcektləri özü incekt edir.
+Say: Test əməliyyatların təmiz siyahısına çevrilir: freş kastəmər istə, məhsul əlavə et, səbəti aç. Nə login kodu var, nə nyu loqin peyc, Pleyrayt hamısını özü incekt edir. Hər testin öz müştərisi olduğu üçün, paralel testlər bir-birinin səbətinə toxunmur.
 
-RU: Тест превращается в чистый список действий: войти, добавить товар, открыть корзину. Никакого new LoginPage — Playwright сам внедряет page object.
+RU: Тест превращается в чистый список действий: запросить freshCustomer, добавить товар, открыть корзину. Ни кода логина, ни new LoginPage — Playwright всё внедряет сам. У каждого теста свой покупатель, поэтому параллельные тесты не трогают чужую корзину.
 
-EN: The test becomes a clean list of actions: log in, add a product, open the cart. No new LoginPage anywhere; Playwright injects the page objects itself.
+EN: The test becomes a clean list of actions: ask for freshCustomer, add a product, open the cart. No login code and no new LoginPage; Playwright injects it all. Each test has its own customer, so parallel tests never touch each other's cart.
 
-## s14  (~2:45)
+## s15  (~3:20)
 Screen: Terminal: outputs/cart.txt
 
-**AZ:** Səbətdə bir məhsul var və test keçir. Üç page object, sıfır konstruksiya kodu.
+**AZ:** Səbətdə bir məhsul var və test keçir. Sıfır login və sıfır konstruksiya kodu.
 
-Say: Səbətdə bir məhsul var, və test keçir. Üç peyc obcekt, sıfır konstruksiya kodu.
+Say: Səbətdə bir məhsul var, və test keçir. Sıfır login, və sıfır konstruksiya kodu.
 
-RU: В корзине один товар, тест проходит. Три page object и ноль кода конструирования.
+RU: В корзине один товар, тест проходит. Ноль кода логина и конструирования.
 
-EN: There's one item in the cart and the test passes. Three page objects, zero construction code.
+EN: There's one item in the cart and the test passes. Zero login code, zero construction code.
 
-## s15  (~2:52)
+## s16  (~3:27)
 Screen: Table: scope seçimi
 
 **AZ:** scope seçimi fixture-ın nə vaxt yaradılıb bağlandığını idarə edir. Test-scoped fixture hər test üçün yenidən yaradılır, worker-scoped isə hər worker prosesi üçün bir dəfə yaradılır və onun bütün testlərində istifadə olunur.
@@ -171,7 +182,7 @@ RU: Параметр scope управляет тем, когда фикстур�
 
 EN: The scope option controls when a fixture is created and torn down. A test-scoped fixture is rebuilt for every test; a worker-scoped one is created once per worker process and reused by all its tests.
 
-## s16  (~3:10)
+## s17  (~3:45)
 Screen: Code: fixtures/scopes.fixture.ts (held)
 
 **AZ:** Worker fixture-ı massiv şəklində yazılır: funksiya və scope worker seçimi. Onu yalnız bahalı, vəziyyətsiz, yalnız oxunan resurslar üçün işlət. Şübhə olduqda test-scoped saxla, çünki paylaşılan vəziyyət testləri çirkləndirir.
@@ -182,7 +193,7 @@ RU: Фикстура воркера пишется массивом: функц�
 
 EN: A worker fixture is written as an array: the function plus the scope: 'worker' option. Use it only for expensive, stateless, read-only resources. When in doubt, keep it test-scoped, because shared state contaminates tests.
 
-## s17  (~3:28)
+## s18  (~4:03)
 Screen: Terminal: outputs/npm-faker.txt
 
 **AZ:** Sabit kodlanmış stringlər testlər arasında görünməz asılılıq yaradır. Ona görə faker paketini quraşdırırıq: o, hər işlətmədə real görünüşlü təsadüfi data yaradır.
@@ -193,18 +204,18 @@ RU: Жёстко прописанные строки создают невиди
 
 EN: Hard-coded strings create invisible dependencies between tests. So we install faker: it generates realistic random data on every run.
 
-## s18  (~3:41)
+## s19  (~4:16)
 Screen: Code: fixtures/test-data.fixture.ts (held)
 
-**AZ:** Test-data fixture-ı bütün data yaratmanı bir yerə toplayır. newUser və newProduct dəyər yox, factory funksiyası verir: hər çağırış təzə istifadəçi və ya məhsul qaytarır.
+**AZ:** Test-data fixture-ı bütün data yaratmanı bir yerə toplayır. newUser və newProduct dəyər yox, factory funksiyası verir: hər çağırış təzə istifadəçi və ya məhsul qaytarır. E-poçta UUID qoyuruq, çünki istifadəçilər bazada qalır və e-poçt hər işlətmədə unikal olmalıdır.
 
-Say: Test data fiksçəru, bütün data yaratmanı bir yerə toplayır. nyu yuzər və nyu prodakt dəyər yox, fabrik funksiyası verir: hər çağırış təzə istifadəçi, və ya məhsul qaytarır.
+Say: Test data fiksçəru, bütün data yaratmanı bir yerə toplayır. nyu yuzər və nyu prodakt dəyər yox, fabrik funksiyası verir: hər çağırış təzə istifadəçi, və ya məhsul qaytarır. E-poçta yu-yu-ay-di qoyuruq, çünki istifadəçilər bazada qalır, və e-poçt hər işlətmədə unikal olmalıdır.
 
-RU: Фикстура тестовых данных собирает всю генерацию данных в одном месте. newUser и newProduct отдают не значение, а функцию-фабрику: каждый вызов возвращает нового пользователя или товар.
+RU: Фикстура тестовых данных собирает всю генерацию данных в одном месте. newUser и newProduct отдают не значение, а функцию-фабрику: каждый вызов возвращает нового пользователя или товар. В email добавляем UUID, потому что пользователи остаются в базе, и email должен быть уникальным при каждом запуске.
 
-EN: The test-data fixture keeps all data generation in one place. newUser and newProduct hand out a factory function, not a value: every call returns a fresh user or product.
+EN: The test-data fixture keeps all data generation in one place. newUser and newProduct hand out a factory function, not a value: every call returns a fresh user or product. We put a UUID in the email, because users stay in the database and the email must be unique on every run.
 
-## s19  (~3:55)
+## s20  (~4:38)
 Screen: Code: tests/register.spec.ts (typed)
 
 **AZ:** Testdə newUser-i çağırırıq və qeydiyyat formasını təsadüfi ad, e-poçt və parolla doldururuq. Eyni testdə onu iki dəfə çağırsan, iki fərqli istifadəçi alırsan.
@@ -215,7 +226,7 @@ RU: В тесте вызываем newUser и заполняем форму ре
 
 EN: In the test we call newUser and fill the registration form with a random name, email and password. Call it twice in one test and you get two different users.
 
-## s20  (~4:08)
+## s21  (~4:51)
 Screen: Terminal: outputs/register.txt
 
 **AZ:** Qeydiyyat keçdi. Hər işlətmədə yeni e-poçt olduğu üçün testlər bir-biri ilə toqquşmur.
@@ -226,7 +237,7 @@ RU: Регистрация прошла. Почта каждый раз нова
 
 EN: Registration passed. Each run uses a new email, so tests don't collide with each other.
 
-## s21  (~4:15)
+## s22  (~4:58)
 Screen: Code: .env.example (typed)
 
 **AZ:** Kimlik məlumatları və əsas URL test fayllarında sabit kodlanmamalıdır. Onları git-ə düşməyən .env faylında saxlayırıq, repoya isə yalnız dəyərsiz nümunə, .env.example düşür.
@@ -237,7 +248,7 @@ RU: Учётные данные и базовый URL не должны быть
 
 EN: Credentials and the base URL should never be hard-coded in test files. We keep them in a .env file that stays out of git; only an example without real values, .env.example, goes into the repo.
 
-## s22  (~4:30)
+## s23  (~5:13)
 Screen: Code: playwright.config.ts (typed)
 
 **AZ:** dotenv paketini quraşdırıb konfiqurasiyada dotenv.config çağırırıq. baseURL indi process.env-dən gəlir, fixture-larda da literal yerinə process.env oxuyuruq. CI-də eyni dəyişənləri pipeline sirləri kimi qoyursan.
@@ -248,7 +259,7 @@ RU: Ставим пакет dotenv и вызываем dotenv.config в конф
 
 EN: We install dotenv and call dotenv.config in the config. baseURL now comes from process.env, and fixtures read process.env instead of literals too. In CI you set the same variables as pipeline secrets.
 
-## s23  (~4:48)
+## s24  (~5:31)
 Screen: Code: fixtures/clean-db.fixture.ts (typed)
 
 **AZ:** Fixture-ın həyat dövrü sadədir: use-dan əvvəlki kod testdən əvvəl, sonrakı kod testdən sonra işləyir. Burada hər testdən əvvəl API ilə verilənlər bazasını sıfırlayırıq.
@@ -259,7 +270,7 @@ RU: Жизненный цикл фикстуры прост: код до use в�
 
 EN: A fixture's lifecycle is simple: code before use runs before the test, code after it runs afterwards. Here we reset the database through the API before every test.
 
-## s24  (~5:02)
+## s25  (~5:45)
 Screen: Code: fixtures/clean-db.fixture.ts (held)
 
 **AZ:** Sıfırlamanı test faylındakı beforeEach-də yox, fixture içində saxla. Belə olduqda test yarıda uğursuz olsa belə, sıfırlama zəmanətlidir.
@@ -270,7 +281,29 @@ RU: Держи сброс не в beforeEach тестового файла, а �
 
 EN: Keep the reset inside a fixture, not in a beforeEach in the test file. That way it's guaranteed even if a test fails halfway.
 
-## s25  (~5:13)
+## s26  (~5:56)
+Screen: Bullet list: Sıfırlama və paralel testlər
+
+**AZ:** Bir xəbərdarlıq var. Sıfırlama yalnız bu testin datasını yox, bütün bazanı silir. Testlər paralel işləyəndə bir worker-dəki sıfırlama digər worker-lərin indicə yaratdığı istifadəçiləri, səbətləri və məhsulları da silir. Ona görə hər testdən əvvəl sıfırlamanı yalnız testlər bir-bir işləyəndə istifadə et.
+
+Say: Bir xəbərdarlıq var. Sıfırlama yalnız bu testin datasını yox, bütün bazanı silir. Testlər paralel işləyəndə, bir vörkərdəki sıfırlama digər vörkərlərin indicə yaratdığı istifadəçiləri, səbətləri, və məhsulları da silir. Ona görə hər testdən əvvəl sıfırlamanı, yalnız testlər bir-bir işləyəndə istifadə et.
+
+RU: Есть одно предупреждение. Сброс стирает не только данные этого теста, а всю базу. При параллельном запуске сброс в одном воркере удаляет пользователей, корзины и товары, которые только что создали тесты в других воркерах. Поэтому сброс перед каждым тестом используй только когда тесты идут по одному.
+
+EN: One warning. A reset wipes the whole database, not just this test's data. In a parallel run, a reset in one worker also deletes the users, carts and products that tests in other workers have just created. So use a reset before every test only when tests run one at a time.
+
+## s27  (~6:20)
+Screen: Code: global-setup.ts (typed)
+
+**AZ:** Paralel paket üçün bazanı bir dəfə, heç bir worker başlamadan əvvəl sıfırlayırıq. Bunu global setup faylı edir, konfiqurasiyada isə globalSetup sətri onu göstərir. Sonra hər test öz datasını özü gətirir, məsələn freshCustomer və newUser.
+
+Say: Paralel paket üçün bazanı bir dəfə, heç bir vörkər başlamadan əvvəl sıfırlayırıq. Bunu qlobal setap faylı edir, konfiqurasiyada isə qlobal setap sətri onu göstərir. Sonra hər test öz datasını özü gətirir, məsələn freş kastəmər və nyu yuzər.
+
+RU: Для параллельного набора сбрасываем базу один раз, до старта любого воркера. Это делает файл global setup, а строка globalSetup в конфигурации указывает на него. Дальше каждый тест приносит свои данные сам, например freshCustomer и newUser.
+
+EN: For a parallel suite we reset the database once, before any worker starts. A global setup file does that, and the globalSetup line in the config points to it. Then every test brings its own data, like freshCustomer and newUser.
+
+## s28  (~6:39)
 Screen: Code: fixtures/index.ts (typed)
 
 **AZ:** Bir neçə fixture faylını mergeTests ilə tək idxala birləşdiririk. Spec faylları artıq ayrı-ayrı fayllardan yox, yalnız fixtures qovluğundan idxal edir.
@@ -281,7 +314,7 @@ RU: Несколько файлов фикстур объединяем в од�
 
 EN: We merge several fixture files into a single import with mergeTests. Spec files now import only from the fixtures folder, not from separate files.
 
-## s26  (~5:25)
+## s29  (~6:51)
 Screen: Code: tests/workflow.spec.ts (typed)
 
 **AZ:** Bu test birləşdirilmiş faylı idxal edir və həm customerPage, həm də newUser alır. İki newUser çağırışının fərqli e-poçt verdiyini də yoxlayırıq.
@@ -292,7 +325,7 @@ RU: Этот тест импортирует объединённый файл �
 
 EN: This test imports the merged file and gets both customerPage and newUser. We also check that two newUser calls give different emails.
 
-## s27  (~5:37)
+## s30  (~7:03)
 Screen: Terminal: outputs/all.txt
 
 **AZ:** İndi bütün paketi işlədək. dotenv .env faylından beş dəyişən yükləyir və beş testin hamısı keçir.
@@ -303,18 +336,18 @@ RU: Теперь запустим весь набор. dotenv загружает
 
 EN: Now let's run the whole suite. dotenv loads five variables from .env and all five tests pass.
 
-## s28  (~5:46)
+## s31  (~7:12)
 Screen: Bullet list: Yadda saxla
 
-**AZ:** Xülasə: beş daxili fixture pulsuz gəlir. use-dan əvvəl setup, sonra teardown. Auth-u storageState ilə keşlə, scope-u test səviyyəsində saxla, data üçün faker, sirlər üçün .env, birləşdirmək üçün isə mergeTests.
+**AZ:** Xülasə: use-dan əvvəl setup, sonra teardown. Auth-u storageState ilə keşlə, scope-u test səviyyəsində saxla. Səbəti dəyişən hər testə öz müştərisini ver. Data üçün faker, sirlər üçün .env, birləşdirmək üçün isə mergeTests.
 
-Say: Xülasə: beş daxili fiksçər pulsuz gəlir. yuzdan əvvəl setap, sonra tirdaun. Auth-u storic steyt ilə keşlə, skoupu test səviyyəsində saxla. Data üçün feykər, sirlər üçün dot env, birləşdirmək üçün isə mörc tests.
+Say: Xülasə: yuzdan əvvəl setap, sonra tirdaun. Auth-u storic steyt ilə keşlə, skoupu test səviyyəsində saxla. Səbəti dəyişən hər testə öz müştərisini ver. Data üçün feykər, sirlər üçün dot env, birləşdirmək üçün isə mörc tests.
 
-RU: Итог: пять встроенных фикстур даются бесплатно. До use — подготовка, после — очистка. Кешируй авторизацию через storageState, держи scope на уровне теста, данные — через faker, секреты — в .env, а объединяй через mergeTests.
+RU: Итог: до use — подготовка, после — очистка. Кешируй авторизацию через storageState, держи scope на уровне теста. Каждому тесту, который меняет корзину, — своего покупателя. Данные — через faker, секреты — в .env, а объединяй через mergeTests.
 
-EN: Summary: five built-in fixtures come free. Setup before use, teardown after. Cache auth with storageState, keep scope at test level, faker for data, .env for secrets, and mergeTests to combine.
+EN: Summary: setup before use, teardown after. Cache auth with storageState and keep scope at test level. Give every test that changes a cart its own customer. Faker for data, .env for secrets, and mergeTests to combine.
 
-## s29  (~6:02)
+## s32  (~7:30)
 Screen: Title card: Növbəti: Modul 9
 
 **AZ:** Saytdakı tapşırıqları yerinə yetir. Növbəti modulda API testlərinə və şəbəkəni ələ keçirməyə keçəcəyik. Görüşənədək!

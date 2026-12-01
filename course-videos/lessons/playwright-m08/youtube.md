@@ -2,7 +2,7 @@
 Fixtures və test datası | Playwright Kursu, Modul 8 (Azərbaycan dilində)
 
 # Description
-Playwright fixture-ları: pulsuz gələn daxili fixture-lar (page, context, browser, request), base.extend ilə öz fixture-ın, storageState ilə login-i keşləmək, page object-ləri fixture kimi inject etmək, test və worker scope, @faker-js/faker ilə test datası, .env sirləri, setup/teardown və mergeTests. Hamısı TestMarket Lab üzərində real testlərlə. Pulsuz kurs, Azərbaycan dilində.
+Playwright fixture-ları: pulsuz gələn daxili fixture-lar (page, context, browser, request), base.extend ilə öz fixture-ın, storageState ilə login-i keşləmək, page object-ləri fixture kimi inject etmək, paralel testlər üçün hər testə yeni müştəri (freshCustomer), test və worker scope, @faker-js/faker ilə test datası, .env sirləri, setup/teardown, global setup ilə bir dəfə sıfırlama və mergeTests. Hamısı TestMarket Lab üzərində real testlərlə. Pulsuz kurs, Azərbaycan dilində.
 
 📖 Dərsin səhifəsi (bütün kod, izahlar və tapşırıqlar): https://rufatmalikov.com/az/course/module-8/
 🎓 Bütün kurs (Playwright Kursu): https://rufatmalikov.com/az/course/

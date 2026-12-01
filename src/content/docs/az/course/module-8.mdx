@@ -1,6 +1,6 @@
 ---
 title: "Modul 8: Fixtures və test datası"
-description: "Playwright fixture-ların login şablonunu necə aradan qaldırdığı və testləri izolyasiya etdiyi — daxili fixture-lar, base.extend, page-object fixture-ları, worker scope, faker ilə test datası yaratmaq, .env sirləri və setup/teardown strategiyası."
+description: "Playwright fixture-ların login şablonunu necə aradan qaldırdığı və testləri izolyasiya etdiyi — daxili fixture-lar, base.extend, page-object fixture-ları, worker scope, faker ilə test datası yaratmaq, paralel testlər üçün hər testə yeni müştəri, .env sirləri və setup/teardown strategiyası."
 ---
 
 import Video from '../../../../components/course/Video.astro';
@@ -110,6 +110,7 @@ Fixture-lar və Page Object Model təbii birləşir. Hər testdə page object-l�
 ```typescript
 // fixtures/pages.fixture.ts
 import { test as base } from '@playwright/test';
+import { faker } from '@faker-js/faker';
 import { LoginPage } from '../pages/LoginPage';
 import { ProductsPage } from '../pages/ProductsPage';
 import { CartPage } from '../pages/CartPage';
@@ -118,6 +119,7 @@ type PageFixtures = {
   loginPage: LoginPage;
   productsPage: ProductsPage;
   cartPage: CartPage;
+  freshCustomer: { name: string; email: string; password: string };
 };
 
 export const test = base.extend<PageFixtures>({
@@ -130,19 +132,38 @@ export const test = base.extend<PageFixtures>({
   cartPage: async ({ page }, use) => {
     await use(new CartPage(page));
   },
+  // Hər test üçün tamamilə yeni müştəri: öz, boş səbəti olur
+  freshCustomer: async ({ page }, use) => {
+    const customer = {
+      name: faker.person.fullName(),
+      email: `user.${faker.string.uuid()}@example.com`, // UUID: heç vaxt təkrarlanmır
+      password: faker.internet.password({ length: 12 }),
+    };
+    await page.goto('/auth/register');
+    await page.locator('#name').fill(customer.name);
+    await page.locator('#email').fill(customer.email);
+    await page.locator('#password').fill(customer.password);
+    await page.locator('button[type="submit"]').click();
+    // Qeydiyyat müştərini dərhal daxil edir
+    await page.locator('.flash-success').waitFor();
+    await use(customer);
+  },
 });
 
 export { expect } from '@playwright/test';
 ```
 
-Sonuncu sətir `expect`-i yenidən ixrac edir, ona görə test həm `test`-i, həm də `expect`-i bu tək fayldan idxal edir. Testlər əməliyyatların təmiz siyahısına çevrilir — konstruksiya yoxdur, fərdi səhifə sinifləri idxal edilmir:
+Sonuncu sətir `expect`-i yenidən ixrac edir, ona görə test həm `test`-i, həm də `expect`-i bu tək fayldan idxal edir.
+
+`freshCustomer` fixture-ı [Modul 7](/az/course/module-7/)-də başladığımız işi tamamlayır. TestMarket Lab-da hər istifadəçinin bir səbəti var, Playwright isə test fayllarını paralel işlədir. Səbətlə işləyən bütün testlər eyni `customer@test.io` ilə daxil olsa, hamısı bir səbəti paylaşır: bir testin əlavə etdiyi məhsul başqa testin sayına düşür, səbət isə başlanğıcda heç vaxt boş olmur. `freshCustomer` testin öz `page`-i üzərində qeydiyyat forması ilə tamamilə yeni müştəri yaradır. Qeydiyyat bu müştərini dərhal daxil edir, ona görə test artıq daxil olmuş vəziyyətdə, başqa heç bir testin toxuna bilmədiyi boş səbətlə başlayır.
+
+Testlər əməliyyatların təmiz siyahısına çevrilir — konstruksiya yoxdur, login kodu yoxdur, fərdi səhifə sinifləri idxal edilmir:
 
 ```typescript
 import { test, expect } from '../fixtures/pages.fixture';
 
-test('səbətə əlavə et və sayı yoxla', async ({ loginPage, productsPage, cartPage }) => {
-  await loginPage.goto();
-  await loginPage.login('customer@test.io', 'customer123');
+test('səbətə əlavə et və sayı yoxla', async ({ freshCustomer, productsPage, cartPage }) => {
+  // freshCustomer: bu testin öz müştərisi, artıq daxil olub, səbəti boşdur
   await productsPage.goto();
   await productsPage.addFirstToCart();
   await cartPage.goto();
@@ -150,7 +171,9 @@ test('səbətə əlavə et və sayı yoxla', async ({ loginPage, productsPage, c
 });
 ```
 
-**Yadda saxla:** page object-ləri fixture kimi elan edin ki, Playwright onları inject etsin — testlər heç bir `new SomePage(page)` konstruksiyası olmadan əməliyyatların təmiz siyahısına çevrilir.
+Yalnız oxuyan testlər üçün, məsələn yuxarıdakı auth fixture-ındakı profil yoxlaması üçün, ortaq `customer@test.io` hesabı yenə də yararlıdır.
+
+**Yadda saxla:** page object-ləri fixture kimi elan edin ki, Playwright onları inject etsin — testlər heç bir `new SomePage(page)` konstruksiyası olmadan əməliyyatların təmiz siyahısına çevrilir. Səbəti dəyişən hər test öz müştərisini fixture-dan alır.
 
 ---
 
@@ -187,7 +210,7 @@ export const test = base.extend<{}, { sharedApiClient: ApiClient }>({
 
 **Test-scoped (standart) nə vaxt saxlamalı:**
 
-- Testlər arasında vəziyyət daşıyan hər şey: brauzer kontekstləri, autentifikasiya edilmiş səhifələr, verilənlər bazası qeydləri.
+- Testlər arasında vəziyyət daşıyan hər şey: brauzer kontekstləri, autentifikasiya edilmiş səhifələr, verilənlər bazası qeydləri. `freshCustomer` məhz buna görə test-scoped-dur: hər testə öz müştərisi və öz səbəti lazımdır.
 - Şübhə olduqda test-scoped saxlayın. Worker scope incə testlərarası çirklənməyə səbəb ola bilər.
 
 **Yadda saxla:** fixture-ları defolt olaraq test-scoped saxlayın; `{ scope: 'worker' }`-ə yalnız bahalı, vəziyyətsiz, yalnız-oxunan resurslar üçün müraciət edin — testlər arasında paylaşılan vəziyyət çirklənməyə dəvətdir.
@@ -220,7 +243,7 @@ type TestDataFixtures = {
 export const test = base.extend<TestDataFixtures>({
   newUser: async ({}, use) => {
     const factory = (): User => ({
-      email: faker.internet.email(),
+      email: `user.${faker.string.uuid()}@example.com`, // UUID: hər işlədilmədə unikal
       password: faker.internet.password({ length: 12 }),
       name: faker.person.fullName(),
     });
@@ -258,7 +281,7 @@ test('yeni istifadəçi qeydiyyatdan keçə bilər', async ({ page, newUser }) =
 });
 ```
 
-Eyni testdə `newUser()` iki dəfə çağırmaq iki fərqli istifadəçi yaradır — toqquşma olmur.
+Eyni testdə `newUser()` iki dəfə çağırmaq iki fərqli istifadəçi yaradır — toqquşma olmur. E-poçtda UUID olmasının səbəbi budur: qeydiyyatdan keçən istifadəçilər verilənlər bazasında qalır. Tək `faker.internet.email()` arabir təkrarlanır, təkrarlanan e-poçt isə sonrakı işlədilmədə qeydiyyatı uğursuz edir.
 
 **Yadda saxla:** datanı faker factory fixture-ında mərkəzləşdirin ki, hər işlədilmə təzə dəyərlər istifadə etsin və test heç vaxt sabit kodlanmış stringə bağlanmasın.
 
@@ -361,6 +384,35 @@ apiHelper: async ({ request }, use) => {
 
 Sıfırlamanı fixture içinə qoymaq onu zəmanətli edir, hətta test yarıda uğursuz olsa belə heç bir `afterEach` blokuna çatmadan işləyəcəkdir.
 
+### Sıfırlama və paralel testlər
+
+Sıfırlama yalnız bu testin datasını yox, bütün ortaq verilənlər bazasını silir. Testlər paralel işləyəndə bir worker-dəki sıfırlama digər worker-lərdəki testlərin indicə yaratdığı istifadəçiləri, səbətləri və məhsulları silir, və həmin testlər uğursuz olur. Ona görə hər testdən əvvəl sıfırlamanı yalnız testlər bir-bir işləyəndə (`--workers=1`) istifadə edin.
+
+Paralel paket üçün bazanı bir dəfə, heç bir worker başlamadan əvvəl, global setup faylı ilə sıfırlayın:
+
+```typescript
+// global-setup.ts — bütün worker-lərdən əvvəl bir dəfə işləyir
+import { request } from '@playwright/test';
+
+export default async function globalSetup() {
+  const api = await request.newContext({
+    baseURL: process.env.BASE_URL ?? 'http://localhost:3000',
+  });
+  await api.post('/api/test/reset'); // bütün işlətmə üçün bir dəfə sıfırla
+  await api.dispose();
+}
+```
+
+```typescript
+// playwright.config.ts
+export default defineConfig({
+  globalSetup: './global-setup',
+  // ...
+});
+```
+
+Sonra hər test öz datasını özü gətirir, məsələn `freshCustomer` və `newUser()`, ona görə heç bir sıfırlamadan asılı olmur.
+
 ### Fixture-ları birləşdirmək
 
 Bir neçə fixture faylı tək bir idxala birləşdirilə bilər:
@@ -386,7 +438,7 @@ test('tam iş axışı', async ({ customerPage, newProduct, apiHelper }) => {
 });
 ```
 
-**Yadda saxla:** setup `await use()`-dən əvvəl, teardown sonra gəlir; verilənlər bazasını `beforeEach`-də yox, fixture içində sıfırlayın ki, test uğursuz olsa belə işləsin, və fixture fayllarını `mergeTests` ilə birləşdirin.
+**Yadda saxla:** setup `await use()`-dən əvvəl, teardown sonra gəlir; verilənlər bazasını `beforeEach`-də yox, fixture içində sıfırlayın ki, test uğursuz olsa belə işləsin; paralel testlərdə bazanı global setup-da bir dəfə sıfırlayın və hər testə öz datasını verin; fixture fayllarını `mergeTests` ilə birləşdirin.
 
 ---
 
@@ -400,9 +452,11 @@ Bu tapşırıqlar `http://localhost:3000` ünvanında işləyən TestMarket Lab 
 
 `tests/starter/fixtures/pages.fixture.ts` yaradın.
 
-- `base`-i `loginPage`, `productsPage` və `cartPage` ilə genişləndir.
-- Hər fixture müvafiq page object-i testin `page` fixture-ı ilə qurmalıdır.
-- Hər üçünü istifadə edən bir test yazın. Təzə login sonrasında `cartPage`-in sıfır element göstərdiyini iddia edin.
+- `base`-i `loginPage`, `productsPage`, `cartPage` və `freshCustomer` ilə genişləndirin.
+- Hər page fixture-ı müvafiq page object-i testin `page` fixture-ı ilə qurmalıdır.
+- `freshCustomer` UUID-li e-poçtla yeni müştəri qeydiyyatdan keçirir, ona görə test daxil olmuş vəziyyətdə, boş səbətlə başlayır.
+- `freshCustomer` və `cartPage` istifadə edən bir test yazın. Səbətin sıfır element göstərdiyini iddia edin, sonra bir məhsul əlavə edib bir element göstərdiyini iddia edin.
+- Testi `npx playwright test --workers=4 --repeat-each=5` ilə işlədin və hər işlədilmənin keçdiyini təsdiqləyin.
 
 ---
 
@@ -432,7 +486,7 @@ apiRequest: async ({ playwright }, use) => {
 },
 ```
 
-`customerPage` və `apiRequest`-i birlikdə istifadə edən bir test yazın: `apiRequest` vasitəsilə verilənlər bazasını sıfırlayın, sonra məhsullar səhifəsinə keçin və standart seed datanın mövcud olduğunu təsdiqləyin.
+`customerPage` və `apiRequest`-i birlikdə istifadə edən bir test yazın: `apiRequest` vasitəsilə verilənlər bazasını sıfırlayın, sonra məhsullar səhifəsinə keçin və standart seed datanın mövcud olduğunu təsdiqləyin. Bu testi ayrıca, `--workers=1` ilə işlədin, çünki sıfırlama digər worker-lərdəki testlərin istifadə etdiyi datanı silir.
 
 ---
 
@@ -440,7 +494,7 @@ apiRequest: async ({ playwright }, use) => {
 
 `tests/starter/fixtures/test-data.fixture.ts` yaradın:
 
-- `newUser` fixture: faker istifadə edərək `{ email, password, name }` qaytaran factory.
+- `newUser` fixture: faker istifadə edərək `{ email, password, name }` qaytaran factory; e-poçtda UUID olsun ki, işlədilmələr arasında unikal qalsın.
 - `newProduct` fixture: faker istifadə edərək `{ name, price, category }` qaytaran factory.
 
 Qeydiyyat forması vasitəsilə yeni yaradılmış bir istifadəçini qeydiyyatdan keçirən və xoş gəldiniz mesajını iddia edən bir test yazın. Eyni testdə `newUser()` iki dəfə çağırmaq iki fərqli e-poçt ünvanı verməlidir.
@@ -473,7 +527,7 @@ Hər biri `requestCounter.increment()` çağıran və `requestCounter.value()` l
 - `await use(api)` çağırışından əvvəl `api.resetDatabase()` çağıran `apiHelper` fixture-ı əlavə edin.
 - Fixture testin özünün içindəki heç bir çağırışa ehtiyac duymamalıdır.
 
-Verilənlər bazasını dəyişdirən üç testlə bir describe bloku yazın. Hər testin başlanğıc məhsul sayının həmişə eyni seed dəyəri olduğunu iddia edərək təmiz vəziyyətlə başladığını təsdiqləyin.
+Verilənlər bazasını dəyişdirən üç testlə bir describe bloku yazın. Hər testin başlanğıc məhsul sayının həmişə eyni seed dəyəri olduğunu iddia edərək təmiz vəziyyətlə başladığını təsdiqləyin. Bu bloku `--workers=1` ilə işlədin: bir worker-dəki sıfırlama digər worker-lərdəki testlərin istifadə etdiyini silir. Sonra sıfırlamanı global setup faylına köçürün və paketin qalanının `--workers=4` ilə də keçdiyini təsdiqləyin.
 
 ---
 
@@ -497,5 +551,6 @@ Bütün kimlik məlumatlarını fixture fayllarından `.env` faylına köçürü
 4. **Fixture-lar page object-lərini inject edir.** POM siniflərini fixture kimi müəyyən etmək testlərdəki bütün konstruksiya şablonunu aradan qaldırır.
 5. **Test-scoped təhlükəsiz standartdır.** Worker scope-u yalnız həqiqətən vəziyyətsiz, yaratması bahalı resurslar üçün istifadə edin.
 6. **Kimlik məlumatlarını və əsas URL-ləri heç vaxt sabit kodlamayın.** `.env` + `process.env` sirləri mənbə nəzarətindən kənarda saxlayır və testləri daşınan edir.
-7. **Fixture-da verilənlər bazasını sıfırlayın, `beforeEach`-də deyil.** Fixture, hətta test yarıda uğursuz olsa belə, cleanup-ı zəmanətləyir.
-8. **`mergeTests` fixture fayllarını təmiz şəkildə birləşdirir.** Hər spec faylında bir idxal — təkrarlanan fixture tərifi yoxdur.
+7. **Fixture-da verilənlər bazasını sıfırlayın, `beforeEach`-də deyil.** Fixture, hətta test yarıda uğursuz olsa belə, cleanup-ı zəmanətləyir. Paralel testlərdə isə bazanı global setup-da bir dəfə sıfırlayın.
+8. **Səbəti dəyişən hər testin öz müştərisi olur.** `freshCustomer` fixture-ı paralel testləri bir-birinin səbətindən uzaq saxlayır.
+9. **`mergeTests` fixture fayllarını təmiz şəkildə birləşdirir.** Hər spec faylında bir idxal — təkrarlanan fixture tərifi yoxdur.
