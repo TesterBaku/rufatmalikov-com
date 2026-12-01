@@ -32,7 +32,7 @@ test.describe('Python runtime (M1)', () => {
 		await expect(runner.locator('[data-run]')).toBeEnabled();
 		// Each print() is its own line in the panel (they used to arrive glued together).
 		await expect(runner.locator('[data-output]')).toContainText(
-			'Salam! Mən Python-am!\nSən indicə proqram işə saldın!\n',
+			'Salam! Mən Python-am 🐍\nSən indicə proqram işə saldın!\n==============================\n',
 		);
 	});
 
