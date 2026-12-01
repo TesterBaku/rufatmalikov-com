@@ -1,0 +1,3 @@
+30
+3
+● TypeError — 4. sətir: unsupported operand type(s) for +: 'NoneType' and 'NoneType'

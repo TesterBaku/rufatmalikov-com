@@ -1,0 +1,2 @@
+['çörək', 'süd', 'pendir']
+['çörək', 'pendir']

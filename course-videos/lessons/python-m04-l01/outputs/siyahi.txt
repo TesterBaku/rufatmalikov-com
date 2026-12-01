@@ -1,0 +1,2 @@
+['Aysel', 'Tural', 'Nigar']
+3

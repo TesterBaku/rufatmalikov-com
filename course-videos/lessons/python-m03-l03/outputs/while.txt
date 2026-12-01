@@ -1,0 +1,5 @@
+Təkrar 1
+Təkrar 2
+Təkrar 3
+Təkrar 4
+Bitdi!

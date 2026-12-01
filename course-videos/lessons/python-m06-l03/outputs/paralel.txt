@@ -1,0 +1,3 @@
+0 Azərbaycanın paytaxtı?  Bakı
+1 2 ** 3 neçədir?  8
+2 Python-da siyahı hansı mötərizə ilə yaranır?  kvadrat

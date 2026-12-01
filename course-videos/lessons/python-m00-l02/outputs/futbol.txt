@@ -1,0 +1,1 @@
+● SyntaxError — 1. sətir: unterminated string literal (detected at line 1)

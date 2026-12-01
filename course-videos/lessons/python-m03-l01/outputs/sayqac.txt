@@ -1,0 +1,5 @@
+Addım: 0
+Addım: 1
+Addım: 2
+Addım: 3
+Addım: 4

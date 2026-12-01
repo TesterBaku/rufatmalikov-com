@@ -1,0 +1,2 @@
+['armud', 'heyva']
+['alma', 'armud']

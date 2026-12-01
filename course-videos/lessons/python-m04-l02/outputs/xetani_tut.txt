@@ -1,0 +1,1 @@
+● IndexError — 2. sətir: list index out of range

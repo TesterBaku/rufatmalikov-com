@@ -1,0 +1,3 @@
+il = 2026
+dogum_ili = ...
+# Fərqi hesablayıb çap et

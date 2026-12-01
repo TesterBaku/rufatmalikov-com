@@ -1,0 +1,3 @@
+Oyun başladı: 0 xal
+Qızıl tapdın: 10 xal
+Daha bir qızıl: 20 xal

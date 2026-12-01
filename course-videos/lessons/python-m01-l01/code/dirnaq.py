@@ -1,0 +1,2 @@
+print("Salam")
+print('Salam')

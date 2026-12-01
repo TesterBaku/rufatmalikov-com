@@ -839,6 +839,15 @@ TERMS = {
     'YouTube': 'Yutub',
     'WhatsApp': 'Vatsap',
     'XP': 'eks pi',
+    'Kahoot': 'Kahut',
+    # Python words said the English way in the Python Kursu videos
+    'if': 'if', 'elif': 'elif', 'else': 'els', 'else if': 'els if',
+    'for': 'for', 'in': 'in', 'while': 'vayl', 'range': 'reync', 'i': 'ay',
+    'def': 'def', 'input': 'input', 'int': 'int', 'len': 'len', 'sum': 'sam',
+    'append': 'əpend', 'remove': 'rimuv', 'False': 'fols', 'None': 'nan',
+    'f-string': 'ef strinq', 'index': 'indeks', 'IndexError': 'indeks error',
+    'ValueError': 'velyu error', 'loop': 'lup', 'indentation': 'indenteyşın',
+    'accumulator': 'əkyumuleytər', 'banner': 'bennər',
 }
 
 def expand(text, extra=None):

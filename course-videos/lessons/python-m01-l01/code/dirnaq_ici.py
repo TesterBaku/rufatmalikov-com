@@ -1,0 +1,1 @@
+print('Müəllim dedi: "Afərin!"')

@@ -1,0 +1,2 @@
+Şifrələnəcək söz (kiçik latın hərfləri): 
+● ValueError — 5. sətir: substring not found

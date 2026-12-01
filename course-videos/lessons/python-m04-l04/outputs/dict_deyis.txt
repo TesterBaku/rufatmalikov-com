@@ -1,0 +1,1 @@
+{'ad': 'Aysel', 'xal': 170, 'komanda': 'Ulduzlar'}
