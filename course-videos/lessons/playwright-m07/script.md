@@ -4,7 +4,7 @@ Lesson page: https://rufatmalikov.com/az/course/module-7/
 
 Narration in Azerbaijani, one segment = one voice clip. `Say` is what the voice reads (English terms respelled from pronunciation.py). To record your own voice, read the **AZ** line and save it as `voice/own/<id>.wav` in this folder.
 
-Length: about 5:28 (estimated before voicing)
+Length: about 6:14 (estimated before voicing)
 
 ## s01  (~0:00)
 Screen: Title card: Modul 7: Page Object Model
@@ -238,6 +238,28 @@ RU: Когда классов страниц становится много, н
 EN: As page classes multiply, tests start with lines like new LoginPage, new CartPage. PageManager builds them all in one place: one line in the test is enough, new PageManager(page).
 
 ## s22  (~4:01)
+Screen: Bullet list: Bir istifadəçi, bir səbət
+
+**AZ:** Burada bir tələ var. TestMarket Lab hər istifadəçiyə bir səbət verir. Playwright testləri paralel işlədəndə, eyni müştəri ilə daxil olan iki test eyni səbəti paylaşır: biri sifariş verib səbəti boşaldır, digəri boş səbətlə qalır və sınır.
+
+Say: Burada bir tələ var. Test Market Ləb, hər istifadəçiyə bir səbət verir. Pleyrayt testləri paralel işlədəndə, eyni müştəri ilə daxil olan iki test, eyni səbəti paylaşır: biri sifariş verib səbəti boşaldır, digəri boş səbətlə qalır, və sınır.
+
+RU: Здесь есть ловушка. TestMarket Lab даёт каждому пользователю одну корзину. Когда Playwright запускает тесты параллельно, два теста под одним покупателем делят одну корзину: один оформляет заказ и опустошает её, другой остаётся с пустой корзиной и падает.
+
+EN: There's a trap here. TestMarket Lab gives each user one cart. When Playwright runs tests in parallel, two tests logged in as the same customer share that cart: one places the order and empties it, the other is left with an empty cart and fails.
+
+## s23  (~4:20)
+Screen: Code: pages/RegisterPage.ts (held)
+
+**AZ:** Standart həll: səbəti dəyişən hər test öz istifadəçisini alır. Qeydiyyat forması yeni istifadəçini dərhal daxil edir və ona boş səbət verir. Ona görə RegisterPage yazırıq və onu PageManager-ə də əlavə edirik.
+
+Say: Standart həll: səbəti dəyişən hər test, öz istifadəçisini alır. Qeydiyyat forması, yeni istifadəçini dərhal daxil edir, və ona boş səbət verir. Ona görə recistər peyc yazırıq, və onu peyc menecərə də əlavə edirik.
+
+RU: Стандартное решение: каждый тест, который меняет корзину, получает своего пользователя. Форма регистрации сразу выполняет вход нового пользователя и даёт ему пустую корзину. Поэтому пишем RegisterPage и добавляем его в PageManager.
+
+EN: The standard fix: every test that changes the cart gets its own user. The registration form logs the new user straight in with an empty cart. So we write a RegisterPage and add it to PageManager too.
+
+## s24  (~4:37)
 Screen: Terminal: outputs/faker.txt
 
 **AZ:** Sərt yazılmış adlar və ünvanlar testləri gizlicə sabit stringlərə bağlayır. @faker-js/faker hər icrada real görünüşlü təsadüfi data yaradır. Onu dev asılılığı kimi quraşdırırıq.
@@ -248,29 +270,29 @@ RU: Зашитые имена и адреса незаметно привязы�
 
 EN: Hard-coded names and addresses quietly tie tests to fixed strings. @faker-js/faker generates realistic random data on every run. We install it as a dev dependency.
 
-## s23  (~4:16)
+## s25  (~4:52)
 Screen: Code: tests/checkout.spec.ts (held)
 
-**AZ:** Bu, saytdakı beşinci tapşırığın bonus testidir: daxil ol, səbətə məhsul əlavə et, ödənişə keç, faker datası ilə formu doldur və sifariş ver. Sonda URL orders səhifəsi olmalıdır.
+**AZ:** Bu, saytdakı beşinci tapşırığın bonus testidir: faker ilə yeni müştəri yarat, səbətə məhsul əlavə et, ödənişə keç, formu doldur və sifariş ver. E-poçt UUID ilə qurulur ki, heç vaxt təkrarlanmasın. Sonda URL orders səhifəsi olmalıdır.
 
-Say: Bu, saytdakı beşinci tapşırığın bonus testidir: daxil ol, səbətə məhsul əlavə et, ödənişə keç, feykər datası ilə formu doldur, və sifariş ver. Sonda yu ar el, ordərz səhifəsi olmalıdır.
+Say: Bu, saytdakı beşinci tapşırığın bonus testidir: feykər ilə yeni müştəri yarat, səbətə məhsul əlavə et, ödənişə keç, formu doldur, və sifariş ver. E-poçt yu-yu-ay-di ilə qurulur ki, heç vaxt təkrarlanmasın. Sonda yu ar el, ordərz səhifəsi olmalıdır.
 
-RU: Это бонусный тест из пятого задания на сайте: войти, добавить товар в корзину, перейти к оплате, заполнить форму данными faker и оформить заказ. В конце URL должен быть страницей orders.
+RU: Это бонусный тест из пятого задания на сайте: создать нового покупателя через faker, добавить товар в корзину, перейти к оплате, заполнить форму и оформить заказ. Email строится из UUID, чтобы никогда не повторяться. В конце URL должен быть страницей orders.
 
-EN: This is the bonus test from the site's fifth exercise: log in, add a product to the cart, go to checkout, fill the form with faker data and place the order. At the end the URL must be the orders page.
+EN: This is the bonus test from the site's fifth exercise: create a new customer with faker, add a product to the cart, go to checkout, fill in the form and place the order. The email is built from a UUID so it never repeats. At the end the URL must be the orders page.
 
-## s24  (~4:31)
+## s26  (~5:12)
 Screen: Terminal: outputs/checkout.txt
 
-**AZ:** Test keçir. Hər icrada fərqli ad və ünvan istifadə olunur, ona görə sabit stringlərin qaçıracağı kənar halları da tuta bilir.
+**AZ:** Test keçir. Hər icrada yeni müştəri, fərqli ad və ünvan istifadə olunur. Test öz səbəti ilə işləyir, ona görə paralel işləyəndə də toqquşmur.
 
-Say: Test keçir. Hər icrada fərqli ad və ünvan istifadə olunur, ona görə sabit sətirlərin qaçıracağı kənar halları da tuta bilir.
+Say: Test keçir. Hər icrada yeni müştəri, fərqli ad və ünvan istifadə olunur. Test öz səbəti ilə işləyir, ona görə paralel işləyəndə də toqquşmur.
 
-RU: Тест проходит. При каждом запуске используются разные имя и адрес, поэтому он может поймать крайние случаи, которые фиксированные строки пропустят.
+RU: Тест проходит. При каждом запуске — новый покупатель, другие имя и адрес. Тест работает со своей корзиной, поэтому не конфликтует и при параллельном запуске.
 
-EN: The test passes. Each run uses a different name and address, so it can catch edge cases that fixed strings would miss.
+EN: The test passes. Each run uses a new customer and a different name and address. The test works with its own cart, so it doesn't clash when run in parallel.
 
-## s25  (~4:41)
+## s27  (~5:23)
 Screen: Terminal: outputs/all.txt
 
 **AZ:** İndi bütün testləri işlədək: xam test, page object-li testlər və tam axın. Altısı da keçir.
@@ -281,7 +303,7 @@ RU: Теперь запустим все тесты: сырой тест, тес
 
 EN: Now let's run all the tests: the raw test, the page-object tests and the full flow. All six pass.
 
-## s26  (~4:49)
+## s28  (~5:31)
 Screen: Bullet list: POM vasitədir, məqsəd yox
 
 **AZ:** POM məqsəd deyil, vasitədir. Bir testdə görünən modal üçün ayrıca sinif lazım deyil, metodların içində yuxu gizlətmə. Yaxşı qayda: test page object-i açmadan cümlə kimi oxunursa, abstraksiya düzgündür.
@@ -292,18 +314,18 @@ RU: POM — средство, а не цель. Для модального ок
 
 EN: POM is a means, not an end. A modal used in one test doesn't need its own class, and don't hide sleeps inside methods. A good rule: if the test reads like a sentence without opening the page object, the abstraction is right.
 
-## s27  (~5:05)
+## s29  (~5:47)
 Screen: Bullet list: Yadda saxla
 
-**AZ:** Xülasə: bir sinif, bir səhifə. Lokatorlar konstruktorda. Metodlar əməliyyat edir, testlər assertion. Ortaq şeylər BasePage-də, bütün page object-lər PageManager-də, data isə faker ilə.
+**AZ:** Xülasə: bir sinif, bir səhifə. Lokatorlar konstruktorda. Metodlar əməliyyat edir, testlər assertion. Ortaq şeylər BasePage-də, bütün page object-lər PageManager-də, data isə faker ilə. Səbəti dəyişən test isə öz müştərisini yaradır.
 
-Say: Xülasə: bir sinif, bir səhifə. Lokatorlar konstruktorda. Metodlar əməliyyat edir, testlər əsörşın. Ortaq şeylər beys peycdə, bütün peyc obcektlər peyc menecərdə, data isə feykər ilə.
+Say: Xülasə: bir sinif, bir səhifə. Lokatorlar konstruktorda. Metodlar əməliyyat edir, testlər əsörşın. Ortaq şeylər beys peycdə, bütün peyc obcektlər peyc menecərdə, data isə feykər ilə. Səbəti dəyişən test isə, öz müştərisini yaradır.
 
-RU: Итог: один класс — одна страница. Локаторы в конструкторе. Методы действуют, тесты проверяют. Общее — в BasePage, все page object — в PageManager, данные — через faker.
+RU: Итог: один класс — одна страница. Локаторы в конструкторе. Методы действуют, тесты проверяют. Общее — в BasePage, все page object — в PageManager, данные — через faker. А тест, меняющий корзину, создаёт своего покупателя.
 
-EN: Summary: one class, one page. Locators in the constructor. Methods act, tests assert. Shared things in BasePage, all page objects in PageManager, data from faker.
+EN: Summary: one class, one page. Locators in the constructor. Methods act, tests assert. Shared things in BasePage, all page objects in PageManager, data from faker. And a test that changes the cart creates its own customer.
 
-## s28  (~5:20)
+## s30  (~6:06)
 Screen: Title card: Növbəti: Modul 8
 
 **AZ:** Saytdakı tapşırıqları yerinə yetir. Növbəti modulda fixture-ları və test datasını öyrənəcəyik. Görüşənədək!

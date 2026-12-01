@@ -2,7 +2,7 @@
 Page Object Model (POM) | Playwright Kursu, Modul 7 (Azərbaycan dilində)
 
 # Description
-Playwright ilə Page Object Model: xam testlər niyə çətin saxlanılır, ilk page object (LoginPage), lokatorların konstruktorda readonly xassələr kimi təyin edilməsi, əməliyyat metodları, assertion-ların testdə qalması, parametrli metodlar, ortaq BasePage, NavPage, PageManager nümunəsi və @faker-js/faker ilə test datası. Sonda tam ödəniş axını page object-lərlə yazılır. Pulsuz kurs, Azərbaycan dilində.
+Playwright ilə Page Object Model: xam testlər niyə çətin saxlanılır, ilk page object (LoginPage), lokatorların konstruktorda readonly xassələr kimi təyin edilməsi, əməliyyat metodları, assertion-ların testdə qalması, parametrli metodlar, ortaq BasePage, NavPage, PageManager nümunəsi, @faker-js/faker ilə test datası və paralel testlərin eyni səbəti paylaşmaması üçün hər testə yeni müştəri (RegisterPage). Sonda tam ödəniş axını page object-lərlə yazılır. Pulsuz kurs, Azərbaycan dilində.
 
 📖 Dərsin səhifəsi (bütün kod, izahlar və tapşırıqlar): https://rufatmalikov.com/az/course/module-7/
 🎓 Bütün kurs (Playwright Kursu): https://rufatmalikov.com/az/course/
