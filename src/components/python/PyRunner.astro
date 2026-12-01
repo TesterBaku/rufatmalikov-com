@@ -367,7 +367,10 @@ const t =
 
 		appendError(errorType: string, line: number | null, message: string) {
 			const where = line != null ? ` — ${line}. ${this.strings.lineWord}` : '';
-			this.append(`🔴 ${errorType}${where}: ${message}\n`, true);
+			// Start the error on its own line, e.g. after an input() prompt printed with end="".
+			const prev = this.outputEl.textContent ?? '';
+			const sep = prev && !prev.endsWith('\n') ? '\n' : '';
+			this.append(`${sep}🔴 ${errorType}${where}: ${message}\n`, true);
 			this.outputEl.classList.add('has-error');
 			if (line != null) this.view.dispatch({ effects: setErrorLine.of(line) });
 		}

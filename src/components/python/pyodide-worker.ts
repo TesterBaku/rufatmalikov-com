@@ -95,6 +95,10 @@ def _run_user(code, inputs_json, check_code):
             err = {"type": type(e).__name__, "msg": str(e), "line": _find_line(e)}
     finally:
         sys.stdout = real_out
+        # Push out anything Python is still holding, e.g. an input() prompt
+        # printed with end="" right before an error, before the result is sent.
+        sys.stdout.flush()
+        sys.stderr.flush()
 
     check = None
     if check_code and ok:
@@ -114,8 +118,8 @@ def _run_user(code, inputs_json, check_code):
 
 type AnyPyodide = {
   loadPyodide?: unknown;
-  setStdout: (opts: { batched: (text: string) => void }) => void;
-  setStderr: (opts: { batched: (text: string) => void }) => void;
+  setStdout: (opts: { write: (buffer: Uint8Array) => number }) => void;
+  setStderr: (opts: { write: (buffer: Uint8Array) => number }) => void;
   runPython: (code: string) => unknown;
   runPythonAsync: (code: string) => Promise<any>;
   globals: { set: (name: string, value: unknown) => void };
@@ -125,9 +129,12 @@ function post(msg: unknown) {
   (self as unknown as Worker).postMessage(msg);
 }
 
-// Output streaming with coalescing + a hard cap. Pyodide calls the batched
-// stdout/stderr callback once *per line*, synchronously, from inside the running
-// Python. A printing infinite loop (e.g. `while True: print(...)`) would post a
+// Output streaming with coalescing + a hard cap. Pyodide calls the stdout/stderr
+// `write` callback with the raw bytes Python writes, synchronously, from inside
+// the running Python. (We use `write`, not `batched`: `batched` hands over each
+// line with its newline stripped, so consecutive print() lines arrived glued
+// together in the output panel. `write` keeps the text exactly as printed,
+// newlines and `end=""` alike.) A printing infinite loop (e.g. `while True: print(...)`) would post a
 // message per iteration and saturate the main thread's message queue, which
 // starves the main-thread 5s kill-timer so the loop is never terminated. We
 // therefore (1) coalesce output into ~1KB chunks to bound the message count, and
@@ -142,7 +149,11 @@ let truncated = false;
 
 function makeStreamer(type: 'stdout' | 'stderr') {
   let buf = '';
+  // One decoder per stream, in streaming mode, so a multi-byte UTF-8 character
+  // (ə, ş, ğ, emoji) split across two write() calls is still decoded correctly.
+  const decoder = new TextDecoder();
   const flush = () => {
+    buf += decoder.decode(); // any bytes still held back by the decoder
     if (!buf) return;
     post({ type, text: buf });
     buf = '';
@@ -158,7 +169,12 @@ function makeStreamer(type: 'stdout' | 'stderr') {
       post({ type: 'stderr', text: '\n…[çıxış həddi keçildi — qalan hissə göstərilmir]\n' });
     }
   };
-  return { write, flush };
+  // Pyodide's raw-bytes stdout/stderr handler: returns how many bytes it consumed.
+  const writeBytes = (bytes: Uint8Array) => {
+    write(decoder.decode(bytes, { stream: true }));
+    return bytes.length;
+  };
+  return { write, writeBytes, flush };
 }
 
 const stdoutStreamer = makeStreamer('stdout');
@@ -175,8 +191,8 @@ let loading: Promise<AnyPyodide> | null = null;
 async function loadOnce(): Promise<AnyPyodide> {
   const mod: any = await import(/* @vite-ignore */ `${CDN}pyodide.mjs`);
   const py: AnyPyodide = await mod.loadPyodide({ indexURL: CDN });
-  py.setStdout({ batched: stdoutStreamer.write });
-  py.setStderr({ batched: stderrStreamer.write });
+  py.setStdout({ write: stdoutStreamer.writeBytes });
+  py.setStderr({ write: stderrStreamer.writeBytes });
   py.runPython(HELPER_PY);
   pyodide = py;
   post({ type: 'ready' });
