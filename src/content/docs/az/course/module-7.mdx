@@ -1,6 +1,6 @@
 ---
 title: "Modul 7: Page Object Model (POM)"
-description: "Xam testlər niyə çətin saxlanılır, Page Object Model-in bunu necə həll etdiyi — hər səhifə üçün bir sinif, xassə kimi lokatorlar, əməliyyat metodları, ortaq BasePage, page-manager nümunəsi, parametrli metodlar, faker ilə test datası və həddən artıq mürəkkəbləşdirməkdən necə qaçmaq."
+description: "Xam testlər niyə çətin saxlanılır, Page Object Model-in bunu necə həll etdiyi — hər səhifə üçün bir sinif, xassə kimi lokatorlar, əməliyyat metodları, ortaq BasePage, page-manager nümunəsi, parametrli metodlar, faker ilə test datası, paralel testlər səbəti paylaşmasın deyə hər testə yeni istifadəçi və həddən artıq mürəkkəbləşdirməkdən necə qaçmaq."
 ---
 
 import Video from '../../../../components/course/Video.astro';
@@ -487,9 +487,67 @@ test('tam ödəniş axışı', async ({ page }) => {
 
 ---
 
+## Paralel testlər: bir istifadəçi, bir səbət
+
+Playwright test fayllarını paralel işlədir, hər worker öz faylını götürür (Modul 6). Bu pulsuz sürətdir, amma burada bir tələ gizlənir: TestMarket Lab hər istifadəçi üçün **bir səbət** saxlayır və o səbət serverdə yaşayır. `customer@test.io` ilə daxil olan bütün testlər eyni səbəti paylaşır.
+
+Yuxarıdakı ödəniş testinin eyni anda iki worker-də işlədiyini təsəvvür edin:
+
+| Addım | Worker A | Worker B |
+|-------|----------|----------|
+| 1 | `customer@test.io` ilə daxil olur | `customer@test.io` ilə daxil olur |
+| 2 | səbətə məhsul əlavə edir | **eyni** səbətə məhsul əlavə edir |
+| 3 | sifariş verir: sifariş **hər iki** məhsulu götürür, səbət boşalır | |
+| 4 | `/orders/:id` səhifəsinə düşür ✅ | boş səbətlə ödənişi göndərir və yenidən `/cart`-a qayıdır ❌ |
+
+Testlərin heç biri tək başına səhv deyil. Onlar yalnız üst-üstə düşəndə sınır, ona görə xəta təsadüfi görünür və təkrar işlədəndə keçir: klassik "flaky" test. `--workers=1` ilə işlətmək problemi gizlədir, amma sürəti də əlinizdən alır.
+
+Standart həll test izolyasiyasıdır: **səbəti dəyişən hər test öz istifadəçisini alır.** TestMarket Lab-in qeydiyyat forması yeni istifadəçini dərhal sistemə daxil edir və ona öz boş səbətini verir. Ona görə bizə daha bir page object kifayətdir:
+
+```typescript
+// pages/RegisterPage.ts
+import { Page, Locator } from '@playwright/test';
+import { BasePage } from './BasePage';
+
+export class RegisterPage extends BasePage {
+  readonly nameInput: Locator;
+  readonly emailInput: Locator;
+  readonly passwordInput: Locator;
+  readonly submitButton: Locator;
+
+  constructor(page: Page) {
+    super(page);
+    this.nameInput = page.locator('#name');
+    this.emailInput = page.locator('#email');
+    this.passwordInput = page.locator('#password');
+    this.submitButton = page.getByTestId('register-submit');
+  }
+
+  async goto() {
+    await this.navigate('/auth/register');
+  }
+
+  // Qeydiyyat yeni istifadəçini dərhal daxil edir: onun öz, boş səbəti olur
+  async register(user: { name: string; email: string; password: string }) {
+    await this.nameInput.fill(user.name);
+    await this.emailInput.fill(user.email);
+    await this.passwordInput.fill(user.password);
+    await this.submitButton.click();
+  }
+}
+```
+
+Onu da digərləri kimi `PageManager`-ə əlavə edin: `readonly registerPage: RegisterPage;` və `this.registerPage = new RegisterPage(page);`. Növbəti bölmədə onu faker ilə işlədəcəyik, beləcə hər işlədilmədə tamamilə yeni müştəri yaranacaq.
+
+Yalnız oxuyan testlər üçün, məsələn login testlərində, paylaşılan demo müştəri ilə daxil olmaq yenə də normaldır. Modul 8-də "hər testə yeni istifadəçi" ideyasını fixture-a çevirəcəksiniz və testlər onu heç bir hazırlıq sətri yazmadan alacaq.
+
+**Yadda saxla:** paralel testlər dəyişdirdikləri vəziyyəti paylaşmamalıdır. TestMarket Lab-də hər istifadəçinin bir səbəti var, ona görə səbətə toxunan test paylaşılan demo hesabla daxil olmaq əvəzinə öz müştərisini qeydiyyatdan keçirir.
+
+---
+
 ## Faker ilə test datası
 
-Kodlaşdırılmış stringlər (`'Əli Hüseynov'`, `'Nizami küçəsi 123'`) test işlədilmələri arasında yanlış asılılıq yaradır. `@faker-js/faker` kitabxanası hər işlədilmədə real görünüşlü təsadüfi data yaradır.
+Kodlaşdırılmış stringlər (`'Əli Hüseynov'`, `'Nizami küçəsi 123'`, `'customer@test.io'`) test işlədilmələri arasında yanlış asılılıq yaradır. `@faker-js/faker` kitabxanası hər işlədilmədə real görünüşlü təsadüfi data yaradır.
 
 ```bash
 npm install --save-dev @faker-js/faker
@@ -501,8 +559,13 @@ import { faker } from '@faker-js/faker';
 test('təsadüfi çatdırılma məlumatları ilə ödəniş', async ({ page }) => {
   const pm = new PageManager(page);
 
-  await pm.loginPage.goto();
-  await pm.loginPage.login('customer@test.io', 'customer123');
+  // Yalnız bu test üçün tamamilə yeni müştəri: öz, boş səbəti olur
+  await pm.registerPage.goto();
+  await pm.registerPage.register({
+    name: faker.person.fullName(),
+    email: `user.${faker.string.uuid()}@example.com`, // UUID: hər dəfə unikal
+    password: faker.internet.password({ length: 12 }),
+  });
 
   await pm.productsPage.goto();
   await pm.productsPage.addFirstToCart();
@@ -523,7 +586,13 @@ test('təsadüfi çatdırılma məlumatları ilə ödəniş', async ({ page }) =
 
 Bu testlerin heç vaxt xüsusi string dəyərlərinə təsadüfən güvənməməsini təmin edir və sabit stringlərin qaçıracağı kənar halları (apostroflu adlar, uzun poçt kodları, ünvanlardakı unicode simvollar) tutur.
 
-**Yadda saxla:** dəyişkən test datasını `@faker-js/faker` ilə yaradın ki, testlər sabit stringlərə gizlicə bağlanmasın — və əlavə zəhmət olmadan kənar halları tutasınız.
+Müştəri də hər işlədilmədə yenidir, ona görə bu test artıq başqa kimin alış-veriş etməsindən asılı deyil. E-poçt `faker.internet.email()` ilə yox, `faker.string.uuid()` ilə qurulur: istifadəçilər işlədilmələr arasında TestMarket Lab-in bazasında qalır, iki təsadüfi e-poçt isə bəzən təkrarlana bilir və onda qeydiyyat uğursuz olar. Bir neçə worker ilə yoxlayın:
+
+```bash
+npx playwright test tests/checkout.spec.ts --workers=4 --repeat-each=5
+```
+
+**Yadda saxla:** dəyişkən test datasını `@faker-js/faker` ilə yaradın ki, testlər sabit stringlərə gizlicə bağlanmasın — və əlavə zəhmət olmadan kənar halları tutasınız. Unikal olmalı olan dəyərləri, məsələn e-poçtu, həqiqətən unikal edin.
 
 ---
 
@@ -619,13 +688,21 @@ Aşağıdakıları edən bir test yazın:
 - `placeOrder()` metodu.
 - `submitEmptyForm()` metodu — heç bir sahəni doldurmadan göndəri tıklayır.
 
+Həmçinin `tests/pages/RegisterPage.ts` yaradın:
+
+- Lokatorlar: `nameInput` (`#name`), `emailInput` (`#email`), `passwordInput` (`#password`), `submitButton` (`getByTestId('register-submit')`).
+- `goto()` → `/auth/register`-ə keçir.
+- `register({ name, email, password })` → formu doldurub göndərir.
+
 Aşağıdakıları edən bonus bir test yazın:
-1. Müştəri olaraq daxil olun.
+1. `RegisterPage` və faker datası ilə tamamilə yeni müştəri qeydiyyatdan keçirin (unikal e-poçtla, məsələn `` `user.${faker.string.uuid()}@example.com` ``). Paylaşılan `customer@test.io` ilə daxil olmayın: TestMarket Lab-də hər istifadəçinin bir səbəti var və paralel testlər toqquşar.
 2. Səbətə bir element əlavə edin.
 3. Ödənişə keçin.
 4. Çatdırılma məlumatlarını doldurun (data üçün `faker` istifadə edin).
 5. Sifariş verin.
 6. Sifariş səhifəsinə yönlənməni yoxlayın (URL `/orders/:id` ilə uyğun gəlir).
+
+Testi `npx playwright test --workers=4 --repeat-each=5` ilə işlədin və hər dəfə keçdiyini yoxlayın.
 
 ---
 
@@ -648,6 +725,7 @@ Aşağıdakıları edən bonus bir test yazın:
 Konstruktorunda `page` qəbul edən və aşağıdakıları açıqlayan `tests/pages/PageManager.ts` yaradın:
 
 - `loginPage`
+- `registerPage`
 - `productsPage`
 - `cartPage`
 - `checkoutPage`
@@ -678,4 +756,5 @@ Son `pages/` qovluğunuzu bu modulda təsvir olunan struktura görə yoxlayın �
 4. **Paylaşılan vəziyyət üçün `BasePage`.** Nav bağlantıları, flash mesajları və spinnerlər hər səhifədə görünür — onları bir dəfə müəyyən edin.
 5. **Təmiz test faylları üçün `PageManager`.** Bütün page object-ləri bir sətirdə qurun; bir neçə səhifəyə ehtiyac duyan istənilən testə manager-i ötürün.
 6. **Hər şeyi parametrli edin.** Kodlaşdırılmış stringlər test data fayllarına ya da `faker` çağırışlarına aiddir, page object metodlarına deyil.
-7. **Oxunana qədər dayanın.** Bir test artıq bir cümlə kimi oxunursa, doğru abstraksiya səviyyəsinə sahipsiniz.
+7. **Paralel testlər səbəti paylaşmır.** Səbət kimi istifadəçiyə aid vəziyyəti dəyişən test paylaşılan hesabdan istifadə etmək əvəzinə öz istifadəçisini qeydiyyatdan keçirir.
+8. **Oxunana qədər dayanın.** Bir test artıq bir cümlə kimi oxunursa, doğru abstraksiya səviyyəsinə sahipsiniz.

@@ -563,6 +563,7 @@ TERMS = {
     'readonly: true': 'redounli tru',
     'receives events': 'risivz ivents',
     'regex': 'recex',
+    'RegisterPage': 'recistər peyc',
     '@regression': 'et riqreşın',
     'repo': 'repo',
     'report.html': 'riport nöqtə eyç-ti-em-el',

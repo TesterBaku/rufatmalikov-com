@@ -5,8 +5,13 @@ import { PageManager } from '../pages/PageManager';
 test('təsadüfi çatdırılma məlumatları ilə ödəniş', async ({ page }) => {
   const pm = new PageManager(page);
 
-  await pm.loginPage.goto();
-  await pm.loginPage.login('customer@test.io', 'customer123');
+  // Yalnız bu test üçün tamamilə yeni müştəri: öz, boş səbəti olur
+  await pm.registerPage.goto();
+  await pm.registerPage.register({
+    name: faker.person.fullName(),
+    email: `user.${faker.string.uuid()}@example.com`, // UUID: hər dəfə unikal
+    password: faker.internet.password({ length: 12 }),
+  });
 
   await pm.productsPage.goto();
   await pm.productsPage.addFirstToCart();
