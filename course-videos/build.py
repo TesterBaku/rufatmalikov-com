@@ -318,7 +318,10 @@ def run_layout(ncode):
     oy0 = by0 + 64 + 58
     return ed0, ed1, by0, oy0
 
-def draw_run(img, d, src, fname, out_lines, shown, n_out, pressed, ran, focus=None, cursor=True, t=0.0):
+def run_color(line):
+    return RED if line.startswith("● ") else term_color(line)
+
+def draw_run(img, d, src, fname, out_lines, shown, n_out, pressed, ran, focus=None, cursor=True, t=0.0, inputs=None):
     toks = code_tokens(src, fname)
     shown = min(shown, len(toks))
     lines = [[]]
@@ -351,11 +354,17 @@ def draw_run(img, d, src, fname, out_lines, shown, n_out, pressed, ran, focus=No
     d.polygon([(bx0 + 30, by0 + 18), (bx0 + 30, by0 + 46), (bx0 + 54, by0 + 32)], fill=FG)
     d.text((bx0 + 70, by0 + 13), label, font=F["note"], fill=FG)
     if ran: d.text((bx0 + bw + 28, by0 + 17), "Hazırdır", font=F["win"], fill=GREEN)
+    if inputs:   # the page's "Daxiletmələr (input() üçün)" box, one value per line; shown here on one row
+        lab = "Daxiletmələr:"; ix = PX1 - 34 - tw(d, lab, F["win"]) - 20 - tw(d, "  ·  ".join(inputs), F["term"]) - 28
+        d.text((ix, by0 + 17), lab, font=F["win"], fill=DIM)
+        jx = ix + tw(d, lab, F["win"]) + 20
+        rr(d, (jx - 14, by0 + 8, PX1 - 34, by0 + 56), 8, BG, BORDER)
+        d.text((jx, by0 + 15), "  ·  ".join(inputs), font=F["term"], fill=YELLOW)
     d.line((PX0 + 2, by0 + 64 + 24, PX1 - 2, by0 + 64 + 24), fill=BORDER, width=2)
     d.text((PX0 + 34, by0 + 64 + 30), "NƏTİCƏ", font=F["win"], fill=DIM)
     rr(d, (PX0 + 22, oy0, PX1 - 22, PY1 - 22), 10, BG, BORDER)
     for i, l in enumerate(out_lines[:min(n_out, RUN_OUT_VIS)]):
-        d.text((PX0 + 46, oy0 + 18 + i * LH_TERM), clip_line(l, TERM_MAXCH - 2), font=F["term"], fill=term_color(l))
+        d.text((PX0 + 46, oy0 + 18 + i * LH_TERM), clip_line(l, TERM_MAXCH - 2), font=F["term"], fill=run_color(l))
     return d
 
 def ease(x): return 0 if x <= 0 else 1 if x >= 1 else 1 - (1 - x) ** 3
@@ -427,7 +436,7 @@ class Scene:
             window(d, "Kod meydançası  —  " + self.L.meta["project"])
             if s.get("hold"):   # already run: code and output in place
                 d = draw_run(img, d, self.src, s["file"], self.out, self.nchars, len(self.out), False, True,
-                             focus=s.get("focus"), cursor=False, t=t)
+                             focus=s.get("focus"), cursor=False, t=t, inputs=s.get("inputs"))
             elif s.get("ready"):  # code already in the editor (as on the page): press Run, then the output appears
                 shown, tp = self.nchars, max(1.2, self.dur * 0.55)
             else:               # type the code, press Run, then the output appears
@@ -436,7 +445,8 @@ class Scene:
                 tp = 0.3 + type_end + 0.3
                 n = 0 if t < tp + 0.35 else int(len(self.out) * min(1, (t - tp - 0.35) / 0.5)) + 1
                 d = draw_run(img, d, self.src, s["file"], self.out, shown, min(n, len(self.out)),
-                             tp <= t < tp + 0.25, t >= tp + 0.35, focus=s.get("focus"), cursor=t < tp, t=t)
+                             tp <= t < tp + 0.25, t >= tp + 0.35, focus=s.get("focus"), cursor=t < tp, t=t,
+                             inputs=s.get("inputs"))
         elif typ == "image":
             window(d, s.get("url") or s["file"])
             bx0, by0, bx1, by1 = PX0 + 2, PY0 + 52, PX1 - 2, PY1 - 2
@@ -617,6 +627,11 @@ def check_lesson(L, outdir, render=True):
             if any(len(l) > TERM_MAXCH - 2 for l in out): warns.append(f"{sid}: output lines cut off with …")
             if sc.get("focus") and not any(sc["focus"] in l for l in src + out):
                 problems.append(f"{sid}: focus text not found in code or output")
+            ins = sc.get("inputs", [])
+            if not isinstance(ins, list) or not all(isinstance(v, str) for v in ins):
+                problems.append(f"{sid}: inputs must be a list of strings")
+            elif ins and _m.textlength("   ".join(ins), font=F["term"]) > 800:
+                problems.append(f"{sid}: inputs too long to show")
             for ch in set("".join(src + out)):
                 if ord(ch) > 0xFFFF: problems.append(f"{sid}: {ch!r} can't be drawn by the code font; leave it out")
         elif typ == "image":

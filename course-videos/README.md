@@ -109,7 +109,11 @@ instead of a terminal: a `run` scene draws the code, the **İşə sal** button a
 `scene=dict(type="run", file="salam.py", out="salam")` types `code/salam.py`, presses the button and shows
 `outputs/salam.txt` (the whole file is output: there is no command line). `ready=True` starts with the code
 already in the editor, as on the page; `hold=True` shows the code and output in place, with `focus` and
-`note` to point at a line. Make the output by running the file (`python code/salam.py > outputs/salam.txt`).
+`note` to point at a line. `inputs=["Aysel", "15"]` gives `input()` its values, as the page's
+"Daxiletmələr" box does, and shows them beside the button.
+Make the outputs with `python run_like_site.py <lesson-id>`: it runs each scene's file the way the page
+does (the prompt is printed, the typed value isn't; with no values left `input()` raises `EOFError`;
+an error shows as `● ValueError — 2. sətir: ...`, drawn in red; the page itself shows 🔴).
 The code font can't draw emoji, so leave them out of the code shown.
 
 ## Swap in your own voice for a segment
