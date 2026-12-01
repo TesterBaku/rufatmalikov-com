@@ -24,6 +24,8 @@ export default defineConfig({
 			// (two locales → a segmented toggle is clearer than a dropdown).
 			components: {
 				LanguageSelect: './src/components/LanguageToggle.astro',
+				// Keeps social links + EN | AZ visible on phones for pages without a sidebar.
+				Header: './src/components/Header.astro',
 			},
 			title: {
 				en: 'Rufat Malikov',
@@ -157,6 +159,7 @@ export default defineConfig({
 					// drift; the middleware (src/starlightRouteData.ts) filters this group to
 					// AZ-ready modules on non-EN routes and noindexes untranslated fallbacks.
 					label: PYTHON_SDET.groupLabel,
+					translations: { az: PYTHON_SDET.groupLabelAz },
 					collapsed: true,
 					// Generated from the single PYTHON_SDET_MODULES list (src/courses.mjs)
 					// so an AZ label and the page's AZ-ready status can't drift apart.
@@ -186,6 +189,7 @@ export default defineConfig({
 				},
 				{
 					label: 'Projects',
+					translations: { az: 'Layihələr' },
 					collapsed: true,
 					items: [{ autogenerate: { directory: 'projects' } }],
 				},

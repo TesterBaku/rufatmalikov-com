@@ -79,3 +79,40 @@ test('blog is hidden from navigation', async ({ page }) => {
 	await page.goto('/en/about/');
 	await expect(page.locator('a[href$="/blog/"]')).toHaveCount(0);
 });
+
+test('home hero links to the résumé and a contact address (en + az)', async ({ page }) => {
+	for (const lang of ['en', 'az']) {
+		await page.goto(`/${lang}/`);
+		const hire = page.locator('.hire');
+		await expect(hire.locator('a[href="/resume/"]')).toBeVisible();
+		await expect(hire.locator('a[href^="mailto:"]')).toBeVisible();
+	}
+});
+
+test('phone header on the home page keeps social links and the EN | AZ switch', async ({ page }) => {
+	await page.setViewportSize({ width: 375, height: 800 });
+	await page.goto('/en/');
+	const header = page.locator('header');
+	await expect(header.getByRole('link', { name: 'LinkedIn' })).toBeVisible();
+	await expect(header.getByRole('link', { name: 'GitHub' })).toBeVisible();
+	await expect(header.locator('.lang-toggle')).toBeVisible();
+	// Nothing in the header may push the page wider than the phone screen.
+	const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+	expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test('résumé LinkedIn and GitHub are clickable links', async ({ page }) => {
+	await page.goto('/resume/');
+	const contact = page.locator('.contact');
+	await expect(contact.locator('a[href="https://www.linkedin.com/in/rufat-malikov-295aab22"]')).toBeVisible();
+	await expect(contact.locator('a[href="https://github.com/TesterBaku"]')).toBeVisible();
+});
+
+test('AZ sidebar group labels are in Azerbaijani', async ({ page }) => {
+	await page.goto('/az/projects/');
+	const labels = (await page.locator('#starlight__sidebar .group-label').allTextContents()).map((l) => l.trim());
+	expect(labels).toContain('Layihələr');
+	expect(labels).toContain('SDET-lər üçün Python');
+	expect(labels).not.toContain('Projects');
+	expect(labels).not.toContain('Python for SDETs');
+});

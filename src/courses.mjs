@@ -39,6 +39,9 @@ export const PYTHON_SDET = {
 	segment: SEGMENT,
 	enLanding: sdetPath('en', ''),
 	groupLabel: 'Python for SDETs',
+	// AZ sidebar label for the same group. The route middleware matches the group
+	// by label, and Starlight swaps in this one on /az/ pages, so it checks both.
+	groupLabelAz: 'SDET-lər üçün Python',
 	// AZ pathnames with a real translation — DERIVED from the module list above.
 	// A page is AZ-ready iff its entry has a (truthy) `az` label — the SAME test
 	// the sidebar's translations spread uses, so the two can never disagree.

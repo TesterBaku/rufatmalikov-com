@@ -1,0 +1,117 @@
+---
+/*
+  Override for Starlight's Header.
+
+  Starlight hides the social links and the language switch below 50rem and moves
+  them into the sidebar's mobile menu. Pages without a sidebar (the splash home
+  pages) have no mobile menu, so on a phone those links vanished entirely and
+  visitors couldn't reach LinkedIn, GitHub, YouTube or the EN | AZ switch.
+
+  This is Starlight's own Header markup with one change: when the page has no
+  sidebar, the right-hand group stays visible on small screens (the theme picker
+  is dropped there to save room). Pages with a sidebar keep the stock behaviour.
+*/
+import config from 'virtual:starlight/user-config';
+
+// Starlight's stock pieces, imported by file (the virtual:starlight/components/*
+// aliases have no type declarations for astro check). LanguageSelect is this
+// site's own override, so it's imported directly too.
+import Search from '@astrojs/starlight/components/Search.astro';
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
+import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import LanguageSelect from './LanguageToggle.astro';
+
+const shouldRenderSearch =
+	config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="header">
+	<div class="title-wrapper sl-flex">
+		<SiteTitle />
+	</div>
+	<div class="sl-flex print:hidden">
+		{shouldRenderSearch && <Search />}
+	</div>
+	<div class:list={['print:hidden right-group', hasSidebar ? 'sl-hidden md:sl-flex' : 'sl-flex no-sidebar']}>
+		<div class="sl-flex social-icons">
+			<SocialIcons />
+		</div>
+		<div class="theme-select">
+			<ThemeSelect />
+		</div>
+		<LanguageSelect />
+	</div>
+</div>
+
+<style>
+	@layer starlight.core {
+		.header {
+			display: flex;
+			gap: var(--sl-nav-gap);
+			justify-content: space-between;
+			align-items: center;
+			height: 100%;
+		}
+
+		.title-wrapper {
+			overflow: clip;
+			padding: 0.25rem;
+			margin: -0.25rem;
+			min-width: 0;
+		}
+
+		.right-group,
+		.social-icons {
+			gap: 1rem;
+			align-items: center;
+		}
+		.social-icons::after {
+			content: '';
+			height: 2rem;
+			border-inline-end: 1px solid var(--sl-color-gray-5);
+		}
+
+		@media (min-width: 50rem) {
+			:global(:root[data-has-sidebar]) {
+				--__sidebar-pad: calc(2 * var(--sl-nav-pad-x));
+			}
+			:global(:root:not([data-has-toc])) {
+				--__toc-width: 0rem;
+			}
+			.header {
+				--__sidebar-width: max(0rem, var(--sl-content-inline-start, 0rem) - var(--sl-nav-pad-x));
+				--__main-column-fr: calc(
+					(
+							100% + var(--__sidebar-pad, 0rem) - var(--__toc-width, var(--sl-sidebar-width)) -
+								(2 * var(--__toc-width, var(--sl-nav-pad-x))) - var(--sl-content-inline-start, 0rem) -
+								var(--sl-content-width)
+						) / 2
+				);
+				display: grid;
+				grid-template-columns:
+					minmax(
+						calc(var(--__sidebar-width) + max(0rem, var(--__main-column-fr) - var(--sl-nav-gap))),
+						auto
+					)
+					1fr
+					auto;
+				align-content: center;
+			}
+		}
+	}
+
+	/* Small screens, no sidebar: keep the links and EN | AZ switch, drop the
+	   theme picker and the divider, and tighten the spacing so it fits a phone. */
+	@media (max-width: 49.99rem) {
+		.no-sidebar,
+		.no-sidebar .social-icons {
+			gap: 0.75rem;
+		}
+		.no-sidebar .theme-select,
+		.no-sidebar .social-icons::after {
+			display: none;
+		}
+	}
+</style>

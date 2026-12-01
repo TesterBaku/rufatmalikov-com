@@ -14,6 +14,11 @@ const { lang } = Astro.props;
 const COPY = {
 	en: {
 		byline: 'Rufat Malikov · QA automation engineer, 9+ years',
+		hire: {
+			text: 'Open to SDET and test automation roles.',
+			resume: { text: 'Résumé', href: '/resume/' },
+			contact: { text: 'Hire me', href: 'mailto:rufat@rufatmalikov.com' },
+		},
 		h1: 'Learn software testing, hands-on and free.',
 		tagline:
 			'Free courses in test automation: Playwright and Python, in English and Azerbaijani. Learn the concepts, practice in your browser, then test a real app you run locally.',
@@ -81,6 +86,11 @@ const COPY = {
 	},
 	az: {
 		byline: 'Rüfət Məlikov · QA avtomatlaşdırma mühəndisi, 9+ il',
+		hire: {
+			text: 'SDET və test avtomatlaşdırma vəzifələrinə açığam.',
+			resume: { text: 'Rezyume (ingiliscə)', href: '/resume/' },
+			contact: { text: 'Mənə yaz', href: 'mailto:rufat@rufatmalikov.com' },
+		},
 		h1: 'Proqram testini praktiki və pulsuz öyrən.',
 		tagline:
 			'Test avtomatlaşdırma üzrə pulsuz kurslar: Playwright və Python, ingilis və Azərbaycan dilində. Konsepsiyaları öyrən, brauzerdə məşq et, sonra yerli işlətdiyin real tətbiqi test et.',
@@ -156,6 +166,11 @@ const t = COPY[lang];
 	<section class="hero-band">
 		<div class="hero-copy">
 			<p class="byline reveal">{t.byline}</p>
+			<p class="hire reveal">
+				<span class="hire-text">{t.hire.text}</span>
+				<a class="hire-link" href={t.hire.resume.href}>{t.hire.resume.text}</a>
+				<a class="hire-link hire-primary" href={t.hire.contact.href}>{t.hire.contact.text}</a>
+			</p>
 			<h1 class="reveal r1">{t.h1}</h1>
 			<p class="tagline reveal r2">{t.tagline}</p>
 			<div class="cta-row reveal r3">
@@ -299,7 +314,36 @@ const t = COPY[lang];
 		letter-spacing: 0.01em;
 		margin: 0 0 0.9rem;
 	}
-	/* Grid children default to min-width:auto, which lets long content push past
+	/* Job-search line: résumé + contact, so recruiters don't have to dig
+	   through About to find them. */
+	.hire {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 0.75rem;
+		margin: -0.35rem 0 1.1rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+	}
+	.hire-link {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.2rem 0.7rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 999px;
+		font-weight: 600;
+		text-decoration: none !important;
+		color: var(--sl-color-text-accent);
+		transition: background 150ms ease, border-color 150ms ease;
+	}
+	.hire-link:hover {
+		border-color: var(--sl-color-accent);
+		background: color-mix(in srgb, var(--sl-color-accent) 9%, transparent);
+	}
+	.hire-primary {
+		border-color: var(--sl-color-accent);
+	}
+		/* Grid children default to min-width:auto, which lets long content push past
 	   the viewport on narrow screens — pin them to 0 so everything stays inside. */
 	.hero-copy,
 	.report,
