@@ -137,7 +137,7 @@ export const onRequest = defineRouteMiddleware((context) => {
 				// Non-EN: the Python-for-SDETs group shows only AZ-translated modules.
 				// Filter its (link) children directly — the group is leaf-only, so keep any
 				// non-link child untouched rather than dropping it via the type guard.
-				if (!isEn && entry.label === PYTHON_SDET.groupLabel) {
+				if (!isEn && (entry.label === PYTHON_SDET.groupLabel || entry.label === PYTHON_SDET.groupLabelAz)) {
 					return {
 						...entry,
 						entries: entry.entries.filter((child) => (child.type === 'link' ? isAzReady(child.href) : true)),
