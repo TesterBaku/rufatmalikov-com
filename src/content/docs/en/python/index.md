@@ -36,6 +36,8 @@ All modules are live — start at the top and work straight through.
 
 ---
 
+🎬 Prefer to watch? All 23 lesson videos are in one [YouTube playlist](https://www.youtube.com/playlist?list=PLZYmQl8rFCHs), narrated in Azerbaijani with English subtitles.
+
 Ready? [**Start with Module 0 →**](/en/python/00-foundations/what-is-programming/)
 
 Prefer Azerbaijani? The course is also available in [**Azərbaycan dilində →**](/az/python/).
