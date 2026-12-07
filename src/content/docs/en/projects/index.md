@@ -57,6 +57,25 @@ There's no login or setup — it runs in the browser and installs like a native 
 
 [Open the trainer →](https://sdet-interview-trainer.vercel.app/) · [View the code →](https://github.com/TesterBaku/sdet-interview-trainer)
 
+### AI Chatbot QA — testing a RAG chatbot with Playwright
+
+A Playwright + TypeScript test suite for a small AI help-desk chatbot (a RAG bot answering FAQ questions for a made-up appliance repair shop; all data is invented). It shows how I test LLM features: check that answers are correct, grounded in their sources, safe against prompt injection, and honest when the bot doesn't know — and gate CI on those checks.
+
+**What's inside:**
+
+- **UI tests** — sending by click or Enter, answers and sources rendering, input limits, loading state, and a friendly error when the model is down
+- **API contract** — responses validated with a zod schema, cited sources must exist and never be internal, clean 400s for bad input, a latency budget
+- **Golden-set evals** — 23 questions with facts the answer must and must not include, the source it must cite, and a similarity score against a reference answer
+- **Guardrails** — out-of-scope questions must get "I don't know" with no invented prices; prompt-injection, prompt-extraction and data-leak attempts are blocked, with a canary string that must never appear in an answer
+- **Testing the tests** — five planted bugs are switched on one at a time, and each must make at least one test fail
+- **Reliable LLM testing** — a deterministic mock model runs on every push; a nightly GitHub Actions job runs the evals against a real local model (Ollama) with a 2-of-3 majority vote, and quality gates decide pass/fail
+
+Latest CI run: 57 checks passed (including 8 browser tests) and all 5 planted bugs caught. No API keys or secrets needed.
+
+Built with TypeScript, Playwright, and GitHub Actions.
+
+[View the code →](https://github.com/TesterBaku/ai-chatbot-qa)
+
 ## Study apps
 
 ### Exam Helper — exam prep for students in Azerbaijan
