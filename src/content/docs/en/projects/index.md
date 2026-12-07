@@ -70,7 +70,7 @@ A Playwright + TypeScript test suite for a small AI help-desk chatbot (a RAG bot
 - **Testing the tests** — five planted bugs are switched on one at a time, and each must make at least one test fail
 - **Reliable LLM testing** — a deterministic mock model runs on every push; a nightly GitHub Actions job runs the evals against a real local model (Ollama) with a 2-of-3 majority vote, and quality gates decide pass/fail
 
-Latest CI run: 57 checks passed (including 8 browser tests) and all 5 planted bugs caught. No API keys or secrets needed.
+On every push: 57 checks pass (including 8 browser tests) and all 5 planted bugs are caught. No API keys or secrets needed.
 
 Built with TypeScript, Playwright, and GitHub Actions.
 

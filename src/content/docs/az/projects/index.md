@@ -61,7 +61,7 @@ Giriş və ya quraşdırma tələb olunmur — brauzerdə işləyir və masaüst
 
 ### AI Chatbot QA — RAG chatbotu Playwright ilə test etmək
 
-Kiçik bir AI dəstək chatbotu üçün Playwright + TypeScript test dəsti (uydurma məişət texnikası təmiri emalatxanası üçün FAQ suallarını cavablayan RAG bot; bütün data uydurmadır). LLM funksiyalarını necə test etdiyimi göstərir: cavabların düzgün olduğunu, mənbələrə əsaslandığını, prompt injection-a qarşı təhlükəsiz olduğunu və bot bilmədikdə bunu dürüst dediyini yoxlayır — və CI-ı bu yoxlamalara bağlayır.
+Kiçik bir AI dəstək chatbotu üçün Playwright + TypeScript test dəsti (uydurma məişət texnikası təmiri emalatxanası üçün FAQ suallarını cavablayan RAG bot; bütün data uydurmadır). LLM funksiyalarını necə test etdiyimi göstərir: cavabların düzgün olduğunu, mənbələrə əsaslandığını, prompt injection-a qarşı təhlükəsiz olduğunu və bot bilmədikdə bunu dürüst dediyini yoxlayır — və CI-ni bu yoxlamalara bağlayır.
 
 *Qeyd: layihənin interfeysi və sənədləri ingilis dilindədir.*
 
@@ -72,9 +72,9 @@ Kiçik bir AI dəstək chatbotu üçün Playwright + TypeScript test dəsti (uyd
 - **Golden-set qiymətləndirmələri** — 23 sual: cavabda olmalı və olmamalı faktlar, istinad edilməli mənbə və istinad cavabı ilə oxşarlıq balı
 - **Qoruyucular (guardrails)** — mövzudan kənar suallara "bilmirəm" cavabı verilməli və uydurma qiymət olmamalıdır; prompt injection, sistem promptunu çıxarma və data sızdırma cəhdləri bloklanır, cavabda heç vaxt görünməməli olan canary sətri ilə
 - **Testlərin özünü test etmək** — beş qəsdən qoyulmuş baq bir-bir işə salınır və hər biri ən azı bir testi uğursuz etməlidir
-- **Etibarlı LLM testləri** — deterministik mock model hər push-da işləyir; gecəlik GitHub Actions işi qiymətləndirmələri real lokal modelə (Ollama) qarşı 3-dən 2 səs çoxluğu ilə işlədir, keçid/kəsilmə qərarını isə keyfiyyət qapıları verir
+- **Etibarlı LLM testləri** — deterministik mock model hər push-da işləyir; gecəlik GitHub Actions işi qiymətləndirmələri real lokal modelə (Ollama) qarşı 3-dən 2 səs çoxluğu ilə işlədir, keçdi/keçmədi qərarını isə keyfiyyət qapıları verir
 
-Son CI icrası: 57 yoxlama keçdi (8 brauzer testi daxil) və qoyulmuş 5 baqın hamısı tutuldu. API açarı və ya gizli məlumat tələb olunmur.
+Hər push-da: 57 yoxlama keçir (8 brauzer testi daxil) və qoyulmuş 5 baqın hamısı tutulur. API açarı və ya gizli məlumat tələb olunmur.
 
 TypeScript, Playwright və GitHub Actions ilə qurulub.
 
