@@ -55,6 +55,7 @@ test('projects page groups entries and lists them in importance order', async ({
 		'BrauzerLab',
 		'TestMarket Lab',
 		'SDET Interview Trainer',
+		'AI Chatbot QA',
 		'Exam Helper',
 		'Study Quiz',
 		'Quiz Formatter',

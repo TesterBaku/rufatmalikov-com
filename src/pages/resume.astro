@@ -104,6 +104,7 @@
       .role .pos .co { font-weight: 600; color: #334155; }
       .role .dates { font-size: 9pt; color: var(--muted); white-space: nowrap; }
       .blurb { font-style: italic; color: #334155; margin: 2px 0 4px; }
+      .blurb a { color: #334155; }
       ul { margin: 3px 0 4px; padding-left: 18px; }
       li { margin: 2px 0; }
       .tech { font-size: 9pt; color: var(--muted); margin-top: 3px; }
@@ -365,6 +366,39 @@
       </ul>
       <div class="tech">
         <b>Tech:</b> Java, Selenium WebDriver, TestNG, SQL, JIRA, Agile/Scrum.
+      </div>
+
+      <h2>Projects</h2>
+
+      <div class="role">
+        <div class="pos">
+          AI Chatbot Test Harness — <span class="co">personal project</span>
+        </div>
+        <div class="dates">Dec 2026</div>
+      </div>
+      <div class="blurb">
+        <a href="https://github.com/TesterBaku/ai-chatbot-qa">github.com/TesterBaku/ai-chatbot-qa</a>
+        — Playwright + TypeScript test suite for a demo RAG help-desk chatbot.
+      </div>
+      <ul>
+        <li>
+          Built UI tests, zod-validated API contract tests, and a 23-question
+          golden set that checks required facts, cited sources, and similarity
+          to reference answers.
+        </li>
+        <li>
+          Added safety checks: out-of-scope refusals, prompt-injection and
+          prompt-extraction cases, and a canary string that must never leak;
+          5 of 5 planted bugs are caught by the suite.
+        </li>
+        <li>
+          Gated CI in GitHub Actions: deterministic mock-model checks on every
+          push, plus a nightly run against a local LLM (Ollama) with 2-of-3
+          majority voting and quality gates.
+        </li>
+      </ul>
+      <div class="tech">
+        <b>Tech:</b> TypeScript, Playwright, zod, Express, Ollama, GitHub Actions.
       </div>
 
       <h2>Education</h2>

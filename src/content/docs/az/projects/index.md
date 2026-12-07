@@ -59,6 +59,27 @@ Giriş və ya quraşdırma tələb olunmur — brauzerdə işləyir və masaüst
 
 [Məşqçini aç →](https://sdet-interview-trainer.vercel.app/) · [Koda bax →](https://github.com/TesterBaku/sdet-interview-trainer)
 
+### AI Chatbot QA — RAG chatbotu Playwright ilə test etmək
+
+Kiçik bir AI dəstək chatbotu üçün Playwright + TypeScript test dəsti (uydurma məişət texnikası təmiri emalatxanası üçün FAQ suallarını cavablayan RAG bot; bütün data uydurmadır). LLM funksiyalarını necə test etdiyimi göstərir: cavabların düzgün olduğunu, mənbələrə əsaslandığını, prompt injection-a qarşı təhlükəsiz olduğunu və bot bilmədikdə bunu dürüst dediyini yoxlayır — və CI-ni bu yoxlamalara bağlayır.
+
+*Qeyd: layihənin interfeysi və sənədləri ingilis dilindədir.*
+
+**İçərisində nə var:**
+
+- **UI testləri** — klik və ya Enter ilə göndərmə, cavab və mənbələrin göstərilməsi, giriş limitləri, yüklənmə vəziyyəti və model işləmədikdə anlaşıqlı xəta mesajı
+- **API müqaviləsi** — cavablar zod sxemi ilə yoxlanılır, istinad edilən mənbələr mövcud olmalı və heç vaxt daxili olmamalıdır, səhv girişə təmiz 400 cavabları, gecikmə limiti
+- **Golden-set qiymətləndirmələri** — 23 sual: cavabda olmalı və olmamalı faktlar, istinad edilməli mənbə və istinad cavabı ilə oxşarlıq balı
+- **Qoruyucular (guardrails)** — mövzudan kənar suallara "bilmirəm" cavabı verilməli və uydurma qiymət olmamalıdır; prompt injection, sistem promptunu çıxarma və data sızdırma cəhdləri bloklanır, cavabda heç vaxt görünməməli olan canary sətri ilə
+- **Testlərin özünü test etmək** — beş qəsdən qoyulmuş baq bir-bir işə salınır və hər biri ən azı bir testi uğursuz etməlidir
+- **Etibarlı LLM testləri** — deterministik mock model hər push-da işləyir; gecəlik GitHub Actions işi qiymətləndirmələri real lokal modelə (Ollama) qarşı 3-dən 2 səs çoxluğu ilə işlədir, keçdi/keçmədi qərarını isə keyfiyyət qapıları verir
+
+Hər push-da: 57 yoxlama keçir (8 brauzer testi daxil) və qoyulmuş 5 baqın hamısı tutulur. API açarı və ya gizli məlumat tələb olunmur.
+
+TypeScript, Playwright və GitHub Actions ilə qurulub.
+
+[Koda bax →](https://github.com/TesterBaku/ai-chatbot-qa)
+
 ## Təhsil tətbiqləri
 
 ### İmtahan Köməkçisi — Azərbaycandakı şagirdlər üçün imtahan hazırlığı
