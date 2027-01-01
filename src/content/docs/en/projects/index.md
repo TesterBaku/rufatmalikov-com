@@ -161,7 +161,7 @@ A static marketing website I built for Universal Appliances Repair, an appliance
 
 Built with HTML + Tailwind CSS.
 
-[Visit the site →](https://fixappliancesfast.com/) · [View the code →](https://github.com/TesterBaku/appliance-repair-website)
+[Visit the site →](https://fixappliancesfast.com/) · [View the code →](https://github.com/TesterBaku/fixappliancesfast-site)
 
 ### RMC Tow — towing company website
 

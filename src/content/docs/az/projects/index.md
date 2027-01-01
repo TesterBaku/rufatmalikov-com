@@ -167,7 +167,7 @@ Orange County, Kaliforniyada yerləşən Universal Appliances Repair adlı məi�
 
 HTML + Tailwind CSS ilə qurulub.
 
-[Sayta bax →](https://fixappliancesfast.com/) · [Koda bax →](https://github.com/TesterBaku/appliance-repair-website)
+[Sayta bax →](https://fixappliancesfast.com/) · [Koda bax →](https://github.com/TesterBaku/fixappliancesfast-site)
 
 ### RMC Tow — yedək xidməti vebsaytı
 
