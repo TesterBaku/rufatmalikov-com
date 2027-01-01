@@ -1,0 +1,17 @@
+---
+/*
+  Override for Starlight's MarkdownContent, which starlight-blog uses to add the
+  date, reading time and tags to a post.
+
+  Posts are English only, so /az/blog/<post>/ is a Starlight fallback page. The
+  plugin looks that page's entry up by its /az/ id, doesn't find it (it only handles
+  a default locale without a prefix, ours is /en/) and the build fails. Fallback
+  pages therefore get Starlight's stock component: same text, no date line or tags.
+*/
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import BlogContent from 'starlight-blog/overrides/MarkdownContent.astro';
+
+const Content = Astro.locals.starlightRoute.isFallback ? Default : BlogContent;
+---
+
+<Content><slot /></Content>

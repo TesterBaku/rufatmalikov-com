@@ -9,7 +9,8 @@
 
   This is Starlight's own Header markup with one change: when the page has no
   sidebar, the right-hand group stays visible on small screens (the theme picker
-  is dropped there to save room). Pages with a sidebar keep the stock behaviour.
+  and the blog link are dropped there to save room; the home page links the blog
+  further down). Pages with a sidebar keep the stock behaviour.
 */
 import config from 'virtual:starlight/user-config';
 
@@ -21,10 +22,11 @@ import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
 import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
 import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
 import LanguageSelect from './LanguageToggle.astro';
+import { BLOG } from '../blog.mjs';
 
 const shouldRenderSearch =
 	config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
-const { hasSidebar } = Astro.locals.starlightRoute;
+const { hasSidebar, lang } = Astro.locals.starlightRoute;
 ---
 
 <div class="header">
@@ -35,6 +37,8 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 		{shouldRenderSearch && <Search />}
 	</div>
 	<div class:list={['print:hidden right-group', hasSidebar ? 'sl-hidden md:sl-flex' : 'sl-flex no-sidebar']}>
+		{/* Posts are English only, so the link shows on English pages. */}
+		{lang === 'en' && <a class:list={['blog-link', { 'with-sidebar': hasSidebar }]} href={BLOG.root}>{BLOG.title.en}</a>}
 		<div class="sl-flex social-icons">
 			<SocialIcons />
 		</div>
@@ -102,6 +106,22 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 		}
 	}
 
+	.blog-link {
+		color: var(--sl-color-text-accent);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.blog-link:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	/* Mid-size screens are tight, and the sidebar next to it already has the link. */
+	@media (max-width: 71.99rem) {
+		.blog-link.with-sidebar {
+			display: none;
+		}
+	}
+
 	/* Small screens, no sidebar: keep the links and EN | AZ switch, drop the
 	   theme picker and the divider, and tighten the spacing so it fits a phone. */
 	@media (max-width: 49.99rem) {
@@ -109,6 +129,7 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 		.no-sidebar .social-icons {
 			gap: 0.75rem;
 		}
+		.no-sidebar .blog-link,
 		.no-sidebar .theme-select,
 		.no-sidebar .social-icons::after {
 			display: none;

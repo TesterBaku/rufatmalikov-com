@@ -27,7 +27,7 @@ src/content/docs/
   en/
     index.mdx           ← homepage hero
     playwright/         ← course lessons
-    blog/               ← posts
+    blog/               ← posts (English only; `date`, `excerpt` and `tags` in the frontmatter)
     projects/           ← side-project write-ups
   az/                   ← same structure, in Azerbaijani
 ```
