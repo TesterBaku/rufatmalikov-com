@@ -163,7 +163,7 @@ Orange County, Kaliforniyada yerləşən Universal Appliances Repair adlı məi�
 - **Çoxsəhifəli marketinq saytı** — ana səhifə, xidmətlər, haqqında, əlaqə, FAQ, rəylər və bloq (əl ilə qurulmuş HTML + CSS, freymvork yoxdur, build addımı yoxdur)
 - **Avtomatlaşdırılmış testlər** — daxili keçid yoxlayıcısı, üstəlik hər birləşmədən əvvəl keçməli olan Playwright skrinşot və brauzer testləri
 - **PR ilə qorunan iş axını** — Husky pre-push hook-ları; `master`-a birbaşa commit yoxdur
-- **Avtomatlaşdırılmış SEO məzmunu** — Claude Code agenti tam dövrü işlədir (araşdırma → JSON-LD schema ilə yazı → avtomatik keçid + vizual testlər → PR → review → merge → deploy), beləcə işə salanda yeni lokal SEO məqalələri cədvəl üzrə avtomatik dərc oluna bilir; indiyədək 82 canlı məqalə, üstəlik dövri SEO auditi öz düzəliş PR-ini açır
+- **Bloq məzmunu** — indiyədək 82 canlı məqalə
 
 HTML + CSS ilə qurulub.
 
