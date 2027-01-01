@@ -357,3 +357,34 @@ button:focus-visible,
 		transform: none;
 	}
 }
+
+/* ============================================================
+   Blog (starlight-blog)
+   ============================================================ */
+/* The plugin hides the page title on the post list. Keep it, so the page has a
+   visible h1 like every other page on the site. */
+body:has(.posts) .content-panel:first-of-type {
+	display: block;
+}
+/* Post titles in the list are h2 links: no section rule, no link color. */
+.posts .preview h2 {
+	font-family: var(--brand-display);
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	line-height: 1.2;
+	border-bottom: 0;
+	padding-bottom: 0;
+	margin-bottom: 0.75rem;
+	text-wrap: balance;
+}
+.posts .preview h2 a {
+	color: var(--sl-color-white);
+}
+.posts .preview h2 a:hover {
+	color: var(--sl-color-text-accent);
+}
+/* The plugin lists its feed as a social link on every page, and the header and phone
+   menu have no room for a fourth icon. The blog's own sidebar links the feed. */
+.social-icons a[href$='/rss.xml'] {
+	display: none;
+}

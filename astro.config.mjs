@@ -2,9 +2,15 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
+import starlightBlog from 'starlight-blog';
+import { BLOG, isBlogPath, isIndexableBlogPath } from './src/blog.mjs';
 import { PYTHON_SDET, PYTHON_SDET_MODULES, sdetLink, isAzReady } from './src/courses.mjs';
 import { REDIRECTS } from './src/redirects.mjs';
 import { cloudflareRedirects } from './src/integrations/cloudflare-redirects.mjs';
+
+// Post dates are dates, not moments: format them in UTC so a build on a laptop in
+// California doesn't show the day before.
+process.env.TZ = 'UTC';
 
 // https://astro.build/config
 export default defineConfig({
@@ -20,12 +26,30 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			routeMiddleware: './src/starlightRouteData.ts',
+			plugins: [
+				starlightBlog({
+					title: BLOG.title,
+					metrics: { readingTime: true },
+					// The header link lives in our own Header override, EN only.
+					navigation: 'none',
+				}),
+				{
+					name: 'blog-route-data',
+					hooks: {
+						// 'post': has to run after the blog plugin's own middleware.
+						'config:setup': ({ addRouteMiddleware }) =>
+							addRouteMiddleware({ entrypoint: './src/blogRouteData.ts', order: 'post' }),
+					},
+				},
+			],
 			// Replace the default language <select> with a compact EN | AZ toggle
 			// (two locales → a segmented toggle is clearer than a dropdown).
 			components: {
 				LanguageSelect: './src/components/LanguageToggle.astro',
 				// Keeps social links + EN | AZ visible on phones for pages without a sidebar.
 				Header: './src/components/Header.astro',
+				// Adds the post date, reading time and tags on blog posts.
+				MarkdownContent: './src/components/MarkdownContent.astro',
 			},
 			title: {
 				en: 'Rufat Malikov',
@@ -49,6 +73,7 @@ export default defineConfig({
 				{ icon: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@AIwithRufat' },
 				{ icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/rufat-malikov-295aab22' },
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/TesterBaku' },
+				{ icon: 'rss', label: 'Blog feed (RSS)', href: BLOG.feed },
 			],
 			sidebar: [
 				{ label: 'Choose a course', translations: { az: 'Kurs seç' }, link: '/courses/' },
@@ -206,6 +231,7 @@ export default defineConfig({
 			// stays excluded automatically until translated (those fallbacks are noindexed too).
 			filter: (page) =>
 				!page.includes('/python-demo') &&
+				(!isBlogPath(page) || isIndexableBlogPath(page)) &&
 				(!(page.includes(PYTHON_SDET.segment) && !page.includes(PYTHON_SDET.enLanding)) ||
 					isAzReady(page)),
 		}),

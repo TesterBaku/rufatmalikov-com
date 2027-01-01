@@ -76,9 +76,58 @@ test('no "launching soon" copy remains (en + az projects)', async ({ page }) => 
 	await expect(page.getByText(/tezliklə işə düşür/i)).toHaveCount(0);
 });
 
-test('blog is hidden from navigation', async ({ page }) => {
-	await page.goto('/en/about/');
-	await expect(page.locator('a[href$="/blog/"]')).toHaveCount(0);
+test.describe('blog (English posts only)', () => {
+	test('is linked from English pages and not from Azerbaijani ones', async ({ page }) => {
+		await page.goto('/en/about/');
+		await expect(page.locator('header .blog-link')).toBeVisible();
+		await expect(page.locator('#starlight__sidebar a[href="/en/blog/"]')).toHaveCount(1);
+		await page.goto('/az/about/');
+		await expect(page.locator('a[href$="/blog/"]')).toHaveCount(0);
+	});
+
+	test('on a phone the home page links the blog from the page, not the header', async ({ page }) => {
+		await page.setViewportSize({ width: 375, height: 800 });
+		await page.goto('/en/');
+		await expect(page.locator('header .blog-link')).toBeHidden();
+		await expect(page.locator('.also a[href="/en/blog/"]')).toBeVisible();
+	});
+
+	test('the list shows a heading and dated posts, and a post opens from it', async ({ page }) => {
+		await page.goto('/en/blog/');
+		await expect(page.getByRole('heading', { level: 1, name: 'Blog' })).toBeVisible();
+		const first = page.locator('.posts article').first();
+		await expect(first.locator('time').first()).toBeVisible();
+		const link = first.getByRole('heading', { level: 2 }).getByRole('link');
+		const title = (await link.innerText()).trim();
+		await link.click();
+		await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+		await expect(page.locator('.sl-markdown-content time').first()).toBeVisible();
+		await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+	});
+
+	test('the advertised feed exists and lists the posts', async ({ page, request }) => {
+		await page.goto('/en/blog/');
+		const href = await page.locator('link[type="application/rss+xml"]').getAttribute('href');
+		const feed = await request.get(new URL(href!).pathname);
+		expect(feed.status()).toBe(200);
+		const posts = await page.locator('.posts article').count();
+		expect((await feed.text()).split('<item>').length - 1).toBeGreaterThanOrEqual(posts);
+	});
+
+	test('Azerbaijani copies and tag pages stay out of search', async ({ page, request }) => {
+		await page.goto('/en/blog/');
+		const post = await page.locator('.posts article h2 a').first().getAttribute('href');
+		const tag = await page.locator('.posts article a[href*="/blog/tags/"]').first().getAttribute('href');
+		for (const path of ['/az/blog/', post!.replace('/en/', '/az/'), tag!]) {
+			const resp = await page.goto(path);
+			expect(resp?.status(), path).toBe(200);
+			await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute('content', /noindex/);
+		}
+		const sitemap = await (await request.get('/sitemap-0.xml')).text();
+		expect(sitemap).toContain(post!);
+		expect(sitemap).not.toContain('/az/blog/');
+		expect(sitemap).not.toContain('/blog/tags/');
+	});
 });
 
 test('home hero links to the résumé and a contact address (en + az)', async ({ page }) => {
