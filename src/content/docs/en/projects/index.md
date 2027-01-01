@@ -154,14 +154,14 @@ A static marketing website I built for Universal Appliances Repair, an appliance
 
 **What's inside:**
 
-- **Multi-page marketing site** — home, services, about, contact, FAQ, testimonials, and a blog (hand-built HTML + Tailwind CSS, no framework, no build step)
-- **Automated tests** — an internal link checker and Puppeteer visual screenshot tests that must pass before any merge
+- **Multi-page marketing site** — home, services, about, contact, FAQ, testimonials, and a blog (hand-built HTML + CSS, no framework, no build step)
+- **Automated tests** — an internal link checker, plus Playwright screenshot and browser tests that must pass before any merge
 - **PR-gated workflow** — Husky pre-push hooks; no direct commits to `master`
-- **Automated SEO content** — a Claude Code agent runs the full lifecycle (research → write with JSON-LD schema → automated link + visual tests → PR → review → merge → deploy), so new local-SEO articles can be published automatically on a schedule whenever I switch it on; 40+ articles live so far, plus a periodic SEO audit that opens its own fix-up PR
+- **Blog content** — 82 articles live so far
 
-Built with HTML + Tailwind CSS.
+Built with HTML + CSS.
 
-[Visit the site →](https://fixappliancesfast.com/) · [View the code →](https://github.com/TesterBaku/appliance-repair-website)
+[Visit the site →](https://fixappliancesfast.com/) · [View the code →](https://github.com/TesterBaku/fixappliancesfast-site)
 
 ### RMC Tow — towing company website
 
